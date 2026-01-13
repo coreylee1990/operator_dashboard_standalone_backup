@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Operator HTML Dashboard - Orion Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body { background: #f8f9fa; }
+        .action-card {
+            border-radius: 1rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+            transition: box-shadow 0.2s;
+        }
+        .action-card:hover {
+            box-shadow: 0 4px 16px rgba(112,48,160,0.13);
+        }
+        .btn-primary {
+            background-color: #7030A0;
+            border-color: #7030A0;
+        }
+        .btn-primary:hover {
+            background-color: #5d2580;
+            border-color: #5d2580;
+        }
+        .progress-container {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+<div class="container py-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1>Operator HTML Dashboard</h1>
+        <a href="/home" class="btn btn-outline-secondary">
+            <i class="fa-solid fa-home"></i> Back to Home
+        </a>
+    </div>
+    
+    <div class="row g-4">
+        <div class="col-md-8">
+            <div class="action-card p-4">
+                <h4 class="mb-3">Interactive Operator Dashboard</h4>
+                <p class="text-muted mb-4">
+                    View real-time operator status data, interactive charts, and detailed analytics in a modern web interface.
+                </p>
+                
+                <div class="d-flex gap-3 mb-4">
+                    <button id="generate-btn" class="btn btn-primary">
+                        <i class="fa-solid fa-chart-line"></i> Generate New Dashboard
+                    </button>
+                    <a href="/dashboard" class="btn btn-outline-primary">
+                        <i class="fa-solid fa-eye"></i> View Current Dashboard
+                    </a>
+                </div>
+                
+                <div id="progress-container" class="progress-container">
+                    <div class="alert alert-info">
+                        <strong>Generating Dashboard...</strong>
+                        <div class="progress mt-2">
+                            <div id="progress-bar" class="progress-bar" role="progressbar" style="width: 0%"></div>
+                        </div>
+                        <small id="progress-message" class="text-muted">Initializing...</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="action-card p-4">
+                <h5 class="mb-3">Dashboard Features</h5>
+                <ul class="list-unstyled">
+                    <li class="mb-2"><i class="fa-solid fa-check text-success me-2"></i> Real-time status tracking</li>
+                    <li class="mb-2"><i class="fa-solid fa-check text-success me-2"></i> Interactive data tables</li>
+                    <li class="mb-2"><i class="fa-solid fa-check text-success me-2"></i> Status transition charts</li>
+                    <li class="mb-2"><i class="fa-solid fa-check text-success me-2"></i> Risk analysis metrics</li>
+                    <li class="mb-2"><i class="fa-solid fa-check text-success me-2"></i> Performance analytics</li>
+                    <li class="mb-2"><i class="fa-solid fa-check text-success me-2"></i> Mobile-responsive design</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.getElementById('generate-btn').addEventListener('click', function() {
+    const btn = this;
+    const progressContainer = document.getElementById('progress-container');
+    const progressBar = document.getElementById('progress-bar');
+    const progressMessage = document.getElementById('progress-message');
+    
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Generating...';
+    progressContainer.style.display = 'block';
+    
+    // Start generation
+    fetch('/api/generate', { method: 'POST' })
+    .then(response => response.json())
+    .then(data => {
+        if (data.error) {
+            throw new Error(data.error);
+        }
+        
+        // Poll for progress
+        const pollInterval = setInterval(() => {
+            fetch('/api/status')
+            .then(response => response.json())
+            .then(status => {
+                progressBar.style.width = status.progress + '%';
+                progressMessage.textContent = status.message;
+                
+                if (!status.is_running) {
+                    clearInterval(pollInterval);
+                    if (status.error) {
+                        progressContainer.innerHTML = '<div class="alert alert-danger">Error: ' + status.error + '</div>';
+                    } else {
+                        progressContainer.innerHTML = '<div class="alert alert-success">Dashboard generated successfully! <a href="/dashboard" class="btn btn-sm btn-success ms-2">View Dashboard</a></div>';
+                    }
+                    btn.disabled = false;
+                    btn.innerHTML = '<i class="fa-solid fa-chart-line"></i> Generate New Dashboard';
+                }
+            });
+        }, 1000);
+    })
+    .catch(error => {
+        progressContainer.innerHTML = '<div class="alert alert-danger">Error: ' + error.message + '</div>';
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fa-solid fa-chart-line"></i> Generate New Dashboard';
+    });
+});
+</script>
+</body>
+</html>

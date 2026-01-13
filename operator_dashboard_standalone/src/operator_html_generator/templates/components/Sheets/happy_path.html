@@ -1,0 +1,39 @@
+<!-- Happy Path Tab Content -->
+<div class="tab-pane fade" id="happy-path" role="tabpanel">
+    <div class="card">
+        <div class="card-header">
+            <h4 class="mb-0">
+                <i class="fas fa-route me-2"></i>
+                HAPPY PATH ANALYSIS
+            </h4>
+            <p class="mb-0 mt-2 text-muted">
+                Analysis of operator progression through the defined happy path.
+            </p>
+        </div>
+        <div class="card-body">
+            {% if happy_path_table_config %}
+                <!-- Happy Path Table -->
+                {% set table_config = happy_path_table_config %}
+                {% include "components/smart_table.html" %}
+            {% else %}
+                <div class="alert alert-warning text-center">
+                    <i class="fas fa-exclamation-triangle me-2"></i>
+                    No happy path data available to display.
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<style>
+.transition-matrix th, .transition-matrix td {
+    white-space: nowrap;
+    font-size: 0.8rem;
+}
+.sticky-left {
+    position: -webkit-sticky;
+    position: sticky;
+    left: 0;
+    z-index: 2;
+}
+</style> 

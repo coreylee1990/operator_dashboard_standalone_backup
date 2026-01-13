@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orion Dashboard - Home</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body { background: #f8f9fa; }
+        .feature-card {
+            border-radius: 1rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+            transition: box-shadow 0.2s;
+            cursor: pointer;
+        }
+        .feature-card:hover {
+            box-shadow: 0 4px 16px rgba(112,48,160,0.13);
+        }
+        .feature-icon {
+            font-size: 2.5rem;
+            color: #7030A0;
+        }
+        .upload-section {
+            background: #fff;
+            border-radius: 1rem;
+            padding: 2rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+        }
+        .logo-section {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        .orion-logo {
+            width: 120px;
+            height: auto;
+            margin-bottom: 1rem;
+        }
+        .analytics-text {
+            color: #7030A0;
+            font-size: 2rem;
+            font-weight: 600;
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+<div class="container py-5">
+    <div class="logo-section">
+        <img src="/logo" alt="Orion Logo" class="orion-logo">
+        <h2 class="analytics-text">Analytics</h2>
+    </div>
+    <h1 class="mb-4 text-center">Orion Dashboard - Home</h1>
+    <div class="row g-4 mb-5">
+        <div class="col-md-3">
+            <div class="feature-card p-4 text-center h-100" onclick="window.location.href='/operator_dashboard'">
+                <div class="feature-icon mb-3"><i class="fa-solid fa-chart-line"></i></div>
+                <h5>Operator HTML Dashboard</h5>
+                <p class="text-muted">View the interactive operator dashboard with real-time data.</p>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="feature-card p-4 text-center h-100" onclick="window.location.href='/status_flow'">
+                <div class="feature-icon mb-3"><i class="fa-solid fa-project-diagram"></i></div>
+                <h5>Status Flow Dashboard</h5>
+                <p class="text-muted">Explore advanced status flow visualizations and transitions.</p>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="feature-card p-4 text-center h-100" onclick="window.location.href='/excel_reports'">
+                <div class="feature-icon mb-3"><i class="fa-solid fa-file-excel"></i></div>
+                <h5>Operator Excel Reports</h5>
+                <p class="text-muted">Generate and download Excel/CSV reports for operators.</p>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="feature-card p-4 text-center h-100" onclick="window.location.href='/data_processing'">
+                <div class="feature-icon mb-3"><i class="fa-solid fa-file-upload"></i></div>
+                <h5>Data Processing</h5>
+                <p class="text-muted">Upload and process operator and vehicle audit files.</p>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!-- Transition Matrix Tab Content -->
+<div class="tab-pane fade" id="transition-matrix" role="tabpanel">
+    <div class="card">
+        <div class="card-header">
+            <h4 class="mb-0">
+                <i class="fas fa-project-diagram me-2"></i>
+                Transition Matrix
+            </h4>
+            <p class="mb-0 mt-2 text-muted">
+                This matrix shows the probability of an operator transitioning from one status (row) to another (column).
+            </p>
+        </div>
+        <div class="card-body">
+            {% if happy_path_matrix %}
+                <div class="table-responsive">
+                    <table class="table table-bordered table-sm text-center transition-matrix-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 120px; vertical-align: bottom;">From \ To</th>
+                                {% for status_info in happy_path_matrix.header %}
+                                    <th data-bg-color="#{{ status_info.color }}" style="color: white; vertical-align: bottom; white-space: nowrap; writing-mode: vertical-rl; text-orientation: mixed; transform: rotate(180deg);" title="{{ status_info.name }}">
+                                        <span class="d-inline-block" style="transform: rotate(180deg); max-width: 80px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+                                            {{ status_info.name }}
+                                        </span>
+                                    </th>
+                                {% endfor %}
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for row in happy_path_matrix.matrix %}
+                                <tr>
+                                    {% set from_status_info = happy_path_matrix.from_statuses[loop.index0] %}
+                                    <th scope="row" class="text-start" data-bg-color="#{{ from_status_info.color }}" style="color: white; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 120px;" title="{{ from_status_info.name }}">
+                                        {{ from_status_info.name }}
+                                    </th>
+                                    {% for prob in row %}
+                                        {% set cell_value = prob * 100 %}
+                                        
+                                        {# -- By default, cells will inherit theme styles -- #}
+                                        {% set bg_color = none %}
+                                        {% set text_color = none %}
+
+                                        {# -- Apply heatmap colors for non-zero values -- #}
+                                        {% if cell_value > 0 %}
+                                            {% set text_color = '#212529' %} {# Force dark text for readability on light backgrounds #}
+                                            {% if cell_value > 90 %}{% set bg_color = '#FFD700' %}
+                                            {% elif cell_value > 75 %}{% set bg_color = '#FFC300' %}
+                                            {% elif cell_value > 60 %}{% set bg_color = '#FFD966' %}
+                                            {% elif cell_value > 40 %}{% set bg_color = '#FFEB99' %}
+                                            {% elif cell_value > 20 %}{% set bg_color = '#FFF7CC' %}
+                                            {% else %}{% set bg_color = '#FFFBEA' %}
+                                            {% endif %}
+                                        {% endif %}
+
+                                        {# -- Construct the style attribute only if needed -- #}
+                                        {% set style_attr = '' %}
+                                        {% if bg_color %}
+                                            {% set style_attr = 'background-color: ' ~ bg_color ~ '; color: ' ~ text_color ~ ';' %}
+                                        {% endif %}
+
+                                        <td {% if style_attr %}style="{{ style_attr }}"{% endif %} title="{{ "%.2f"|format(cell_value) }}%">
+                                            {{ "%.0f"|format(cell_value) }}
+                                        </td>
+                                    {% endfor %}
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <div class="alert alert-warning text-center">
+                    <i class="fas fa-exclamation-triangle me-2"></i>
+                    No transition matrix data available to display.
+                </div>
+            {% endif %}
+        </div>
+    </div>
+    <script>
+        (function() {
+            // This script is wrapped in an IIFE to avoid polluting the global scope.
+            // It applies background colors from 'data-bg-color' attributes to table headers.
+            // This is a workaround for aggressive linters that incorrectly flag Jinja syntax
+            // inside of style attributes.
+            const elementsWithColor = document.querySelectorAll('#transition-matrix [data-bg-color]');
+            elementsWithColor.forEach(el => {
+                el.style.backgroundColor = el.dataset.bgColor;
+            });
+        })();
+    </script>
+</div> 

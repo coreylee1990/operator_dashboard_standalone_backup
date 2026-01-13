@@ -1,0 +1,1122 @@
+<!-- Professional Time Series Analysis Tab -->
+<div class="tab-pane fade" id="time-series" role="tabpanel">
+    <div class="card">
+        <div class="card-header bg-gradient-primary text-white">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h4 class="mb-1">
+                        <i class="fas fa-chart-line me-2"></i>
+                        Advanced Time Series Analytics
+                    </h4>
+                    <p class="mb-0 opacity-75">28-Day Trend Analysis with Predictive Metrics</p>
+                </div>
+                <div class="d-flex gap-2">
+                    <button type="button" class="btn btn-light btn-sm" id="toggleTimeSeriesView">
+                        <i class="fas fa-chart-bar me-1"></i>Toggle Charts
+                    </button>
+                    <button type="button" class="btn btn-outline-light btn-sm" id="exportTimeSeriesData">
+                        <i class="fas fa-download me-1"></i>Export
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-body">
+            <!-- Key Metrics Summary Cards -->
+            <div class="row mb-4" id="timeSeriesSummaryCards">
+                <div class="col-md-3 mb-3">
+                    <div class="card h-100 border-primary">
+                        <div class="card-body text-center">
+                            <div class="text-primary mb-2">
+                                <i class="fas fa-users fa-2x"></i>
+                            </div>
+                            <h5 class="card-title">Total Operators</h5>
+                            <h3 class="text-primary" id="totalOperatorsCount">-</h3>
+                            <small class="text-muted">Current active count</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-3">
+                    <div class="card h-100 border-success">
+                        <div class="card-body text-center">
+                            <div class="text-success mb-2">
+                                <i class="fas fa-chart-line fa-2x"></i>
+                            </div>
+                            <h5 class="card-title">Avg Growth Rate</h5>
+                            <h3 class="text-success" id="avgGrowthRate">-</h3>
+                            <small class="text-muted">28-day trend</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-3">
+                    <div class="card h-100 border-warning">
+                        <div class="card-body text-center">
+                            <div class="text-warning mb-2">
+                                <i class="fas fa-clock fa-2x"></i>
+                            </div>
+                            <h5 class="card-title">Avg Days in Status</h5>
+                            <h3 class="text-warning" id="avgDaysInStatus">-</h3>
+                            <small class="text-muted">Current average</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-3">
+                    <div class="card h-100 border-info">
+                        <div class="card-body text-center">
+                            <div class="text-info mb-2">
+                                <i class="fas fa-rocket fa-2x"></i>
+                            </div>
+                            <h5 class="card-title">Momentum Score</h5>
+                            <h3 class="text-info" id="overallMomentum">-</h3>
+                            <small class="text-muted">System momentum</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {% if time_series_data %}
+                <!-- Interactive Charts Section -->
+                <div class="mb-4" id="timeSeriesCharts" style="display: none;">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="mb-0">
+                                <i class="fas fa-chart-area me-2"></i>
+                                Trend Visualization
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-lg-6 mb-4">
+                                    <h6 class="text-center mb-3">Status Count Trends</h6>
+                                    <canvas id="statusCountChart" height="300"></canvas>
+                                </div>
+                                <div class="col-lg-6 mb-4">
+                                    <h6 class="text-center mb-3">Average Days Trends</h6>
+                                    <canvas id="avgDaysChart" height="300"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Status Count Analysis Table -->
+                <div class="mb-5">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h5 class="mb-0">
+                            <i class="fas fa-users me-2"></i>
+                            Status Count Analysis
+                        </h5>
+                        <div class="btn-group btn-group-sm" role="group">
+                            <button type="button" class="btn btn-outline-primary active" data-filter="all">All</button>
+                            <button type="button" class="btn btn-outline-primary" data-filter="increasing">Increasing</button>
+                            <button type="button" class="btn btn-outline-primary" data-filter="decreasing">Decreasing</button>
+                        </div>
+                    </div>
+
+                    {% if time_series_data.count_analysis and time_series_data.count_analysis.rows %}
+                        <div class="table-responsive time-series-responsive">
+                            <table class="table table-hover table-sm time-series-table" id="statusCountTable">
+                                <thead class="table-dark">
+                                    <tr>
+                                        <th class="sticky-left text-center" style="min-width: 280px;">Status</th>
+                                        <th class="text-center" style="min-width: 100px;">Current</th>
+                                        <th class="text-center" style="min-width: 100px;">28d Ago</th>
+                                        <th class="text-center" style="min-width: 100px;">Growth</th>
+                                        <th class="text-center" style="min-width: 120px;">Trend</th>
+                                        <th class="text-center" style="min-width: 100px;">Forecast</th>
+                                        <th class="text-center" style="min-width: 100px;">Rate</th>
+                                        <th class="text-center" style="min-width: 100px;">Accel</th>
+                                        <th class="text-center" style="min-width: 120px;">Momentum</th>
+                                        <th class="text-center" style="min-width: 100px;">7d Avg</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for row in time_series_data.count_analysis.rows %}
+                                        <tr data-status="{{ row.status_name }}">
+                                            <th class="sticky-left status-header">
+                                                <div class="d-flex align-items-center">
+                                                    <span class="badge me-2 text-white fw-bold status-badge"
+                                                          data-status-color="{{ row.status_color|default('6c757d') }}">
+                                                        {{ row.status_name }}
+                                                    </span>
+                                                    <div class="trend-sparkline flex-fill" style="height: 24px;"></div>
+                                                </div>
+                                            </th>
+                                            {% for cell in row.data[:9] %}
+                                                <td class="text-center metric-cell"
+                                                    data-value="{{ cell.value|replace('N/A', '0')|replace(',', '')|replace('%', '')|replace('+', '')|replace('→', '')|replace('↗', '')|replace('↘', '')|replace('🚀', '')|replace('📉', '') }}"
+                                                    data-bg-color="{{ cell.bg_color|default('') }}"
+                                                    data-text-color="{{ cell.text_color|default('212529') }}">
+                                                    {{ cell.value | safe }}
+                                                </td>
+                                            {% endfor %}
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    {% else %}
+                        <div class="alert alert-info text-center">
+                            <i class="fas fa-info-circle me-2"></i>
+                            No status count analysis data available.
+                        </div>
+                    {% endif %}
+                </div>
+
+                <!-- Average Days Analysis Table -->
+                <div>
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h5 class="mb-0">
+                            <i class="fas fa-clock me-2"></i>
+                            Average Days in Status Analysis
+                        </h5>
+                        <div class="btn-group btn-group-sm" role="group">
+                            <button type="button" class="btn btn-outline-warning active" data-filter="all">All</button>
+                            <button type="button" class="btn btn-outline-warning" data-filter="improving">Improving</button>
+                            <button type="button" class="btn btn-outline-warning" data-filter="worsening">Worsening</button>
+                        </div>
+                    </div>
+
+                    {% if time_series_data.avg_days_analysis and time_series_data.avg_days_analysis.rows %}
+                        <div class="table-responsive time-series-responsive">
+                            <table class="table table-hover table-sm time-series-table" id="avgDaysTable">
+                                <thead class="table-dark">
+                                    <tr>
+                                        <th class="sticky-left text-center" style="min-width: 280px;">Status</th>
+                                        <th class="text-center" style="min-width: 100px;">Current Avg</th>
+                                        <th class="text-center" style="min-width: 100px;">28d Ago Avg</th>
+                                        <th class="text-center" style="min-width: 100px;">Growth</th>
+                                        <th class="text-center" style="min-width: 120px;">Trend</th>
+                                        <th class="text-center" style="min-width: 100px;">Forecast</th>
+                                        <th class="text-center" style="min-width: 100px;">Rate</th>
+                                        <th class="text-center" style="min-width: 100px;">Accel</th>
+                                        <th class="text-center" style="min-width: 120px;">Momentum</th>
+                                        <th class="text-center" style="min-width: 100px;">7d Avg</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for row in time_series_data.avg_days_analysis.rows %}
+                                        <tr data-status="{{ row.status_name }}">
+                                            <th class="sticky-left status-header">
+                                                <div class="d-flex align-items-center">
+                                                    <span class="badge me-2 text-white fw-bold status-badge"
+                                                          data-status-color="{{ row.status_color|default('6c757d') }}">
+                                                        {{ row.status_name }}
+                                                    </span>
+                                                    <div class="trend-sparkline flex-fill" style="height: 24px;"></div>
+                                                </div>
+                                            </th>
+                                            {% for cell in row.data[:9] %}
+                                                <td class="text-center metric-cell"
+                                                    data-value="{{ cell.value|replace('N/A', '0')|replace(',', '')|replace('%', '')|replace('+', '')|replace('→', '')|replace('↗', '')|replace('↘', '')|replace('🚀', '')|replace('📉', '') }}"
+                                                    data-bg-color="{{ cell.bg_color|default('') }}"
+                                                    data-text-color="{{ cell.text_color|default('212529') }}">
+                                                    {{ cell.value | safe }}
+                                                </td>
+                                            {% endfor %}
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    {% else %}
+                        <div class="alert alert-info text-center">
+                            <i class="fas fa-info-circle me-2"></i>
+                            No average days analysis data available.
+                        </div>
+                    {% endif %}
+                </div>
+            {% else %}
+                <div class="alert alert-warning text-center">
+                    <i class="fas fa-exclamation-triangle me-2"></i>
+                    No time series data available to display.
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Time Series Data for JavaScript -->
+    <script type="application/json" id="timeSeriesChartData">{{ time_series_data | tojson | safe }}</script>
+
+    <script>
+        (function() {
+            console.log('Advanced Time Series Analytics initializing...');
+
+            // Get data from the JSON script tag
+            function getTimeSeriesData() {
+                const scriptTag = document.getElementById('timeSeriesChartData');
+                if (scriptTag && scriptTag.textContent) {
+                    try {
+                        return JSON.parse(scriptTag.textContent);
+                    } catch (e) {
+                        console.error('Error parsing time series data:', e);
+                        return null;
+                    }
+                }
+                return null;
+            }
+
+            // Initialize summary cards
+            function updateSummaryCards() {
+                const data = getTimeSeriesData();
+
+                if (!data || !data.count_analysis || !data.count_analysis.rows) return;
+
+                let totalOperators = 0;
+                let totalGrowth = 0;
+                let totalAvgDays = 0;
+                let totalMomentum = 0;
+                let count = 0;
+
+                // Calculate from count analysis
+                data.count_analysis.rows.forEach(row => {
+                    if (row.data && row.data.length >= 9) {
+                        const current = parseFloat(row.data[0].value) || 0;
+                        const growth = parseFloat(row.data[2].value.replace('%', '')) || 0;
+                        const momentum = parseFloat(row.data[7].value.replace(/[^\d.-]/g, '')) || 0;
+
+                        totalOperators += current;
+                        totalGrowth += growth;
+                        totalMomentum += momentum;
+                        count++;
+                    }
+                });
+
+                // Calculate from avg days analysis
+                if (data.avg_days_analysis && data.avg_days_analysis.rows) {
+                    data.avg_days_analysis.rows.forEach(row => {
+                        if (row.data && row.data.length >= 1) {
+                            const avgDays = parseFloat(row.data[0].value) || 0;
+                            totalAvgDays += avgDays;
+                        }
+                    });
+                    totalAvgDays = totalAvgDays / data.avg_days_analysis.rows.length;
+                }
+
+                // Update cards
+                document.getElementById('totalOperatorsCount').textContent = totalOperators.toLocaleString();
+                document.getElementById('avgGrowthRate').textContent = count > 0 ? (totalGrowth / count).toFixed(1) + '%' : '-';
+                document.getElementById('avgDaysInStatus').textContent = totalAvgDays.toFixed(1) + ' days';
+                document.getElementById('overallMomentum').textContent = count > 0 ? (totalMomentum / count).toFixed(0) : '-';
+            }
+
+            // Apply cell colors using data attributes
+            function applyCellColors() {
+                const coloredCells = document.querySelectorAll('#time-series .metric-cell[data-bg-color]');
+                coloredCells.forEach(cell => {
+                    const bgColor = cell.dataset.bgColor;
+                    const textColor = cell.dataset.textColor;
+
+                    if (bgColor && bgColor.trim() !== '') {
+                        cell.style.setProperty('background-color', '#' + bgColor, 'important');
+                        cell.style.setProperty('color', '#' + textColor, 'important');
+                        cell.style.setProperty('font-weight', '600', 'important');
+                    }
+                });
+
+                // Apply status badge colors
+                const statusBadges = document.querySelectorAll('.status-badge[data-status-color]');
+                statusBadges.forEach(badge => {
+                    const color = badge.dataset.statusColor;
+                    if (color && color.trim() !== '') {
+                        badge.style.setProperty('background-color', '#' + color, 'important');
+                    }
+                });
+            }
+
+            // Initialize trend sparklines
+            function initializeSparklines() {
+                const sparklines = document.querySelectorAll('.trend-sparkline');
+
+                sparklines.forEach(container => {
+                    // Clear existing canvas
+                    while (container.firstChild) {
+                        container.removeChild(container.firstChild);
+                    }
+
+                    // Get data from the row's metric cells
+                    const row = container.closest('tr');
+                    const metricCells = row.querySelectorAll('.metric-cell');
+                    const values = Array.from(metricCells).slice(9).map(cell => {
+                        const val = parseFloat(cell.dataset.value) || 0;
+                        return val;
+                    }).filter(val => !isNaN(val));
+
+                    if (values.length < 2) return;
+
+                    // Create mini chart
+                    const canvas = document.createElement('canvas');
+                    canvas.width = 120;
+                    canvas.height = 24;
+                    canvas.style.width = '120px';
+                    canvas.style.height = '24px';
+                    container.appendChild(canvas);
+
+                    const ctx = canvas.getContext('2d');
+
+                    // Calculate scaling
+                    const minVal = Math.min(...values);
+                    const maxVal = Math.max(...values);
+                    const range = maxVal - minVal || 1;
+
+                    // Determine trend color
+                    const firstVal = values[0];
+                    const lastVal = values[values.length - 1];
+                    const isIncreasing = lastVal > firstVal;
+                    const isDecreasing = lastVal < firstVal;
+
+                    let color = '#6c757d'; // Gray for stable
+                    if (isIncreasing) color = '#28a745'; // Green
+                    if (isDecreasing) color = '#dc3545'; // Red
+
+                    // Draw sparkline
+                    ctx.strokeStyle = color;
+                    ctx.lineWidth = 1.5;
+                    ctx.lineCap = 'round';
+                    ctx.lineJoin = 'round';
+
+                    ctx.beginPath();
+                    values.forEach((value, index) => {
+                        const x = (index / (values.length - 1)) * (canvas.width - 4) + 2;
+                        const y = canvas.height - 2 - ((value - minVal) / range) * (canvas.height - 4);
+
+                        if (index === 0) {
+                            ctx.moveTo(x, y);
+                        } else {
+                            ctx.lineTo(x, y);
+                        }
+                    });
+                    ctx.stroke();
+
+                    // Add subtle fill
+                    ctx.globalAlpha = 0.1;
+                    ctx.lineTo(canvas.width - 2, canvas.height - 2);
+                    ctx.lineTo(2, canvas.height - 2);
+                    ctx.closePath();
+                    ctx.fillStyle = color;
+                    ctx.fill();
+                    ctx.globalAlpha = 1.0;
+                });
+            }
+
+            // Toggle charts visibility
+            document.getElementById('toggleTimeSeriesView').addEventListener('click', function() {
+                const chartsDiv = document.getElementById('timeSeriesCharts');
+                const isVisible = chartsDiv.style.display !== 'none';
+
+                if (isVisible) {
+                    chartsDiv.style.display = 'none';
+                    this.innerHTML = '<i class="fas fa-chart-bar me-1"></i>Show Charts';
+                } else {
+                    chartsDiv.style.display = 'block';
+                    this.innerHTML = '<i class="fas fa-table me-1"></i>Hide Charts';
+                    initializeCharts();
+                }
+            });
+
+            // Initialize interactive charts (Chart.js required)
+            function initializeCharts() {
+                const data = getTimeSeriesData();
+
+                if (!data || !window.Chart) return;
+
+                // Status Count Chart
+                const countCtx = document.getElementById('statusCountChart');
+                if (countCtx && data.count_analysis && data.count_analysis.rows) {
+                    const datasets = data.count_analysis.rows.slice(0, 8).map((row, index) => {
+                        const values = row.data.slice(9).map(cell => parseFloat(cell.value) || 0);
+                        const colors = ['#FF6384', '#36A2EB', '#FFCE56', '#4BC0C0', '#9966FF', '#FF9F40', '#FF6384', '#C9CBCF'];
+
+                        return {
+                            label: row.status_name,
+                            data: values,
+                            borderColor: colors[index % colors.length],
+                            backgroundColor: colors[index % colors.length] + '20',
+                            borderWidth: 2,
+                            fill: false,
+                            tension: 0.4
+                        };
+                    });
+
+                    new Chart(countCtx, {
+                        type: 'line',
+                        data: {
+                            labels: data.count_analysis.headers.slice(9).map(h => h.name),
+                            datasets: datasets
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            plugins: {
+                                legend: {
+                                    position: 'bottom',
+                                    labels: { boxWidth: 12, font: { size: 11 } }
+                                }
+                            },
+                            scales: {
+                                y: {
+                                    beginAtZero: true,
+                                    ticks: { precision: 0 }
+                                }
+                            }
+                        }
+                    });
+                }
+
+                // Average Days Chart
+                const avgCtx = document.getElementById('avgDaysChart');
+                if (avgCtx && data.avg_days_analysis && data.avg_days_analysis.rows) {
+                    const datasets = data.avg_days_analysis.rows.slice(0, 8).map((row, index) => {
+                        const values = row.data.slice(9).map(cell => parseFloat(cell.value) || 0);
+                        const colors = ['#FF6384', '#36A2EB', '#FFCE56', '#4BC0C0', '#9966FF', '#FF9F40', '#FF6384', '#C9CBCF'];
+
+                        return {
+                            label: row.status_name,
+                            data: values,
+                            borderColor: colors[index % colors.length],
+                            backgroundColor: colors[index % colors.length] + '20',
+                            borderWidth: 2,
+                            fill: false,
+                            tension: 0.4
+                        };
+                    });
+
+                    new Chart(avgCtx, {
+                        type: 'line',
+                        data: {
+                            labels: data.avg_days_analysis.headers.slice(9).map(h => h.name),
+                            datasets: datasets
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            plugins: {
+                                legend: {
+                                    position: 'bottom',
+                                    labels: { boxWidth: 12, font: { size: 11 } }
+                                }
+                            },
+                            scales: {
+                                y: {
+                                    beginAtZero: true,
+                                    ticks: { precision: 1 }
+                                }
+                            }
+                        }
+                    });
+                }
+            }
+
+            // Table filtering functionality
+            function initializeTableFilters() {
+                // Status Count Table filters
+                document.querySelectorAll('#statusCountTable .btn[data-filter]').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const filter = this.dataset.filter;
+                        const table = document.getElementById('statusCountTable');
+
+                        // Update active button
+                        this.parentElement.querySelectorAll('.btn').forEach(b => b.classList.remove('active'));
+                        this.classList.add('active');
+
+                        // Filter rows
+                        const rows = table.querySelectorAll('tbody tr');
+                        rows.forEach(row => {
+                            const trendCell = row.querySelector('td:nth-child(5)');
+                            if (!trendCell) return;
+
+                            const trend = trendCell.textContent.toLowerCase();
+                            let show = true;
+
+                            switch(filter) {
+                                case 'increasing':
+                                    show = trend.includes('increasing') || trend.includes('↗');
+                                    break;
+                                case 'decreasing':
+                                    show = trend.includes('decreasing') || trend.includes('↘');
+                                    break;
+                                default:
+                                    show = true;
+                            }
+
+                            row.style.display = show ? '' : 'none';
+                        });
+                    });
+                });
+
+                // Average Days Table filters
+                document.querySelectorAll('#avgDaysTable .btn[data-filter]').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const filter = this.dataset.filter;
+                        const table = document.getElementById('avgDaysTable');
+
+                        // Update active button
+                        this.parentElement.querySelectorAll('.btn').forEach(b => b.classList.remove('active'));
+                        this.classList.add('active');
+
+                        // Filter rows
+                        const rows = table.querySelectorAll('tbody tr');
+                        rows.forEach(row => {
+                            const trendCell = row.querySelector('td:nth-child(5)');
+                            if (!trendCell) return;
+
+                            const trend = trendCell.textContent.toLowerCase();
+                            let show = true;
+
+                            switch(filter) {
+                                case 'improving':
+                                    show = trend.includes('faster') || trend.includes('improvement');
+                                    break;
+                                case 'worsening':
+                                    show = trend.includes('slower') || trend.includes('deterioration');
+                                    break;
+                                default:
+                                    show = true;
+                            }
+
+                            row.style.display = show ? '' : 'none';
+                        });
+                    });
+                });
+            }
+
+            // Export functionality
+            document.getElementById('exportTimeSeriesData').addEventListener('click', function() {
+                const data = getTimeSeriesData();
+
+                if (!data) {
+                    alert('No data available to export');
+                    return;
+                }
+
+                // Create CSV content
+                let csv = 'Status Analysis Export\n\n';
+
+                // Status Count Analysis
+                csv += 'STATUS COUNT ANALYSIS\n';
+                csv += 'Status,Current,28d Ago,Growth,Trend,Forecast,Rate,Accel,Momentum,7d Avg\n';
+
+                if (data.count_analysis && data.count_analysis.rows) {
+                    data.count_analysis.rows.forEach(row => {
+                        const values = row.data.slice(0, 9).map(cell => `"${cell.value}"`);
+                        csv += `${row.status_name},${values.join(',')}\n`;
+                    });
+                }
+
+                csv += '\nAVERAGE DAYS ANALYSIS\n';
+                csv += 'Status,Current Avg,28d Ago Avg,Growth,Trend,Forecast,Rate,Accel,Momentum,7d Avg\n';
+
+                if (data.avg_days_analysis && data.avg_days_analysis.rows) {
+                    data.avg_days_analysis.rows.forEach(row => {
+                        const values = row.data.slice(0, 9).map(cell => `"${cell.value}"`);
+                        csv += `${row.status_name},${values.join(',')}\n`;
+                    });
+                }
+
+                // Download CSV
+                const blob = new Blob([csv], { type: 'text/csv' });
+                const url = window.URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `time_series_analysis_${new Date().toISOString().split('T')[0]}.csv`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                window.URL.revokeObjectURL(url);
+            });
+
+            // Global Filters Integration
+            document.addEventListener('globalFiltersChanged', function(event) {
+                console.log('Time Series: Received global filter change event', event.detail);
+                
+                // Show loading indicator
+                const cardBody = document.querySelector('#time-series .card-body');
+                if (cardBody) {
+                    const existingIndicator = cardBody.querySelector('.filter-indicator');
+                    if (existingIndicator) existingIndicator.remove();
+                    
+                    const loadingIndicator = document.createElement('div');
+                    loadingIndicator.className = 'filter-indicator alert alert-info py-2 mb-3';
+                    loadingIndicator.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Recalculating time series data...';
+                    cardBody.insertBefore(loadingIndicator, cardBody.firstChild);
+                    
+                    // Make API call to get filtered time series data
+                    fetch('/api/time_series', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify(event.detail)
+                    })
+                    .then(response => response.json())
+                    .then(filteredData => {
+                        if (filteredData.error) {
+                            throw new Error(filteredData.error);
+                        }
+                        
+                        console.log('Time Series: Received filtered data', filteredData);
+                        
+                        // Update the time series data in the page
+                        updateTimeSeriesWithFilteredData(filteredData);
+                        
+                        // Update loading indicator to success
+                        loadingIndicator.className = 'filter-indicator alert alert-success py-2 mb-3';
+                        loadingIndicator.innerHTML = '<i class="fas fa-filter me-2"></i>Time Series data filtered by: ' +
+                            Object.entries(event.detail)
+                                .filter(([key, value]) => value && value !== '')
+                                .map(([key, value]) => `${key}: ${Array.isArray(value) ? value.length + ' items' : value}`)
+                                .join(', ') +
+                            '. <small class="text-muted">Data has been recalculated based on current filters.</small>';
+                        
+                        // Auto-hide success message after 5 seconds
+                        setTimeout(() => {
+                            if (loadingIndicator && loadingIndicator.parentNode) {
+                                loadingIndicator.remove();
+                            }
+                        }, 5000);
+                    })
+                    .catch(error => {
+                        console.error('Time Series: Error fetching filtered data', error);
+                        
+                        // Update loading indicator to error
+                        loadingIndicator.className = 'filter-indicator alert alert-danger py-2 mb-3';
+                        loadingIndicator.innerHTML = '<i class="fas fa-exclamation-triangle me-2"></i>Error filtering time series data: ' + error.message;
+                        
+                        // Auto-hide error message after 10 seconds
+                        setTimeout(() => {
+                            if (loadingIndicator && loadingIndicator.parentNode) {
+                                loadingIndicator.remove();
+                            }
+                        }, 10000);
+                    });
+                }
+            });
+            
+            // Update time series display with filtered data
+            function updateTimeSeriesWithFilteredData(filteredData) {
+                console.log('Updating time series with filtered data', filteredData);
+                
+                // Update summary cards
+                updateSummaryCardsFromFilteredData(filteredData);
+                
+                // Update count analysis table
+                if (filteredData.count_analysis && filteredData.count_analysis.rows) {
+                    updateCountAnalysisTable(filteredData.count_analysis);
+                }
+                
+                // Update average days analysis table
+                if (filteredData.avg_days_analysis && filteredData.avg_days_analysis.rows) {
+                    updateAvgDaysAnalysisTable(filteredData.avg_days_analysis);
+                }
+                
+                // Update sparklines
+                setTimeout(() => {
+                    initializeSparklines();
+                }, 100);
+                
+                // Update charts if they're visible
+                if (document.getElementById('timeSeriesCharts').style.display !== 'none') {
+                    initializeCharts();
+                }
+            }
+            
+            // Update summary cards with filtered data
+            function updateSummaryCardsFromFilteredData(filteredData) {
+                if (!filteredData || !filteredData.count_analysis || !filteredData.count_analysis.rows) return;
+                
+                let totalOperators = 0;
+                let totalGrowth = 0;
+                let totalAvgDays = 0;
+                let totalMomentum = 0;
+                let count = 0;
+                
+                // Calculate from count analysis
+                filteredData.count_analysis.rows.forEach(row => {
+                    if (row.data && row.data.length >= 9) {
+                        const current = parseFloat(row.data[0].value) || 0;
+                        const growth = parseFloat(row.data[2].value.replace('%', '')) || 0;
+                        const momentum = parseFloat(row.data[7].value.replace(/[^\d.-]/g, '')) || 0;
+                        
+                        totalOperators += current;
+                        totalGrowth += growth;
+                        totalMomentum += momentum;
+                        count++;
+                    }
+                });
+                
+                // Calculate from avg days analysis
+                if (filteredData.avg_days_analysis && filteredData.avg_days_analysis.rows) {
+                    filteredData.avg_days_analysis.rows.forEach(row => {
+                        if (row.data && row.data.length >= 1) {
+                            const avgDays = parseFloat(row.data[0].value) || 0;
+                            totalAvgDays += avgDays;
+                        }
+                    });
+                    totalAvgDays = totalAvgDays / filteredData.avg_days_analysis.rows.length;
+                }
+                
+                // Update cards
+                document.getElementById('totalOperatorsCount').textContent = totalOperators.toLocaleString();
+                document.getElementById('avgGrowthRate').textContent = count > 0 ? (totalGrowth / count).toFixed(1) + '%' : '-';
+                document.getElementById('avgDaysInStatus').textContent = totalAvgDays.toFixed(1) + ' days';
+                document.getElementById('overallMomentum').textContent = count > 0 ? (totalMomentum / count).toFixed(0) : '-';
+            }
+            
+            // Update count analysis table with filtered data
+            function updateCountAnalysisTable(countAnalysis) {
+                const tableBody = document.querySelector('#statusCountTable tbody');
+                if (!tableBody || !countAnalysis.rows) return;
+                
+                // Clear existing rows
+                tableBody.innerHTML = '';
+                
+                // Add new rows
+                countAnalysis.rows.forEach(row => {
+                    const tr = document.createElement('tr');
+                    tr.setAttribute('data-status', row.status_name);
+                    
+                    // Status header cell
+                    const th = document.createElement('th');
+                    th.className = 'sticky-left status-header';
+                    th.innerHTML = `
+                        <div class="d-flex align-items-center">
+                            <span class="badge me-2 text-white fw-bold status-badge"
+                                  data-status-color="${row.status_color || '6c757d'}">
+                                ${row.status_name}
+                            </span>
+                            <div class="trend-sparkline flex-fill" style="height: 24px;"></div>
+                        </div>
+                    `;
+                    tr.appendChild(th);
+                    
+                    // Data cells
+                    row.data.slice(0, 9).forEach(cell => {
+                        const td = document.createElement('td');
+                        td.className = 'text-center metric-cell';
+                        td.setAttribute('data-value', (cell.value || '').replace(/[^\d.-]/g, '') || '0');
+                        if (cell.bg_color) {
+                            td.setAttribute('data-bg-color', cell.bg_color);
+                        }
+                        if (cell.text_color) {
+                            td.setAttribute('data-text-color', cell.text_color);
+                        }
+                        td.innerHTML = cell.value || '';
+                        tr.appendChild(td);
+                    });
+                    
+                    tableBody.appendChild(tr);
+                });
+                
+                // Re-apply cell colors
+                applyCellColors();
+                
+                // Re-initialize DataTable if it exists
+                if ($.fn.DataTable.isDataTable('#statusCountTable')) {
+                    $('#statusCountTable').DataTable().destroy();
+                }
+                
+                // Re-initialize table as DataTable
+                $('#statusCountTable').DataTable({
+                    responsive: true,
+                    paging: false,
+                    searching: false,
+                    info: false,
+                    ordering: true,
+                    order: [[1, 'desc']], // Sort by current count
+                    columnDefs: [
+                        { orderable: false, targets: 0 }, // Status column not sortable
+                        { className: 'text-center', targets: '_all' }
+                    ]
+                });
+            }
+            
+            // Update average days analysis table with filtered data
+            function updateAvgDaysAnalysisTable(avgDaysAnalysis) {
+                const tableBody = document.querySelector('#avgDaysTable tbody');
+                if (!tableBody || !avgDaysAnalysis.rows) return;
+                
+                // Clear existing rows
+                tableBody.innerHTML = '';
+                
+                // Add new rows
+                avgDaysAnalysis.rows.forEach(row => {
+                    const tr = document.createElement('tr');
+                    tr.setAttribute('data-status', row.status_name);
+                    
+                    // Status header cell
+                    const th = document.createElement('th');
+                    th.className = 'sticky-left status-header';
+                    th.innerHTML = `
+                        <div class="d-flex align-items-center">
+                            <span class="badge me-2 text-white fw-bold status-badge"
+                                  data-status-color="${row.status_color || '6c757d'}">
+                                ${row.status_name}
+                            </span>
+                            <div class="trend-sparkline flex-fill" style="height: 24px;"></div>
+                        </div>
+                    `;
+                    tr.appendChild(th);
+                    
+                    // Data cells
+                    row.data.slice(0, 9).forEach(cell => {
+                        const td = document.createElement('td');
+                        td.className = 'text-center metric-cell';
+                        td.setAttribute('data-value', (cell.value || '').replace(/[^\d.-]/g, '') || '0');
+                        if (cell.bg_color) {
+                            td.setAttribute('data-bg-color', cell.bg_color);
+                        }
+                        if (cell.text_color) {
+                            td.setAttribute('data-text-color', cell.text_color);
+                        }
+                        td.innerHTML = cell.value || '';
+                        tr.appendChild(td);
+                    });
+                    
+                    tableBody.appendChild(tr);
+                });
+                
+                // Re-apply cell colors
+                applyCellColors();
+                
+                // Re-initialize DataTable if it exists
+                if ($.fn.DataTable.isDataTable('#avgDaysTable')) {
+                    $('#avgDaysTable').DataTable().destroy();
+                }
+                
+                // Re-initialize table as DataTable
+                $('#avgDaysTable').DataTable({
+                    responsive: true,
+                    paging: false,
+                    searching: false,
+                    info: false,
+                    ordering: true,
+                    order: [[1, 'desc']], // Sort by current avg days
+                    columnDefs: [
+                        { orderable: false, targets: 0 }, // Status column not sortable
+                        { className: 'text-center', targets: '_all' }
+                    ]
+                });
+            }
+            
+            // Initialize everything
+            updateSummaryCards();
+            applyCellColors();
+            initializeSparklines();
+            initializeTableFilters();
+
+            console.log('Advanced Time Series Analytics initialized successfully');
+        })();
+    </script>
+</div>
+
+<style>
+.time-series-table th, .time-series-table td {
+    white-space: nowrap;
+    font-size: 0.8rem;
+    min-width: 60px;
+}
+.sticky-left {
+    position: -webkit-sticky;
+    position: sticky;
+    left: 0;
+    z-index: 2;
+    background-color: var(--bs-body-bg) !important;
+    box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+}
+.status-header {
+    color: white !important;
+    min-width: 250px;
+    padding: 0.5rem 0.75rem !important;
+}
+
+.status-header .d-flex {
+    width: 100%;
+}
+
+.status-header .badge {
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+.status-header .trendline-sparkline {
+    flex-shrink: 0;
+    margin-left: auto;
+}
+
+/* Enhanced table responsiveness for Time Series */
+.time-series-responsive {
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: visible;
+    -webkit-overflow-scrolling: touch;
+    border: 1px solid var(--bs-border-color);
+    border-radius: 0.375rem;
+}
+
+.time-series-responsive::-webkit-scrollbar {
+    height: 10px;
+}
+
+.time-series-responsive::-webkit-scrollbar-track {
+    background: var(--bs-light);
+    border-radius: 5px;
+}
+
+.time-series-responsive::-webkit-scrollbar-thumb {
+    background: var(--bs-secondary);
+    border-radius: 5px;
+    border: 2px solid var(--bs-light);
+}
+
+.time-series-responsive::-webkit-scrollbar-thumb:hover {
+    background: var(--bs-primary);
+}
+
+.time-series-responsive table {
+    min-width: 1200px; /* Ensure minimum width for horizontal scrolling */
+    margin-bottom: 0;
+}
+
+/* Ensure table doesn't break on small screens */
+@media (max-width: 768px) {
+    .time-series-table {
+        font-size: 0.7rem;
+    }
+    
+    .time-series-table th, .time-series-table td {
+        padding: 0.25rem;
+        min-width: 50px;
+    }
+    
+    .sticky-left {
+        min-width: 150px;
+    }
+    
+    .trendline-sparkline {
+        width: 40px !important;
+        height: 16px !important;
+    }
+}
+
+/* Dark mode support for sticky columns */
+[data-bs-theme="dark"] .sticky-left {
+    background-color: rgba(33, 37, 41, 0.95) !important;
+    border-right: 2px solid var(--bs-border-color);
+}
+
+/* Status badge styling */
+.status-badge {
+    min-width: 140px;
+    font-size: 0.75rem;
+    padding: 0.25rem 0.5rem;
+}
+
+/* Metric cell styling */
+.metric-cell {
+    font-weight: 500;
+}
+
+/* Summary cards styling */
+.card h3 {
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+/* Chart containers */
+#timeSeriesCharts .card-body {
+    padding: 1.5rem;
+}
+
+/* Filter buttons */
+.btn-group .btn {
+    border-radius: 0.375rem !important;
+}
+
+.btn-group .btn:not(:last-child) {
+    border-top-right-radius: 0 !important;
+    border-bottom-right-radius: 0 !important;
+}
+
+.btn-group .btn:not(:first-child) {
+    border-top-left-radius: 0 !important;
+    border-bottom-left-radius: 0 !important;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1200px) {
+    .time-series-responsive table {
+        min-width: 1000px;
+    }
+    
+    .status-badge {
+        min-width: 120px;
+        font-size: 0.7rem;
+    }
+}
+
+@media (max-width: 992px) {
+    .time-series-responsive table {
+        min-width: 800px;
+    }
+    
+    .sticky-left {
+        min-width: 180px;
+    }
+    
+    .status-header .d-flex {
+        flex-direction: column;
+        align-items: flex-start !important;
+    }
+    
+    .trend-sparkline {
+        margin-top: 0.25rem;
+        margin-left: 0 !important;
+    }
+}
+
+/* Loading states */
+.filter-indicator {
+    border-radius: 0.375rem;
+}
+
+/* Enhanced scrollbar styling */
+.time-series-responsive::-webkit-scrollbar {
+    height: 12px;
+}
+
+.time-series-responsive::-webkit-scrollbar-track {
+    background: var(--bs-light);
+    border-radius: 6px;
+    border: 1px solid var(--bs-border-color);
+}
+
+.time-series-responsive::-webkit-scrollbar-thumb {
+    background: var(--bs-secondary);
+    border-radius: 6px;
+    border: 2px solid var(--bs-light);
+}
+
+.time-series-responsive::-webkit-scrollbar-thumb:hover {
+    background: var(--bs-primary);
+}
+
+/* Animation for filter transitions */
+.table tbody tr {
+    transition: opacity 0.3s ease;
+}
+
+.table tbody tr[style*="display: none"] {
+    opacity: 0;
+}
+
+/* Sparkline container styling */
+.trend-sparkline {
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+/* Card header gradient */
+.bg-gradient-primary {
+    background: linear-gradient(135deg, var(--bs-primary) 0%, var(--bs-info) 100%);
+}
+</style>

@@ -1,0 +1,582 @@
+{# Extends base template #}
+{% extends "base.html" %}
+
+{# Set page title #}
+{% block title %}Operator Dashboard - Orion Tech Audits{% endblock %}
+
+{# Add Flatpickr CSS and Analytics Dashboard CSS #}
+{% block extra_css %}
+<!-- Flatpickr CSS -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+<!-- Analytics Dashboard CSS -->
+<link rel="stylesheet" href="{{ static_path_prefix }}css/analytics-dashboard.css">
+{% endblock %}
+
+{# Main content block #}
+{% block content %}
+{# KPI Summary Cards - Always visible at the top #}
+{% include "components/kpi_summary_cards.html" %}
+
+{# Tab Content section (tabs now in header) #}
+<!-- Tab Content -->
+<div class="tab-content mt-4" id="dashboardTabsContent">
+    {# Include all tab components #}
+    {% include "components/Sheets/operators.html" %}
+
+    {% include "components/Sheets/status_analysis.html" %}
+
+    {% include "components/Sheets/analytics_dashboard.html" %}
+
+    {% include "components/Sheets/transitions.html" %}
+
+    {% include "components/Sheets/happy_path.html" %}
+
+    {% include "components/Sheets/transition_matrix.html" %}
+
+    {% include "components/Sheets/time_series.html" %}
+</div>
+{% endblock %}
+
+{# JavaScript section #}
+{% block extra_js %}
+
+{# Data script tags to avoid linter issues with Jinja template variables #}
+<script type="application/json" id="status-chart-data">{{ status_chart_data | tojson_safe | safe }}</script>
+<script type="application/json" id="operators-data">{{ analytics_data.operators_data | tojson_safe | safe }}</script>
+<script type="application/json" id="analytics-data">{{ analytics_data | tojson_safe | safe }}</script>
+<script type="application/json" id="summary-stats">{{ summary_stats | tojson_safe | safe }}</script>
+
+<script>
+    // Adjust columns on tab change to fix alignment issues with DataTables
+    document.addEventListener('DOMContentLoaded', function() {
+        // Use a more robust selector to handle both main tabs and sub-tabs (pills)
+        const tabTriggers = document.querySelectorAll('button[data-bs-toggle="tab"], button[data-bs-toggle="pill"]');
+        
+        // Add event listeners for tab changes
+        tabTriggers.forEach(function(trigger) {
+            trigger.addEventListener('shown.bs.tab', function(e) {
+                const targetPaneID = e.target.getAttribute('data-bs-target');
+                if (!targetPaneID) return;
+
+                const targetPane = document.querySelector(targetPaneID);
+                if (!targetPane) return;
+
+                // Find all tables that are initialized as DataTables within the activated pane
+                const tables = targetPane.querySelectorAll('.dataTable');
+                tables.forEach(function(table) {
+                    try {
+                        // Use the DataTables API to adjust column sizes
+                        const dataTable = $(table).DataTable();
+                        dataTable.columns.adjust();
+                    } catch (error) {
+                        console.error("Failed to adjust DataTable columns:", error);
+                    }
+                });
+
+                // Handle nested tabs
+                const activeSubPane = targetPane.querySelector('.tab-pane.active, .tab-pane.show');
+                if (activeSubPane) {
+                    const subTables = activeSubPane.querySelectorAll('.dataTable');
+                    subTables.forEach(function(table) {
+                        try {
+                            const dataTable = $(table).DataTable();
+                            dataTable.columns.adjust();
+                        } catch (error) {
+                            console.error("Failed to adjust nested DataTable columns:", error);
+                        }
+                    });
+                }
+            });
+        });
+
+        // Load data from JSON script tags to avoid linter issues
+        const statusChartDataElement = document.getElementById('status-chart-data');
+        const statusChartData = statusChartDataElement ? JSON.parse(statusChartDataElement.textContent) : null;
+        
+        const operatorsDataElement = document.getElementById('operators-data');
+        const analyticsDataElement = document.getElementById('analytics-data');
+        
+        // Initialize analytics data for the dashboard
+        window.operators_data = operatorsDataElement ? JSON.parse(operatorsDataElement.textContent) : null;
+        window.analytics_data = analyticsDataElement ? JSON.parse(analyticsDataElement.textContent) : null;
+        
+        const currentCtx = document.getElementById('currentOperatorsChart');
+        
+        if (currentCtx) {
+            new Chart(currentCtx, {
+                type: 'bar',
+                data: {
+                    labels: statusChartData.labels,
+                    datasets: [{
+                        label: 'Current Operators',
+                        data: statusChartData.data,
+                        backgroundColor: statusChartData.colors.map(color => color + '80'),
+                        borderColor: statusChartData.colors,
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false }, title: { display: true, text: 'Current Operators by Status' } },
+                    scales: {
+                        y: { beginAtZero: true, title: { display: true, text: 'Number of Operators' } },
+                        x: { title: { display: true, text: 'Status' } }
+                    }
+                }
+            });
+        }
+    });
+</script>
+
+{# Load Flatpickr library #}
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+
+{# Load Analytics Dashboard JavaScript #}
+<script src="{{ static_path_prefix }}js/analytics-dashboard.js"></script>
+
+<script>
+// Enhanced Date Filter with Flatpickr Date Pickers
+function createDateFilter(column, title) {
+    console.log('Creating enhanced date filter for: ' + title);
+    
+    // Create filter container and button
+    const headerCell = $(column.header());
+    const container = $('<div class="date-filter-container mt-2"></div>');
+    
+    const filterButton = $(`
+        <button type="button" class="btn btn-outline-primary btn-sm date-filter-btn" style="font-size: 0.75rem;" title="Filter ${title}">
+            <i class="fas fa-calendar-alt"></i>
+        </button>
+    `);
+    
+    container.append(filterButton);
+    headerCell.append(container);
+    
+    // Create unique modal ID
+    const modalId = `dateFilterModal_${Math.random().toString(36).substr(2, 9)}`;
+    console.log('Creating modal with ID: ' + modalId);
+    
+    // Create modal structure
+    const dateModal = $(`
+        <div class="date-filter-modal" id="${modalId}" style="display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: 999999; background: rgba(0,0,0,0.6);">
+            <div class="date-filter-popup" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: white; border-radius: 12px; box-shadow: 0 20px 60px rgba(0,0,0,0.4); padding: 0; min-width: 350px; max-width: 450px; border: 1px solid #ddd;">
+                <div class="date-filter-header" style="padding: 20px 24px; border-bottom: 1px solid #e9ecef; background: linear-gradient(135deg, #007bff 0%, #0056b3 100%); color: white; border-radius: 12px 12px 0 0;">
+                    <h5 class="mb-0" style="font-weight: 600; display: flex; align-items: center;">
+                        <i class="fas fa-calendar-alt me-2"></i>
+                        Filter ${title}
+                    </h5>
+                </div>
+                <div class="date-filter-content" style="padding: 24px;">
+                    <div class="form-group mb-3">
+                        <label class="form-label text-muted" style="font-size: 0.9rem; font-weight: 500; margin-bottom: 8px; display: block;">From Date:</label>
+                        <input type="text" class="form-control date-from flatpickr-input" placeholder="Click to select date..." style="border: 2px solid #e9ecef; border-radius: 8px; padding: 12px 16px; font-size: 1rem; cursor: pointer;" readonly />
+                    </div>
+                    <div class="form-group mb-4">
+                        <label class="form-label text-muted" style="font-size: 0.9rem; font-weight: 500; margin-bottom: 8px; display: block;">To Date:</label>
+                        <input type="text" class="form-control date-to flatpickr-input" placeholder="Click to select date..." style="border: 2px solid #e9ecef; border-radius: 8px; padding: 12px 16px; font-size: 1rem; cursor: pointer;" readonly />
+                    </div>
+                    <div class="date-range-shortcuts mb-4" style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+                        <button type="button" class="btn btn-outline-secondary btn-sm shortcut-btn" data-range="today" style="padding: 8px 12px;">Today</button>
+                        <button type="button" class="btn btn-outline-secondary btn-sm shortcut-btn" data-range="week" style="padding: 8px 12px;">This Week</button>
+                        <button type="button" class="btn btn-outline-secondary btn-sm shortcut-btn" data-range="month" style="padding: 8px 12px;">This Month</button>
+                        <button type="button" class="btn btn-outline-secondary btn-sm shortcut-btn" data-range="year" style="padding: 8px 12px;">This Year</button>
+                    </div>
+                </div>
+                <div class="date-filter-footer" style="padding: 16px 24px; border-top: 1px solid #e9ecef; background: #f8f9fa; border-radius: 0 0 12px 12px; display: flex; gap: 12px; justify-content: space-between;">
+                    <button type="button" class="btn btn-outline-warning btn-sm clear-dates-btn" style="padding: 8px 16px;">
+                        <i class="fas fa-times me-1"></i>Clear
+                    </button>
+                    <div style="display: flex; gap: 8px;">
+                        <button type="button" class="btn btn-outline-secondary btn-sm cancel-date-btn" style="padding: 8px 16px;">Cancel</button>
+                        <button type="button" class="btn btn-primary btn-sm apply-date-btn" style="padding: 8px 16px;">
+                            <i class="fas fa-check me-1"></i>Apply Filter
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    `);
+    
+    // Append modal to body
+    $('body').append(dateModal);
+    console.log('Modal appended to body: ' + modalId);
+    
+    // Initialize Flatpickr date pickers
+    let fromDatePicker, toDatePicker;
+    
+    // Event handlers for container clicks
+    container.on('click', function(e) {
+        e.stopPropagation();
+        e.preventDefault();
+    });
+    
+    // Show modal handler
+    filterButton.on('click', function(e) {
+        e.stopPropagation();
+        e.preventDefault();
+        
+        console.log('Date filter button clicked for: ' + title);
+        
+        // Hide other modals
+        $('.date-filter-modal').hide();
+        
+        // Show current modal
+        dateModal.show();
+        console.log('Modal shown: ' + modalId);
+        
+        // Initialize Flatpickr
+        setTimeout(function() {
+            if (!fromDatePicker) {
+                fromDatePicker = flatpickr(dateModal.find('.date-from')[0], {
+                    dateFormat: "Y-m-d",
+                    allowInput: true,
+                    clickOpens: true,
+                    theme: "light",
+                    static: false,
+                    onReady: function() {
+                        console.log('From date picker ready for ' + title);
+                    }
+                });
+                
+                toDatePicker = flatpickr(dateModal.find('.date-to')[0], {
+                    dateFormat: "Y-m-d",
+                    allowInput: true,
+                    clickOpens: true,
+                    theme: "light",
+                    static: false,
+                    onReady: function() {
+                        console.log('To date picker ready for ' + title);
+                    }
+                });
+                
+                console.log('Flatpickr instances created successfully for ' + title);
+            }
+            
+            // Auto-open first picker
+            if (fromDatePicker) {
+                fromDatePicker.open();
+            }
+        }, 150);
+        
+        return false;
+    });
+    
+    // Modal close handlers
+    dateModal.on('click', function(e) {
+        if (e.target === this) {
+            console.log('Closing modal via backdrop click');
+            if (fromDatePicker) fromDatePicker.close();
+            if (toDatePicker) toDatePicker.close();
+            dateModal.hide();
+        }
+    });
+    
+    dateModal.find('.cancel-date-btn').on('click', function() {
+        console.log('Closing modal via cancel button');
+        if (fromDatePicker) fromDatePicker.close();
+        if (toDatePicker) toDatePicker.close();
+        dateModal.hide();
+    });
+    
+    // Clear dates handler
+    dateModal.find('.clear-dates-btn').on('click', function() {
+        console.log('Clearing dates');
+        if (fromDatePicker) fromDatePicker.clear();
+        if (toDatePicker) toDatePicker.clear();
+        applyDateFilter();
+        dateModal.hide();
+    });
+    
+    // Date range shortcuts handler
+    dateModal.find('.shortcut-btn').on('click', function() {
+        const range = $(this).data('range');
+        console.log('Date shortcut clicked: ' + range);
+        
+        const today = new Date();
+        let fromDate, toDate;
+        
+        // Calculate date ranges based on shortcut
+        switch (range) {
+            case 'today':
+                fromDate = toDate = today.toISOString().split('T')[0];
+                break;
+            case 'week':
+                const weekStart = new Date(today);
+                weekStart.setDate(today.getDate() - today.getDay());
+                const weekEnd = new Date(weekStart);
+                weekEnd.setDate(weekStart.getDate() + 6);
+                fromDate = weekStart.toISOString().split('T')[0];
+                toDate = weekEnd.toISOString().split('T')[0];
+                break;
+            case 'month':
+                const monthStart = new Date(today.getFullYear(), today.getMonth(), 1);
+                const monthEnd = new Date(today.getFullYear(), today.getMonth() + 1, 0);
+                fromDate = monthStart.toISOString().split('T')[0];
+                toDate = monthEnd.toISOString().split('T')[0];
+                break;
+            case 'year':
+                const yearStart = new Date(today.getFullYear(), 0, 1);
+                const yearEnd = new Date(today.getFullYear(), 11, 31);
+                fromDate = yearStart.toISOString().split('T')[0];
+                toDate = yearEnd.toISOString().split('T')[0];
+                break;
+        }
+        
+        // Set date picker values
+        if (fromDatePicker && toDatePicker) {
+            fromDatePicker.setDate(fromDate);
+            toDatePicker.setDate(toDate);
+        }
+    });
+    
+    // Apply filter handler
+    dateModal.find('.apply-date-btn').on('click', function() {
+        console.log('Applying date filter');
+        applyDateFilter();
+        dateModal.hide();
+    });
+    
+    // Escape key handler
+    $(document).on('keydown', function(e) {
+        if (e.key === 'Escape' && dateModal.is(':visible')) {
+            console.log('Closing modal via Escape key');
+            if (fromDatePicker) fromDatePicker.close();
+            if (toDatePicker) toDatePicker.close();
+            dateModal.hide();
+        }
+    });
+    
+    // Apply date filter function
+    function applyDateFilter() {
+        const fromDate = fromDatePicker ? fromDatePicker.selectedDates[0] : null;
+        const toDate = toDatePicker ? toDatePicker.selectedDates[0] : null;
+        
+        console.log('Applying date filter:', { fromDate, toDate });
+        
+        // Custom search function for date range
+        $.fn.dataTable.ext.search.push(function(settings, data, dataIndex) {
+            if (settings.nTable.id !== 'operatorsTable') {
+                return true; // Skip other tables
+            }
+            
+            const columnIndex = column.index();
+            const cellDate = data[columnIndex];
+            
+            if (!cellDate || cellDate === '-' || cellDate === '') {
+                return !fromDate && !toDate; // Show empty dates only if no filter
+            }
+            
+            const date = new Date(cellDate);
+            
+            // Apply date range filter
+            if (fromDate && date < fromDate) {
+                return false;
+            }
+            
+            if (toDate) {
+                const endOfDay = new Date(toDate);
+                endOfDay.setHours(23, 59, 59, 999);
+                if (date > endOfDay) {
+                    return false;
+                }
+            }
+            
+            return true;
+        });
+        
+        // Redraw table with filter
+        column.table().draw();
+        
+        // Update filter button appearance
+        updateFilterButtonText();
+    }
+    
+    // Update filter button text function
+    function updateFilterButtonText() {
+        const fromDate = fromDatePicker ? fromDatePicker.selectedDates[0] : null;
+        const toDate = toDatePicker ? toDatePicker.selectedDates[0] : null;
+        
+        if (fromDate || toDate) {
+            let dateRange = '';
+            if (fromDate && toDate) {
+                dateRange = ` (${fromDate.toISOString().split('T')[0]} to ${toDate.toISOString().split('T')[0]})`;
+            } else if (fromDate) {
+                dateRange = ` (from ${fromDate.toISOString().split('T')[0]})`;
+            } else if (toDate) {
+                dateRange = ` (to ${toDate.toISOString().split('T')[0]})`;
+            }
+            
+                            filterButton.html(`<i class="fas fa-calendar-alt"></i>`)
+                        .removeClass('btn-outline-primary')
+                        .addClass('btn-primary');
+        } else {
+                            filterButton.html(`<i class="fas fa-calendar-alt"></i>`)
+                        .removeClass('btn-primary')
+                        .addClass('btn-outline-primary');
+        }
+    }
+}
+</script>
+
+{# CSS Styles #}
+<style>
+    /* Filter container styles */
+    .excel-filter-container {
+        position: relative;
+        z-index: 1000;
+    }
+    
+    /* Dropdown menu styles */
+    .excel-filter-container .dropdown-menu {
+        border: 1px solid #ccc;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        border-radius: 4px;
+        z-index: 9999 !important;
+        background: white;
+        min-width: 280px;
+        max-height: 400px;
+        overflow-y: auto;
+    }
+    
+    /* GLOBAL DROPDOWN Z-INDEX FIX */
+    .dropdown-menu {
+        z-index: 1070 !important;
+        position: absolute !important;
+    }
+    
+    .dropdown {
+        position: relative;
+        z-index: 1060;
+    }
+    
+    /* Card header dropdowns need even higher z-index */
+    .card-header .dropdown-menu {
+        z-index: 1080 !important;
+        position: absolute !important;
+        top: 100% !important;
+        left: 0 !important;
+        min-width: 160px !important;
+        background: white !important;
+        border: 1px solid #dee2e6 !important;
+        border-radius: 0.375rem !important;
+        box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15) !important;
+    }
+    
+    .card-header .dropdown {
+        z-index: 1070;
+        position: relative !important;
+    }
+    
+    /* Ensure card headers don't clip dropdowns */
+    .card-header {
+        overflow: visible !important;
+        position: relative !important;
+        z-index: 1060 !important;
+    }
+    
+    /* Ensure card body doesn't interfere */
+    .card-body {
+        overflow: visible !important;
+        position: relative !important;
+        z-index: 1050 !important;
+    }
+    
+    /* Ensure the entire card allows overflow */
+    .card {
+        overflow: visible !important;
+        position: relative !important;
+    }
+    
+    /* Checkbox styles */
+    .checkbox-container .form-check {
+        padding: 2px 0;
+        font-size: 0.9em;
+    }
+    
+    .checkbox-container .form-check-input {
+        margin-top: 0.2em;
+    }
+    
+    /* Button styles */
+    .excel-filter-container .btn {
+        font-size: 0.8em;
+        padding: 0.25rem 0.5rem;
+    }
+    
+    /* DataTables wrapper styles */
+    .dataTables_wrapper {
+        position: relative;
+        z-index: 1;
+    }
+    
+    /* Table header styles */
+    .table th {
+        position: relative;
+        z-index: 10;
+        overflow: visible;
+    }
+    
+    /* Table container styles */
+    .table-responsive {
+        overflow: visible !important;
+    }
+    
+    /* Filter input styles */
+    .excel-filter-container,
+    .excel-filter-container *,
+    .form-control {
+        cursor: default;
+    }
+    
+    /* Dropdown menu visibility */
+    .dropdown-menu.show {
+        z-index: 9999 !important;
+        display: block !important;
+    }
+    
+    /* Dropdown item styles */
+    .dropdown-item-text {
+        padding: 0.25rem 1rem;
+    }
+    
+    .dropdown-item-text .form-control {
+        cursor: text;
+    }
+    
+    /* Flatpickr calendar styles */
+    .flatpickr-calendar {
+        z-index: 9999999 !important;
+    }
+    
+    .flatpickr-calendar.open {
+        z-index: 9999999 !important;
+    }
+</style>
+
+<script>
+// D3.js Sparkline Charts - REMOVED
+// KPI cards and sparklines have been removed
+
+document.addEventListener('DOMContentLoaded', function() {
+    // Export table function
+    window.exportTable = function(tableId, format) {
+        try {
+            const table = $('#' + tableId).DataTable();
+            const button = table.button('.' + format + ':name');
+            if (button.length > 0) {
+                button.trigger();
+            } else {
+                // Fallback: trigger by index
+                const buttonMap = { 'copy': 0, 'csv': 1, 'excel': 2, 'pdf': 3, 'print': 4 };
+                if (buttonMap[format] !== undefined) {
+                    table.button(buttonMap[format]).trigger();
+                }
+            }
+        } catch (error) {
+            console.error('Export failed:', error);
+        }
+    };
+});
+</script>
+{% endblock %} 

@@ -1,0 +1,2637 @@
+{
+  "date": "2025-08-29",
+  "vehicles": [
+    {
+      "FleetName": "Fleet: 4280  CARAVAN/DODGE",
+      "FleetStatus": "SCRAPPED ",
+      "Provider": "BIG STAR-5",
+      "Annual_Insurance_Card": "2025-08-09",
+      "Vehicle_Registration": "2025-12-20",
+      "Division": "CA"
+    },
+    {
+      "FleetName": "Fleet: 4309 Spare CARAVAN/DODGE",
+      "FleetStatus": "SCRAPPED ",
+      "Provider": "BIG STAR-5",
+      "Annual_Insurance_Card": "2025-08-09",
+      "Vehicle_Registration": "2025-06-14",
+      "Division": "CA"
+    },
+    {
+      "FleetName": "Fleet: 4311 CARAVAN/DODGE",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Diamond Hill Transportation LLC",
+      "Annual_Insurance_Card": "2025-08-09",
+      "Vehicle_Registration": "2026-02-02",
+      "Division": "CA"
+    },
+    {
+      "FleetName": "Fleet: 4312 CARAVAN/DODGE",
+      "FleetStatus": "SCRAPPED ",
+      "Provider": "BIG STAR-5",
+      "Annual_Insurance_Card": "2025-08-09",
+      "Vehicle_Registration": "2026-01-02",
+      "Division": "CA"
+    },
+    {
+      "FleetName": "Fleet: 4313 Split CARAVAN/DODGE",
+      "FleetStatus": "SCRAPPED ",
+      "Provider": "BIG STAR-5",
+      "Annual_Insurance_Card": "2025-08-09",
+      "Vehicle_Registration": "2025-02-02",
+      "Division": "CA"
+    },
+    {
+      "FleetName": "Fleet: 4314 CARAVAN/DODGE",
+      "FleetStatus": "SCRAPPED ",
+      "Provider": "People First Transit LLC ",
+      "Annual_Insurance_Card": "2025-08-09",
+      "Vehicle_Registration": "2024-12-10",
+      "Division": "CA"
+    },
+    {
+      "FleetName": "Fleet: 4315 CARAVAN/DODGE",
+      "FleetStatus": "SCRAPPED ",
+      "Provider": "Hugo Family Transportation",
+      "Annual_Insurance_Card": "2025-08-09",
+      "Vehicle_Registration": "2025-03-24",
+      "Division": "CA"
+    },
+    {
+      "FleetName": "Fleet: 4370 Spare FUSION/FORD",
+      "FleetStatus": "UNASSIGNED",
+      "Provider": "HIGHER-SELF LLC",
+      "Annual_Insurance_Card": "2025-08-09",
+      "Vehicle_Registration": "2025-10-08",
+      "Division": "CA"
+    },
+    {
+      "FleetName": "Fleet: 4386  CARAVAN/DODGE",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Synergy Medical Transportation Inc.",
+      "Annual_Insurance_Card": "2025-08-09",
+      "Vehicle_Registration": "2026-01-20",
+      "Division": "CA"
+    },
+    {
+      "FleetName": "Fleet: 4387  CARAVAN/DODGE",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Synergy Medical Transportation Inc.",
+      "Annual_Insurance_Card": "2025-08-09",
+      "Vehicle_Registration": NaN,
+      "Division": "CA"
+    },
+    {
+      "FleetName": "Fleet: 4389  CARAVAN/DODGE",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Tri Valley Transportation Inc.",
+      "Annual_Insurance_Card": "2025-08-09",
+      "Vehicle_Registration": "2026-01-20",
+      "Division": "CA"
+    },
+    {
+      "FleetName": "Fleet: 4412 ESCAPE/FORD",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "REM Solutions LLC",
+      "Annual_Insurance_Card": "2025-08-09",
+      "Vehicle_Registration": "2025-10-08",
+      "Division": "CA"
+    },
+    {
+      "FleetName": "Fleet: 4413 ESCAPE/FORD",
+      "FleetStatus": "OOS- Accident",
+      "Provider": "BIG STAR-5",
+      "Annual_Insurance_Card": "2025-08-09",
+      "Vehicle_Registration": "2025-11-02",
+      "Division": "CA"
+    },
+    {
+      "FleetName": "Fleet: 4414 ESCAPE/FORD",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Monai&Son's LLC",
+      "Annual_Insurance_Card": "2025-08-09",
+      "Vehicle_Registration": "2025-10-08",
+      "Division": "CA"
+    },
+    {
+      "FleetName": "Fleet: 4415 ESCAPE/FORD",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Synergy Medical Transportation Inc.",
+      "Annual_Insurance_Card": "2025-08-09",
+      "Vehicle_Registration": "2025-10-08",
+      "Division": "CA"
+    },
+    {
+      "FleetName": "Fleet: 4416 ESCAPE/FORD",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Fowler Senior Transit LLC",
+      "Annual_Insurance_Card": "2025-08-09",
+      "Vehicle_Registration": "2025-10-08",
+      "Division": "CA"
+    },
+    {
+      "FleetName": "Fleet: 4500 CARAVAN/DODGE",
+      "FleetStatus": "OOS- Engine",
+      "Provider": "BIG STAR-5",
+      "Annual_Insurance_Card": "2025-08-09",
+      "Vehicle_Registration": "2025-06-30",
+      "Division": "CA"
+    },
+    {
+      "FleetName": "Fleet: 4502 CARAVAN/DODGE",
+      "FleetStatus": "OOS- Accident",
+      "Provider": "Synergy Medical Transportation Inc.",
+      "Annual_Insurance_Card": "2025-08-09",
+      "Vehicle_Registration": "2025-06-30",
+      "Division": "CA"
+    },
+    {
+      "FleetName": "Fleet: 4504 CARAVAN/DODGE",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Hugo Family Transportation",
+      "Annual_Insurance_Card": "2025-08-09",
+      "Vehicle_Registration": "2026-01-20",
+      "Division": "CA"
+    },
+    {
+      "FleetName": "Fleet: 4506 CARAVAN/DODGE",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Northcal Transportation LLC",
+      "Annual_Insurance_Card": "2025-08-09",
+      "Vehicle_Registration": "2025-06-30",
+      "Division": "CA"
+    },
+    {
+      "FleetName": "Fleet: 4507 CARAVAN/DODGE",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Quick Rides CA",
+      "Annual_Insurance_Card": "2025-08-08",
+      "Vehicle_Registration": "2025-06-30",
+      "Division": "CA"
+    },
+    {
+      "FleetName": "Fleet: 4508 ESCAPE/FORD",
+      "FleetStatus": "OOS- Engine",
+      "Provider": "Transit LTM LLC",
+      "Annual_Insurance_Card": "2025-08-09",
+      "Vehicle_Registration": "2025-06-30",
+      "Division": "CA"
+    },
+    {
+      "FleetName": "Fleet: 4510 CARAVAN/DODGE",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Aarons Transporation LLC",
+      "Annual_Insurance_Card": "2025-08-09",
+      "Vehicle_Registration": "2026-03-31",
+      "Division": "CA"
+    },
+    {
+      "FleetName": "Fleet: 4513 CARAVAN/DODGE",
+      "FleetStatus": "OOS- Major Repair",
+      "Provider": "Quick Rides CA",
+      "Annual_Insurance_Card": "2025-08-25",
+      "Vehicle_Registration": "2025-06-30",
+      "Division": "CA"
+    },
+    {
+      "FleetName": "Fleet: 4600 T-150/FORD",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Express Transportation Services, LLC",
+      "Annual_Insurance_Card": "2025-07-22",
+      "Vehicle_Registration": "2025-12-31",
+      "Division": "CA"
+    },
+    {
+      "FleetName": "Fleet: 4602 TRANSIT/FORD",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Express Transportation Services, LLC",
+      "Annual_Insurance_Card": "2025-07-22",
+      "Vehicle_Registration": "2025-10-31",
+      "Division": "CA"
+    },
+    {
+      "FleetName": "Fleet: 4603 TRANSIT/FORD",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Express Transportation Services, LLC",
+      "Annual_Insurance_Card": "2025-07-22",
+      "Vehicle_Registration": "2025-10-31",
+      "Division": "CA"
+    },
+    {
+      "FleetName": "Fleet: 4604 STBY/Split T-150/FORD",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Express Transportation Services, LLC",
+      "Annual_Insurance_Card": "2025-07-22",
+      "Vehicle_Registration": "2026-04-30",
+      "Division": "CA"
+    },
+    {
+      "FleetName": "Fleet: 4605 TRANSIT/FORD",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Express Transportation Services, LLC",
+      "Annual_Insurance_Card": "2025-07-22",
+      "Vehicle_Registration": "2026-05-31",
+      "Division": "CA"
+    },
+    {
+      "FleetName": "Fleet: 4606 TRANSIT/FORD",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Express Transportation Services, LLC",
+      "Annual_Insurance_Card": "2025-07-22",
+      "Vehicle_Registration": "2026-05-31",
+      "Division": "CA"
+    },
+    {
+      "FleetName": "Fleet: 4607 Split TRANSIT/FORD",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Express Transportation Services, LLC",
+      "Annual_Insurance_Card": "2025-07-22",
+      "Vehicle_Registration": "2026-03-31",
+      "Division": "CA"
+    },
+    {
+      "FleetName": "Fleet: 4608 Split T-150/FORD",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Express Transportation Services, LLC",
+      "Annual_Insurance_Card": "2025-07-22",
+      "Vehicle_Registration": "2026-01-31",
+      "Division": "CA"
+    },
+    {
+      "FleetName": "Fleet: 4609 STBY TRANSIT/FORD",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Express Transportation Services, LLC",
+      "Annual_Insurance_Card": "2025-07-22",
+      "Vehicle_Registration": "2025-08-31",
+      "Division": "CA"
+    },
+    {
+      "FleetName": "Fleet: 4610 TRANSIT/FORD",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Express Transportation Services, LLC",
+      "Annual_Insurance_Card": "2025-07-22",
+      "Vehicle_Registration": "2025-12-31",
+      "Division": "CA"
+    },
+    {
+      "FleetName": "Fleet: 4611 CARAVAN/DODGE",
+      "FleetStatus": "OOS- Excess Fleet",
+      "Provider": "Express Transportation Services, LLC",
+      "Annual_Insurance_Card": "2025-07-22",
+      "Vehicle_Registration": "2026-01-02",
+      "Division": "CA"
+    },
+    {
+      "FleetName": "Fleet: 4612 CARAVAN/DODGE",
+      "FleetStatus": "OOS- Excess Fleet",
+      "Provider": "Express Transportation Services, LLC",
+      "Annual_Insurance_Card": "2025-07-22",
+      "Vehicle_Registration": "2026-02-02",
+      "Division": "CA"
+    },
+    {
+      "FleetName": "Fleet: 4900 SIENNA/TOYOTA",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Get Care Transit LLC",
+      "Annual_Insurance_Card": "2025-08-08",
+      "Vehicle_Registration": "2025-06-30",
+      "Division": "CA"
+    },
+    {
+      "FleetName": "Fleet: 4401 Sup Vehicle Fusion/Ford",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "BIG STAR-6",
+      "Annual_Insurance_Card": NaN,
+      "Vehicle_Registration": "2025-07-31",
+      "Division": "FL"
+    },
+    {
+      "FleetName": "Fleet: 4405 Escape/Ford",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "EHD Logistics, LLC",
+      "Annual_Insurance_Card": NaN,
+      "Vehicle_Registration": "2025-07-31",
+      "Division": "FL"
+    },
+    {
+      "FleetName": "Fleet: 4408 Escape/Ford",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Drive407, LLC ",
+      "Annual_Insurance_Card": NaN,
+      "Vehicle_Registration": "2025-07-31",
+      "Division": "FL"
+    },
+    {
+      "FleetName": "Fleet: 4411 Escape/Ford",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Z & J Direct, LLC ",
+      "Annual_Insurance_Card": NaN,
+      "Vehicle_Registration": "2025-07-31",
+      "Division": "FL"
+    },
+    {
+      "FleetName": "Fleet: 4423 Escape/Ford",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Safe Choice Transit, LLC ",
+      "Annual_Insurance_Card": NaN,
+      "Vehicle_Registration": "2025-07-31",
+      "Division": "FL"
+    },
+    {
+      "FleetName": "Fleet: 4424 Escape/Ford",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Tekcom Inc. ",
+      "Annual_Insurance_Card": NaN,
+      "Vehicle_Registration": "2025-07-31",
+      "Division": "FL"
+    },
+    {
+      "FleetName": "Fleet: 4426 Escape/Ford",
+      "FleetStatus": "OOS- Excess Fleet",
+      "Provider": "BIG STAR-6",
+      "Annual_Insurance_Card": NaN,
+      "Vehicle_Registration": "2025-07-31",
+      "Division": "FL"
+    },
+    {
+      "FleetName": "Fleet: 4427 Escape/Ford",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "PALACIOS ALMEIDA TRANSPORT LLC ",
+      "Annual_Insurance_Card": NaN,
+      "Vehicle_Registration": "2025-07-31",
+      "Division": "FL"
+    },
+    {
+      "FleetName": "Fleet: 4428 Fusion/Ford",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "A Fast & Secure LLC",
+      "Annual_Insurance_Card": NaN,
+      "Vehicle_Registration": "2025-07-16",
+      "Division": "FL"
+    },
+    {
+      "FleetName": "Fleet: 4429 Escape/Ford",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Orion Transit, LLC",
+      "Annual_Insurance_Card": NaN,
+      "Vehicle_Registration": "2025-07-15",
+      "Division": "FL"
+    },
+    {
+      "FleetName": "Fleet: 4430 Escape/Ford",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "JBMT Logistics, LLC ",
+      "Annual_Insurance_Card": NaN,
+      "Vehicle_Registration": "2025-07-31",
+      "Division": "FL"
+    },
+    {
+      "FleetName": "Fleet: 4431 Fusion/Ford",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Accedo Transit, LLC",
+      "Annual_Insurance_Card": NaN,
+      "Vehicle_Registration": "2025-07-08",
+      "Division": "FL"
+    },
+    {
+      "FleetName": "Fleet: 4436 Voyager/Chrysler ",
+      "FleetStatus": "OOS- Major Repair",
+      "Provider": "Orion Transit, LLC",
+      "Annual_Insurance_Card": NaN,
+      "Vehicle_Registration": "2026-06-30",
+      "Division": "FL"
+    },
+    {
+      "FleetName": "Fleet: 4437 Voyager/Chrysler ",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Nationwide Logistics, LLC ",
+      "Annual_Insurance_Card": NaN,
+      "Vehicle_Registration": "2026-06-30",
+      "Division": "FL"
+    },
+    {
+      "FleetName": "Fleet: 4438 Voyager/Chrysler ",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Brookz321Logistics, LLC ",
+      "Annual_Insurance_Card": NaN,
+      "Vehicle_Registration": "2026-06-30",
+      "Division": "FL"
+    },
+    {
+      "FleetName": "Fleet: 4439 Voyager/Chrysler ",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "BERKANE TRANSIT LLC",
+      "Annual_Insurance_Card": NaN,
+      "Vehicle_Registration": "2026-06-30",
+      "Division": "FL"
+    },
+    {
+      "FleetName": "Fleet: 4440 Voyager/Chrysler ",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "GRACEMYLEY",
+      "Annual_Insurance_Card": NaN,
+      "Vehicle_Registration": "2026-06-30",
+      "Division": "FL"
+    },
+    {
+      "FleetName": "Fleet: 4441 Voyager/Chrysler ",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "A2B Complete, LLC  ",
+      "Annual_Insurance_Card": NaN,
+      "Vehicle_Registration": "2026-06-30",
+      "Division": "FL"
+    },
+    {
+      "FleetName": "Fleet: 4443 Voyager/Chrysler ",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "ICare Transit, LLC",
+      "Annual_Insurance_Card": NaN,
+      "Vehicle_Registration": "2026-06-30",
+      "Division": "FL"
+    },
+    {
+      "FleetName": "Fleet: 4444 Voyager/Chrysler ",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "La Cinta Transit, LLC ",
+      "Annual_Insurance_Card": NaN,
+      "Vehicle_Registration": "2026-06-30",
+      "Division": "FL"
+    },
+    {
+      "FleetName": "Fleet: 4483 Voyager/Chrysler ",
+      "FleetStatus": "OOS- Major Repair",
+      "Provider": "Brookz321Logistics, LLC ",
+      "Annual_Insurance_Card": NaN,
+      "Vehicle_Registration": "2026-06-30",
+      "Division": "FL"
+    },
+    {
+      "FleetName": "Fleet: 4484 Voyager/Chrysler ",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Nationwide Logistics, LLC ",
+      "Annual_Insurance_Card": NaN,
+      "Vehicle_Registration": "2026-06-30",
+      "Division": "FL"
+    },
+    {
+      "FleetName": "Fleet: 4485 Voyager/Chrysler ",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Brookz321Logistics, LLC ",
+      "Annual_Insurance_Card": NaN,
+      "Vehicle_Registration": "2026-06-30",
+      "Division": "FL"
+    },
+    {
+      "FleetName": "Fleet: 4486 Voyager/Chrysler ",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "La Cinta Transit, LLC ",
+      "Annual_Insurance_Card": NaN,
+      "Vehicle_Registration": "2026-06-30",
+      "Division": "FL"
+    },
+    {
+      "FleetName": "Fleet: 4487 Voyager/Chrysler ",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Nationwide Logistics, LLC ",
+      "Annual_Insurance_Card": NaN,
+      "Vehicle_Registration": "2026-06-30",
+      "Division": "FL"
+    },
+    {
+      "FleetName": "Fleet: 4488 Voyager/Chrysler ",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Wheels On The Way LLC",
+      "Annual_Insurance_Card": NaN,
+      "Vehicle_Registration": "2026-06-30",
+      "Division": "FL"
+    },
+    {
+      "FleetName": "Fleet: 4489 Voyager/Chrysler ",
+      "FleetStatus": "OOS- Excess Fleet",
+      "Provider": "BIG STAR-6",
+      "Annual_Insurance_Card": NaN,
+      "Vehicle_Registration": "2026-06-30",
+      "Division": "FL"
+    },
+    {
+      "FleetName": "Fleet: 4522 Voyager/Chrysler ",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Los Gochos, LLC ",
+      "Annual_Insurance_Card": NaN,
+      "Vehicle_Registration": "2026-06-30",
+      "Division": "FL"
+    },
+    {
+      "FleetName": "Fleet: 84500 CARAVAN/DODGE",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Kyler Rides LLC",
+      "Annual_Insurance_Card": NaN,
+      "Vehicle_Registration": "2027-03-31",
+      "Division": "FL"
+    },
+    {
+      "FleetName": "Fleet: 84501 CARAVAN/DODGE",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Ericson Trucking Service LLC",
+      "Annual_Insurance_Card": NaN,
+      "Vehicle_Registration": "2027-03-31",
+      "Division": "FL"
+    },
+    {
+      "FleetName": "Fleet: 84503 Spare CARAVAN/DODGE",
+      "FleetStatus": "UNASSIGNED",
+      "Provider": "Brookz321Logistics, LLC ",
+      "Annual_Insurance_Card": NaN,
+      "Vehicle_Registration": "2027-03-31",
+      "Division": "FL"
+    },
+    {
+      "FleetName": "Fleet: 84506 CARAVAN/DODGE",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Inman's Arbor Care, LLC",
+      "Annual_Insurance_Card": NaN,
+      "Vehicle_Registration": "2026-03-31",
+      "Division": "FL"
+    },
+    {
+      "FleetName": "Fleet: 84508 CARAVAN/DODGE",
+      "FleetStatus": "OOS- Excess Fleet",
+      "Provider": "BIG STAR-6",
+      "Annual_Insurance_Card": NaN,
+      "Vehicle_Registration": "2027-03-31",
+      "Division": "FL"
+    },
+    {
+      "FleetName": "Fleet: 84511  CARAVAN/DODGE",
+      "FleetStatus": "OOS- Major Repair",
+      "Provider": "Nationwide Logistics, LLC ",
+      "Annual_Insurance_Card": NaN,
+      "Vehicle_Registration": "2027-03-31",
+      "Division": "FL"
+    },
+    {
+      "FleetName": "Fleet: 84512 CARAVAN/DODGE",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "SWIFTT ESHALON LLC",
+      "Annual_Insurance_Card": NaN,
+      "Vehicle_Registration": "2027-03-31",
+      "Division": "FL"
+    },
+    {
+      "FleetName": "Fleet: 84513 CARAVAN/DODGE",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "A Fast & Secure LLC",
+      "Annual_Insurance_Card": NaN,
+      "Vehicle_Registration": "2027-03-31",
+      "Division": "FL"
+    },
+    {
+      "FleetName": "Fleet: 84514 CARAVAN/DODGE",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Brookz321Logistics, LLC ",
+      "Annual_Insurance_Card": NaN,
+      "Vehicle_Registration": "2027-03-31",
+      "Division": "FL"
+    },
+    {
+      "FleetName": "Fleet: 84515 CARAVAN/DODGE",
+      "FleetStatus": "OOS- Major Repair",
+      "Provider": "Brookz321Logistics, LLC ",
+      "Annual_Insurance_Card": NaN,
+      "Vehicle_Registration": "2027-03-31",
+      "Division": "FL"
+    },
+    {
+      "FleetName": "Fleet: 1003 SPARE CARAVAN/DODGE",
+      "FleetStatus": "SCRAPPED",
+      "Provider": "BIG STAR- 11",
+      "Annual_Insurance_Card": NaN,
+      "Vehicle_Registration": "2025-06-25",
+      "Division": "GA"
+    },
+    {
+      "FleetName": "Fleet: 4328 Split CARAVAN/DODGE",
+      "FleetStatus": "SCRAPPED",
+      "Provider": "BIG STAR- 11",
+      "Annual_Insurance_Card": "2025-10-14",
+      "Vehicle_Registration": "2025-06-30",
+      "Division": "GA"
+    },
+    {
+      "FleetName": "Fleet: 4341  CARAVAN/DODGE",
+      "FleetStatus": "SCRAPPED",
+      "Provider": "BIG STAR- 11",
+      "Annual_Insurance_Card": "2025-10-14",
+      "Vehicle_Registration": "2026-02-28",
+      "Division": "GA"
+    },
+    {
+      "FleetName": "Fleet: 4342  CARAVAN/DODGE",
+      "FleetStatus": "SCRAPPED",
+      "Provider": "BIG STAR- 11",
+      "Annual_Insurance_Card": "2025-10-14",
+      "Vehicle_Registration": "2026-02-28",
+      "Division": "GA"
+    },
+    {
+      "FleetName": "Fleet: 4343 Spare CARAVAN/DODGE",
+      "FleetStatus": "UNASSIGNED",
+      "Provider": "BIG STAR- 11",
+      "Annual_Insurance_Card": "2025-10-14",
+      "Vehicle_Registration": "2026-02-28",
+      "Division": "GA"
+    },
+    {
+      "FleetName": "Fleet: 4345  CARAVAN/DODGE",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "MRT TRANSPORTATION LLC",
+      "Annual_Insurance_Card": "2025-10-14",
+      "Vehicle_Registration": "2025-06-30",
+      "Division": "GA"
+    },
+    {
+      "FleetName": "Fleet: 4346 CARAVAN/DODGE",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "SuperiorSix Transit LLC",
+      "Annual_Insurance_Card": "2025-10-14",
+      "Vehicle_Registration": "2025-06-30",
+      "Division": "GA"
+    },
+    {
+      "FleetName": "Fleet: 4371  FUSION/FORD",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Kamirra Transportation Services LLC",
+      "Annual_Insurance_Card": "2025-10-14",
+      "Vehicle_Registration": NaN,
+      "Division": "GA"
+    },
+    {
+      "FleetName": "Fleet: 4373 FUSION/FORD",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Clara B Express LLC",
+      "Annual_Insurance_Card": "2025-10-14",
+      "Vehicle_Registration": NaN,
+      "Division": "GA"
+    },
+    {
+      "FleetName": "Fleet: 4376 ESCAPE/FORD",
+      "FleetStatus": "SCRAPPED",
+      "Provider": "BIG STAR- 11",
+      "Annual_Insurance_Card": "2025-10-14",
+      "Vehicle_Registration": "2025-06-30",
+      "Division": "GA"
+    },
+    {
+      "FleetName": "Fleet: 4377 FUSION/FORD",
+      "FleetStatus": "SCRAPPED",
+      "Provider": "BIG STAR- 11",
+      "Annual_Insurance_Card": "2025-07-20",
+      "Vehicle_Registration": NaN,
+      "Division": "GA"
+    },
+    {
+      "FleetName": "Fleet: 4378  FUSION/FORD",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "1921 Brand Ltd Co.",
+      "Annual_Insurance_Card": "2025-07-20",
+      "Vehicle_Registration": NaN,
+      "Division": "GA"
+    },
+    {
+      "FleetName": "Fleet: 4379  FUSION/FORD",
+      "FleetStatus": "SCRAPPED",
+      "Provider": "Queen & King Companion Services LLC",
+      "Annual_Insurance_Card": "2025-07-20",
+      "Vehicle_Registration": NaN,
+      "Division": "GA"
+    },
+    {
+      "FleetName": "Fleet: 4380  FUSION/FORD",
+      "FleetStatus": "SCRAPPED",
+      "Provider": "ThemBrowns Cares Transportation , LLC",
+      "Annual_Insurance_Card": "2025-10-14",
+      "Vehicle_Registration": "2025-06-30",
+      "Division": "GA"
+    },
+    {
+      "FleetName": "Fleet: 4384  FUSION/FORD",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Px2 LLC",
+      "Annual_Insurance_Card": "2025-07-20",
+      "Vehicle_Registration": NaN,
+      "Division": "GA"
+    },
+    {
+      "FleetName": "Fleet: 4391  CARAVAN/DODGE",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "1921 Brand Ltd Co.",
+      "Annual_Insurance_Card": "2025-10-14",
+      "Vehicle_Registration": "2026-01-20",
+      "Division": "GA"
+    },
+    {
+      "FleetName": "Fleet: 4392 spare CARAVAN/DODGE",
+      "FleetStatus": "OOS- Major Repair",
+      "Provider": "BIG STAR- 11",
+      "Annual_Insurance_Card": NaN,
+      "Vehicle_Registration": "2026-01-20",
+      "Division": "GA"
+    },
+    {
+      "FleetName": "Fleet: 4393  CARAVAN/DODGE",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "ThemBrowns Cares Transportation , LLC",
+      "Annual_Insurance_Card": "2025-10-14",
+      "Vehicle_Registration": "2026-01-20",
+      "Division": "GA"
+    },
+    {
+      "FleetName": "Fleet: 4396  CARAVAN/DODGE",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Clara B Express LLC",
+      "Annual_Insurance_Card": NaN,
+      "Vehicle_Registration": "2026-01-20",
+      "Division": "GA"
+    },
+    {
+      "FleetName": "Fleet: 4398 FUSION/FORD",
+      "FleetStatus": "OOS- Complaince",
+      "Provider": "BIG STAR- 11",
+      "Annual_Insurance_Card": "2025-10-14",
+      "Vehicle_Registration": "2024-06-30",
+      "Division": "GA"
+    },
+    {
+      "FleetName": "Fleet: 4399 FUSION/FORD",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "DirectTransPro LLC",
+      "Annual_Insurance_Card": NaN,
+      "Vehicle_Registration": "2026-06-30",
+      "Division": "GA"
+    },
+    {
+      "FleetName": "Fleet: 4400 ESCAPE/FORD",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Brunch Me Please Events LLC",
+      "Annual_Insurance_Card": "2025-10-14",
+      "Vehicle_Registration": "2026-06-30",
+      "Division": "GA"
+    },
+    {
+      "FleetName": "Fleet: 4402  ESCAPE/FORD",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Cypress Transportation",
+      "Annual_Insurance_Card": "2025-10-14",
+      "Vehicle_Registration": "2026-06-30",
+      "Division": "GA"
+    },
+    {
+      "FleetName": "Fleet: 4404 ESCAPE/FORD",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Kamirra Transportation Services LLC",
+      "Annual_Insurance_Card": "2025-10-14",
+      "Vehicle_Registration": "2026-06-30",
+      "Division": "GA"
+    },
+    {
+      "FleetName": "Fleet: 4406 ESCAPE/FORD",
+      "FleetStatus": "OOS- Major Repair",
+      "Provider": "BIG STAR- 11",
+      "Annual_Insurance_Card": "2025-10-14",
+      "Vehicle_Registration": "2025-06-30",
+      "Division": "GA"
+    },
+    {
+      "FleetName": "Fleet: 4410 ESCAPE/FORD",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Queen & King Companion Services LLC",
+      "Annual_Insurance_Card": "2025-10-14",
+      "Vehicle_Registration": "2026-06-30",
+      "Division": "GA"
+    },
+    {
+      "FleetName": "Fleet: 4422 ESCAPE/FORD",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Eastside Treatz, LLC",
+      "Annual_Insurance_Card": "2025-10-14",
+      "Vehicle_Registration": "2026-06-30",
+      "Division": "GA"
+    },
+    {
+      "FleetName": "Fleet: 4501 Split CARAVAN/DODGE",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "JS5 Transport LLC",
+      "Annual_Insurance_Card": "2025-10-14",
+      "Vehicle_Registration": "2026-01-20",
+      "Division": "GA"
+    },
+    {
+      "FleetName": "Fleet: 4511  CARAVAN/DODGE",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "North Georgia Express Athletics Elite Inc. ",
+      "Annual_Insurance_Card": "2025-12-20",
+      "Vehicle_Registration": "2025-08-31",
+      "Division": "GA"
+    },
+    {
+      "FleetName": "Fleet: 4512 spare CARAVAN/DODGE",
+      "FleetStatus": "UNASSIGNED",
+      "Provider": "Brunch Me Please Events LLC",
+      "Annual_Insurance_Card": "2025-12-20",
+      "Vehicle_Registration": "2026-02-01",
+      "Division": "GA"
+    },
+    {
+      "FleetName": "Fleet: 84502 CARAVAN/DODGE",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Queen & King Companion Services LLC",
+      "Annual_Insurance_Card": "2025-10-14",
+      "Vehicle_Registration": "2026-05-01",
+      "Division": "GA"
+    },
+    {
+      "FleetName": "Fleet: 84507 Split CARAVAN/DODGE",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Brunch Me Please Events LLC",
+      "Annual_Insurance_Card": "2025-10-14",
+      "Vehicle_Registration": "2026-02-28",
+      "Division": "GA"
+    },
+    {
+      "FleetName": "Fleet: 84509 Split CARAVAN/DODGE",
+      "FleetStatus": "OOS- Excess Fleet",
+      "Provider": "BIG STAR- 11",
+      "Annual_Insurance_Card": "2025-10-14",
+      "Vehicle_Registration": "2026-05-01",
+      "Division": "GA"
+    },
+    {
+      "FleetName": "Fleet: 84510 CARAVAN/DODGE",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "RW Transit L.L.C.",
+      "Annual_Insurance_Card": "2025-10-14",
+      "Vehicle_Registration": "2026-05-01",
+      "Division": "GA"
+    },
+    {
+      "FleetName": "Fleet: M0943 VOYAGER/CHRYSLER",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Richmond Logistics, LLC",
+      "Annual_Insurance_Card": "2025-10-14",
+      "Vehicle_Registration": NaN,
+      "Division": "GA"
+    },
+    {
+      "FleetName": "Fleet: M1453 VOYAGER/CHRYSLER",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "She Rocks and Roll, LLC",
+      "Annual_Insurance_Card": "2025-10-14",
+      "Vehicle_Registration": NaN,
+      "Division": "GA"
+    },
+    {
+      "FleetName": "Fleet: M2056 VOYAGER/CHRYSLER",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "ThemBrowns Cares Transportation , LLC",
+      "Annual_Insurance_Card": "2025-10-14",
+      "Vehicle_Registration": NaN,
+      "Division": "GA"
+    },
+    {
+      "FleetName": "Fleet: M2227 VOYAGER/CHRYSLER",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Queen & King Companion Services LLC",
+      "Annual_Insurance_Card": "2025-10-14",
+      "Vehicle_Registration": NaN,
+      "Division": "GA"
+    },
+    {
+      "FleetName": "Fleet: M5600 VOYAGER/CHRYSLER",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "ThemBrowns Cares Transportation , LLC",
+      "Annual_Insurance_Card": "2025-10-14",
+      "Vehicle_Registration": NaN,
+      "Division": "GA"
+    },
+    {
+      "FleetName": "Fleet: M7502 VOYAGER/CHRYSLER",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Clara B Express LLC",
+      "Annual_Insurance_Card": "2025-10-14",
+      "Vehicle_Registration": NaN,
+      "Division": "GA"
+    },
+    {
+      "FleetName": "Fleet: M7857 VOYAGER/CHRYSLER",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "True Divas Transportation LLC",
+      "Annual_Insurance_Card": "2025-10-14",
+      "Vehicle_Registration": NaN,
+      "Division": "GA"
+    },
+    {
+      "FleetName": "Fleet: M9245 VOYAGER/CHRYSLER",
+      "FleetStatus": "OOS- Major Repair",
+      "Provider": "Queen & King Companion Services LLC",
+      "Annual_Insurance_Card": "2025-10-14",
+      "Vehicle_Registration": NaN,
+      "Division": "GA"
+    },
+    {
+      "FleetName": "Fleet: 1000 Spare CARAVAN/DODGE",
+      "FleetStatus": "OOS- Excess Fleet",
+      "Provider": "BIG STAR-2",
+      "Annual_Insurance_Card": "2025-07-20",
+      "Vehicle_Registration": "2025-06-25",
+      "Division": "IL"
+    },
+    {
+      "FleetName": "Fleet: 1010 SPARE CARAVAN/DODGE ",
+      "FleetStatus": "OOS- Excess Fleet",
+      "Provider": "BIG STAR-2",
+      "Annual_Insurance_Card": "2025-07-20",
+      "Vehicle_Registration": "2025-06-25",
+      "Division": "IL"
+    },
+    {
+      "FleetName": "Fleet: 4470 VOYAGER/Chrysler",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Circle Transit",
+      "Annual_Insurance_Card": "2025-07-20",
+      "Vehicle_Registration": "2025-09-01",
+      "Division": "IL"
+    },
+    {
+      "FleetName": "Fleet: 4471 VOYAGER/Chrysler",
+      "FleetStatus": "OOS- Major Repair",
+      "Provider": "Q-Tell Transit LLC",
+      "Annual_Insurance_Card": "2025-07-20",
+      "Vehicle_Registration": "2025-09-01",
+      "Division": "IL"
+    },
+    {
+      "FleetName": "Fleet: 4472- split  VOYAGER/Chrysler",
+      "FleetStatus": "OOS- Major Repair",
+      "Provider": "Beyond Express Connect, LLC",
+      "Annual_Insurance_Card": "2025-07-20",
+      "Vehicle_Registration": "2025-09-01",
+      "Division": "IL"
+    },
+    {
+      "FleetName": "Fleet: 4473 VOYAGER/Chrysler",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Circle Transit",
+      "Annual_Insurance_Card": "2025-07-20",
+      "Vehicle_Registration": "2025-09-01",
+      "Division": "IL"
+    },
+    {
+      "FleetName": "Fleet: 4479 Spare VOYAGER/Chrysler",
+      "FleetStatus": "UNASSIGNED",
+      "Provider": "Beyond Express Connect, LLC",
+      "Annual_Insurance_Card": "2025-07-20",
+      "Vehicle_Registration": "2025-09-01",
+      "Division": "IL"
+    },
+    {
+      "FleetName": "Fleet: 4480 VOYAGER/Chrysler",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Circle Transit",
+      "Annual_Insurance_Card": "2025-07-20",
+      "Vehicle_Registration": "2025-09-01",
+      "Division": "IL"
+    },
+    {
+      "FleetName": "Fleet: 4481 VOYAGER/Chrysler",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Circle Transit",
+      "Annual_Insurance_Card": "2025-07-20",
+      "Vehicle_Registration": "2025-08-01",
+      "Division": "IL"
+    },
+    {
+      "FleetName": "Fleet: 4482 VOYAGER/Chrysler",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Q-Tell Transit LLC",
+      "Annual_Insurance_Card": "2025-12-16",
+      "Vehicle_Registration": "2025-09-01",
+      "Division": "IL"
+    },
+    {
+      "FleetName": "Fleet: 1239 ESCAPE/FORD",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "LAKESIDE DIVISIONS, INC.",
+      "Annual_Insurance_Card": "2026-02-08",
+      "Vehicle_Registration": "2026-03-01",
+      "Division": "MI"
+    },
+    {
+      "FleetName": "Fleet: 1240 Voyager/Chrysler",
+      "FleetStatus": "OOS- Compliance",
+      "Provider": "LAKESIDE DIVISIONS, INC.",
+      "Annual_Insurance_Card": NaN,
+      "Vehicle_Registration": NaN,
+      "Division": "MI"
+    },
+    {
+      "FleetName": "Fleet: 1247 ESCAPE/FORD",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "LAKESIDE DIVISIONS, INC.",
+      "Annual_Insurance_Card": "2026-02-08",
+      "Vehicle_Registration": "2026-02-28",
+      "Division": "MI"
+    },
+    {
+      "FleetName": "Fleet: 1251 Voyager/Chrysler",
+      "FleetStatus": "OOS- Excess Fleet",
+      "Provider": "LAKESIDE DIVISIONS, INC.",
+      "Annual_Insurance_Card": "2025-02-22",
+      "Vehicle_Registration": "2025-03-01",
+      "Division": "MI"
+    },
+    {
+      "FleetName": "Fleet: 1290 CARAVANS/DODGE",
+      "FleetStatus": "OOS- Compliance",
+      "Provider": "LAKESIDE DIVISIONS, INC.",
+      "Annual_Insurance_Card": "2025-02-22",
+      "Vehicle_Registration": "2025-02-28",
+      "Division": "MI"
+    },
+    {
+      "FleetName": "Fleet: 1292 CARAVANS/DODGE",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "LAKESIDE DIVISIONS, INC.",
+      "Annual_Insurance_Card": "2026-02-08",
+      "Vehicle_Registration": "2026-02-28",
+      "Division": "MI"
+    },
+    {
+      "FleetName": "Fleet: 1294 Transit/Ford",
+      "FleetStatus": "OOS- Compliance",
+      "Provider": "LAKESIDE DIVISIONS, INC.",
+      "Annual_Insurance_Card": "2025-02-22",
+      "Vehicle_Registration": "2025-02-28",
+      "Division": "MI"
+    },
+    {
+      "FleetName": "Fleet: 1295 Voyager/Chrysler",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "LAKESIDE DIVISIONS, INC.",
+      "Annual_Insurance_Card": "2026-02-08",
+      "Vehicle_Registration": "2026-02-28",
+      "Division": "MI"
+    },
+    {
+      "FleetName": "Fleet: 1302 CARAVANS/DODGE",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "LAKESIDE DIVISIONS, INC.",
+      "Annual_Insurance_Card": "2026-02-08",
+      "Vehicle_Registration": "2026-02-28",
+      "Division": "MI"
+    },
+    {
+      "FleetName": "Fleet: 4403 ESCAPE/FORD",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Danato Transportation",
+      "Annual_Insurance_Card": "2026-06-01",
+      "Vehicle_Registration": "2026-06-30",
+      "Division": "MI"
+    },
+    {
+      "FleetName": "Fleet: 4409 ESCAPE/FORD",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Healthy Enterprise Transit, LLC",
+      "Annual_Insurance_Card": "2026-06-01",
+      "Vehicle_Registration": "2026-06-30",
+      "Division": "MI"
+    },
+    {
+      "FleetName": "Fleet: 4417 ESCAPE/FORD",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Harvest Academy LLC",
+      "Annual_Insurance_Card": "2026-06-01",
+      "Vehicle_Registration": "2026-02-01",
+      "Division": "MI"
+    },
+    {
+      "FleetName": "Fleet: 4418 ESCAPE/FORD",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "MDR Transit, LLC ",
+      "Annual_Insurance_Card": "2026-06-01",
+      "Vehicle_Registration": "2026-02-01",
+      "Division": "MI"
+    },
+    {
+      "FleetName": "Fleet: 4420 ESCAPE/FORD",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "MS LIZ TRANSIT LLC",
+      "Annual_Insurance_Card": "2026-06-01",
+      "Vehicle_Registration": "2026-02-01",
+      "Division": "MI"
+    },
+    {
+      "FleetName": "Fleet: 4474 Voyager/Chrysler",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Healthy Enterprise Transit, LLC",
+      "Annual_Insurance_Card": "2026-06-01",
+      "Vehicle_Registration": "2025-09-01",
+      "Division": "MI"
+    },
+    {
+      "FleetName": "Fleet: 4475 Voyager/Chrysler",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Healthy Enterprise Transit, LLC",
+      "Annual_Insurance_Card": "2026-06-01",
+      "Vehicle_Registration": "2025-12-01",
+      "Division": "MI"
+    },
+    {
+      "FleetName": "Fleet: 4476 Spare  Voyager/Chrysler",
+      "FleetStatus": "UNASSIGNED",
+      "Provider": "SR trucking company LLC",
+      "Annual_Insurance_Card": "2026-06-01",
+      "Vehicle_Registration": "2025-02-28",
+      "Division": "MI"
+    },
+    {
+      "FleetName": "Fleet: 4477 Voyager/Chrysler",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Healthy Enterprise Transit, LLC",
+      "Annual_Insurance_Card": "2026-06-01",
+      "Vehicle_Registration": "2026-02-28",
+      "Division": "MI"
+    },
+    {
+      "FleetName": "Fleet: 4517 Voyager/Chrysler",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Serria's Day Spa",
+      "Annual_Insurance_Card": "2026-06-01",
+      "Vehicle_Registration": "2026-02-28",
+      "Division": "MI"
+    },
+    {
+      "FleetName": "Fleet: 4518 Voyager/Chrysler",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Healthy Enterprise Transit, LLC",
+      "Annual_Insurance_Card": "2026-06-01",
+      "Vehicle_Registration": "2025-11-01",
+      "Division": "MI"
+    },
+    {
+      "FleetName": "Fleet: 4519 Voyager/Chrysler",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Healthy Enterprise Transit, LLC",
+      "Annual_Insurance_Card": "2026-06-01",
+      "Vehicle_Registration": "2025-11-01",
+      "Division": "MI"
+    },
+    {
+      "FleetName": "Fleet: 4521  Voyager/Chrysler",
+      "FleetStatus": "OOS- Accident",
+      "Provider": "SR trucking company LLC",
+      "Annual_Insurance_Card": "2026-06-01",
+      "Vehicle_Registration": "2025-11-01",
+      "Division": "MI"
+    },
+    {
+      "FleetName": "Fleet: 4572 SIENNA/TOYOTA",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Safe Travels Transport LLC",
+      "Annual_Insurance_Card": "2026-06-01",
+      "Vehicle_Registration": NaN,
+      "Division": "MI"
+    },
+    {
+      "FleetName": "Fleet: 4573 SIENNA/TOYOTA",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Klutch Transpo & Logistics LLC",
+      "Annual_Insurance_Card": "2026-06-01",
+      "Vehicle_Registration": NaN,
+      "Division": "MI"
+    },
+    {
+      "FleetName": "Fleet: 4574 SIENNA/TOYOTA",
+      "FleetStatus": "OOS- Accident",
+      "Provider": "Apple Transportation",
+      "Annual_Insurance_Card": "2026-06-01",
+      "Vehicle_Registration": NaN,
+      "Division": "MI"
+    },
+    {
+      "FleetName": "Fleet: 4575 SIENNA/TOYOTA",
+      "FleetStatus": "OOS- Excess Fleet",
+      "Provider": "BIG STAR-7",
+      "Annual_Insurance_Card": "2026-06-01",
+      "Vehicle_Registration": NaN,
+      "Division": "MI"
+    },
+    {
+      "FleetName": "Fleet: 4576 SIENNA/TOYOTA",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Healthy Enterprise Transit, LLC",
+      "Annual_Insurance_Card": "2026-06-01",
+      "Vehicle_Registration": NaN,
+      "Division": "MI"
+    },
+    {
+      "FleetName": "Fleet: 4577 SIENNA/TOYOTA",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Healthy Enterprise Transit, LLC",
+      "Annual_Insurance_Card": "2026-06-01",
+      "Vehicle_Registration": NaN,
+      "Division": "MI"
+    },
+    {
+      "FleetName": "Fleet: 4578  SIENNA/TOYOTA",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Healthy Enterprise Transit, LLC",
+      "Annual_Insurance_Card": "2026-06-01",
+      "Vehicle_Registration": NaN,
+      "Division": "MI"
+    },
+    {
+      "FleetName": "Fleet: 4579 SIENNA/TOYOTA",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Apple Transportation",
+      "Annual_Insurance_Card": "2026-06-01",
+      "Vehicle_Registration": NaN,
+      "Division": "MI"
+    },
+    {
+      "FleetName": "Fleet: 1468 CARAVAN/DODGE",
+      "FleetStatus": "SCRAPPED",
+      "Provider": "BIG STAR- 8",
+      "Annual_Insurance_Card": "2025-12-20",
+      "Vehicle_Registration": "2025-01-20",
+      "Division": "OH"
+    },
+    {
+      "FleetName": "Fleet: 4276  CARAVAN/DODGE",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "GillenCare, LLC",
+      "Annual_Insurance_Card": "2025-12-20",
+      "Vehicle_Registration": NaN,
+      "Division": "OH"
+    },
+    {
+      "FleetName": "Fleet: 4329 PMI Loaner CARAVAN/DODGE",
+      "FleetStatus": "SCRAPPED",
+      "Provider": "BIG STAR- 8",
+      "Annual_Insurance_Card": "2025-12-20",
+      "Vehicle_Registration": "2025-06-17",
+      "Division": "OH"
+    },
+    {
+      "FleetName": "Fleet: 4347 CARAVAN/DODGE",
+      "FleetStatus": "SCRAPPED",
+      "Provider": "Bestway Trip Transportation, LLC",
+      "Annual_Insurance_Card": "2025-12-20",
+      "Vehicle_Registration": "2026-01-20",
+      "Division": "OH"
+    },
+    {
+      "FleetName": "Fleet: 4388  CARAVAN/DODGE",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "ABY'S TRANSPORTATION, LLC",
+      "Annual_Insurance_Card": "2025-12-20",
+      "Vehicle_Registration": "2026-01-20",
+      "Division": "OH"
+    },
+    {
+      "FleetName": "Fleet: 4390 CARAVAN/DODGE",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Early morning rides and transportation LLC",
+      "Annual_Insurance_Card": "2025-12-20",
+      "Vehicle_Registration": "2026-01-20",
+      "Division": "OH"
+    },
+    {
+      "FleetName": "Fleet: 4394  CARAVAN/DODGE",
+      "FleetStatus": "OOS- Accident",
+      "Provider": "ADISHA TRANSPORTATION LLC",
+      "Annual_Insurance_Card": "2025-12-20",
+      "Vehicle_Registration": "2026-01-20",
+      "Division": "OH"
+    },
+    {
+      "FleetName": "Fleet: 4445 Voyager /Chrysler",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Nitas Transportation LLC",
+      "Annual_Insurance_Card": "2025-12-20",
+      "Vehicle_Registration": "2025-08-20",
+      "Division": "OH"
+    },
+    {
+      "FleetName": "Fleet: 4446 Voyager /Chrysler",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "CHACHA Enterprise ",
+      "Annual_Insurance_Card": "2025-12-20",
+      "Vehicle_Registration": "2025-08-20",
+      "Division": "OH"
+    },
+    {
+      "FleetName": "Fleet: 4447 Voyager /Chrysler",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "PEOPLE'S CHOICE TRANSPORT LLC",
+      "Annual_Insurance_Card": "2025-12-20",
+      "Vehicle_Registration": "2025-08-20",
+      "Division": "OH"
+    },
+    {
+      "FleetName": "Fleet: 4448 Voyager /Chrysler",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "H & L FREIGHT LLC",
+      "Annual_Insurance_Card": "2025-12-20",
+      "Vehicle_Registration": "2025-08-20",
+      "Division": "OH"
+    },
+    {
+      "FleetName": "Fleet: 4449 Voyager /Chrysler",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Little Star Transit LLC",
+      "Annual_Insurance_Card": "2025-12-20",
+      "Vehicle_Registration": "2025-08-14",
+      "Division": "OH"
+    },
+    {
+      "FleetName": "Fleet: 4450 Voyager /Chrysler",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Try Us Transit",
+      "Annual_Insurance_Card": "2025-12-20",
+      "Vehicle_Registration": "2025-08-20",
+      "Division": "OH"
+    },
+    {
+      "FleetName": "Fleet: 4451 Voyager /Chrysler",
+      "FleetStatus": "OOS- Major Repair",
+      "Provider": "2086 Transportation, LLC ",
+      "Annual_Insurance_Card": "2025-12-20",
+      "Vehicle_Registration": "2025-08-14",
+      "Division": "OH"
+    },
+    {
+      "FleetName": "Fleet: 4452 Voyager /Chrysler",
+      "FleetStatus": "OOS- Accident",
+      "Provider": "BIG STAR- 8",
+      "Annual_Insurance_Card": "2025-12-20",
+      "Vehicle_Registration": "2025-08-14",
+      "Division": "OH"
+    },
+    {
+      "FleetName": "Fleet: 4453 Voyager /Chrysler",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Successful Solutions Credit Repair LLC  ",
+      "Annual_Insurance_Card": "2025-12-20",
+      "Vehicle_Registration": "2025-08-14",
+      "Division": "OH"
+    },
+    {
+      "FleetName": "Fleet: 4454 Voyager /Chrysler",
+      "FleetStatus": "OOS- Accident",
+      "Provider": "H & L FREIGHT LLC",
+      "Annual_Insurance_Card": "2025-12-20",
+      "Vehicle_Registration": "2025-09-20",
+      "Division": "OH"
+    },
+    {
+      "FleetName": "Fleet: 4456 Voyager /Chrysler",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "CHACHA Enterprise ",
+      "Annual_Insurance_Card": "2025-12-20",
+      "Vehicle_Registration": "2026-01-20",
+      "Division": "OH"
+    },
+    {
+      "FleetName": "Fleet: 4457 Voyager /Chrysler",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Lifestyle Transit llc ",
+      "Annual_Insurance_Card": "2025-12-20",
+      "Vehicle_Registration": "2025-09-20",
+      "Division": "OH"
+    },
+    {
+      "FleetName": "Fleet: 4458 Voyager /Chrysler",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "3BeeZ Shipping and Deliveries LLC",
+      "Annual_Insurance_Card": "2025-12-20",
+      "Vehicle_Registration": "2025-09-20",
+      "Division": "OH"
+    },
+    {
+      "FleetName": "Fleet: 4459 Voyager /Chrysler",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Humanity transportation llc",
+      "Annual_Insurance_Card": "2025-12-20",
+      "Vehicle_Registration": "2025-09-20",
+      "Division": "OH"
+    },
+    {
+      "FleetName": "Fleet: 4460 Voyager /Chrysler",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "BIG TERRY TRANSIT, LLC ",
+      "Annual_Insurance_Card": "2025-12-20",
+      "Vehicle_Registration": "2025-09-20",
+      "Division": "OH"
+    },
+    {
+      "FleetName": "Fleet: 4462 Voyager /Chrysler",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "PEOPLE'S CHOICE TRANSPORT LLC",
+      "Annual_Insurance_Card": "2025-12-20",
+      "Vehicle_Registration": "2026-01-20",
+      "Division": "OH"
+    },
+    {
+      "FleetName": "Fleet: 4463 Voyager /Chrysler",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Bennic Auto LLC",
+      "Annual_Insurance_Card": "2025-12-20",
+      "Vehicle_Registration": "2026-01-20",
+      "Division": "OH"
+    },
+    {
+      "FleetName": "Fleet: 4464 Voyager /Chrysler",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "CHACHA Enterprise ",
+      "Annual_Insurance_Card": "2025-12-20",
+      "Vehicle_Registration": "2026-01-20",
+      "Division": "OH"
+    },
+    {
+      "FleetName": "Fleet: 4465 Voyager /Chrysler",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Nitas Transportation LLC",
+      "Annual_Insurance_Card": "2025-12-20",
+      "Vehicle_Registration": "2026-01-20",
+      "Division": "OH"
+    },
+    {
+      "FleetName": "Fleet: 4466 Voyager /Chrysler",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Humanity transportation llc",
+      "Annual_Insurance_Card": "2025-12-20",
+      "Vehicle_Registration": "2026-01-20",
+      "Division": "OH"
+    },
+    {
+      "FleetName": "Fleet: 4467 Voyager /Chrysler",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Heart2HeartTransit",
+      "Annual_Insurance_Card": "2025-12-20",
+      "Vehicle_Registration": "2026-01-20",
+      "Division": "OH"
+    },
+    {
+      "FleetName": "Fleet: 4468 Voyager /Chrysler",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Un1f1ed LLC",
+      "Annual_Insurance_Card": "2025-12-20",
+      "Vehicle_Registration": "2026-01-20",
+      "Division": "OH"
+    },
+    {
+      "FleetName": "Fleet: 4469 Voyager /Chrysler",
+      "FleetStatus": "OOS- Accident",
+      "Provider": "BIG STAR- 8",
+      "Annual_Insurance_Card": "2025-12-20",
+      "Vehicle_Registration": "2026-01-20",
+      "Division": "OH"
+    },
+    {
+      "FleetName": "Fleet: 4509  CARAVAN/DODGE",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Nitas Transportation LLC",
+      "Annual_Insurance_Card": "2025-12-20",
+      "Vehicle_Registration": "2025-06-30",
+      "Division": "OH"
+    },
+    {
+      "FleetName": "Fleet: 1008-519 VOYAGER/ CHRYSLER",
+      "FleetStatus": "OOS- Excess Fleet",
+      "Provider": "BIG STAR - 10",
+      "Annual_Insurance_Card": "2026-02-03",
+      "Vehicle_Registration": NaN,
+      "Division": "OR"
+    },
+    {
+      "FleetName": "Fleet: 2701 Spare CARAVAN/DODGE",
+      "FleetStatus": "UNASSIGNED",
+      "Provider": "BIG STAR - 10",
+      "Annual_Insurance_Card": "2026-02-03",
+      "Vehicle_Registration": "2025-06-25",
+      "Division": "OR"
+    },
+    {
+      "FleetName": "Fleet: 4374 Service Sup FUSION/FORD",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "BIG STAR - 10",
+      "Annual_Insurance_Card": "2026-02-03",
+      "Vehicle_Registration": "2027-03-14",
+      "Division": "OR"
+    },
+    {
+      "FleetName": "Fleet: 4490 VOYAGER/ CHRYSLER",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Just Easy Access Ride LLC",
+      "Annual_Insurance_Card": "2026-02-03",
+      "Vehicle_Registration": "2028-02-22",
+      "Division": "OR"
+    },
+    {
+      "FleetName": "Fleet: 4491 VOYAGER/ CHRYSLER",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Safe Destination Transportation LLC",
+      "Annual_Insurance_Card": "2026-02-03",
+      "Vehicle_Registration": "2027-12-05",
+      "Division": "OR"
+    },
+    {
+      "FleetName": "Fleet: 4492 VOYAGER/ CHRYSLER",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "MVO Transportation",
+      "Annual_Insurance_Card": "2026-02-03",
+      "Vehicle_Registration": "2027-12-08",
+      "Division": "OR"
+    },
+    {
+      "FleetName": "Fleet: 4493 VOYAGER/ CHRYSLER",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "WRIGHTWAY LOGISTICS LLC",
+      "Annual_Insurance_Card": "2026-02-03",
+      "Vehicle_Registration": "2027-12-07",
+      "Division": "OR"
+    },
+    {
+      "FleetName": "Fleet: 4494 VOYAGER/ CHRYSLER",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "P31 Sumu Logistics LLC",
+      "Annual_Insurance_Card": "2026-02-03",
+      "Vehicle_Registration": "2027-12-05",
+      "Division": "OR"
+    },
+    {
+      "FleetName": "Fleet: 4495 VOYAGER/ CHRYSLER",
+      "FleetStatus": "OOS- Compliance",
+      "Provider": "Mtiger Transportation",
+      "Annual_Insurance_Card": "2026-02-03",
+      "Vehicle_Registration": "2027-12-07",
+      "Division": "OR"
+    },
+    {
+      "FleetName": "Fleet: 4496 VOYAGER/ CHRYSLER",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Suite Charriot Mobility LLC",
+      "Annual_Insurance_Card": "2026-02-03",
+      "Vehicle_Registration": "2027-12-08",
+      "Division": "OR"
+    },
+    {
+      "FleetName": "Fleet: 4497 VOYAGER/ CHRYSLER",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Flash Logistics LLC ",
+      "Annual_Insurance_Card": "2026-02-03",
+      "Vehicle_Registration": "2027-12-08",
+      "Division": "OR"
+    },
+    {
+      "FleetName": "Fleet: 4498 VOYAGER/ CHRYSLER",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "BIG STAR - 10",
+      "Annual_Insurance_Card": "2026-02-03",
+      "Vehicle_Registration": "2027-12-08",
+      "Division": "OR"
+    },
+    {
+      "FleetName": "Fleet: 4499 VOYAGER/ CHRYSLER",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "BILLYS TRANSPORTATION LLC",
+      "Annual_Insurance_Card": "2026-02-03",
+      "Vehicle_Registration": "2027-12-07",
+      "Division": "OR"
+    },
+    {
+      "FleetName": "Fleet: 4503 CARAVAN/DODGE",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Guided Commute LLC",
+      "Annual_Insurance_Card": "2026-02-03",
+      "Vehicle_Registration": "2026-01-20",
+      "Division": "OR"
+    },
+    {
+      "FleetName": "Fleet: 4505- Split CARAVAN/DODGE",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "BAMS TRANSIT",
+      "Annual_Insurance_Card": "2026-02-03",
+      "Vehicle_Registration": "2026-06-30",
+      "Division": "OR"
+    },
+    {
+      "FleetName": "Fleet: 4514 VOYAGER/ CHRYSLER",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "ANGELES TRANSPORTATION LLC",
+      "Annual_Insurance_Card": "2026-02-03",
+      "Vehicle_Registration": "2027-12-05",
+      "Division": "OR"
+    },
+    {
+      "FleetName": "Fleet: 4515 VOYAGER/ CHRYSLER",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Lisa Moore",
+      "Annual_Insurance_Card": "2026-02-03",
+      "Vehicle_Registration": "2026-01-11",
+      "Division": "OR"
+    },
+    {
+      "FleetName": "Fleet: 4516 VOYAGER/ CHRYSLER",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "TRUE MOTION TRANSPORTATION LLC",
+      "Annual_Insurance_Card": "2026-02-03",
+      "Vehicle_Registration": "2027-12-05",
+      "Division": "OR"
+    },
+    {
+      "FleetName": "Fleet: 4527 SIENNA/TOYOTA",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "ZAHIA LLC",
+      "Annual_Insurance_Card": "2026-03-17",
+      "Vehicle_Registration": "2025-10-31",
+      "Division": "PA"
+    },
+    {
+      "FleetName": "Fleet: 4528 SIENNA/TOYOTA",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "ZAHIA LLC",
+      "Annual_Insurance_Card": "2026-03-17",
+      "Vehicle_Registration": "2027-10-31",
+      "Division": "PA"
+    },
+    {
+      "FleetName": "Fleet: 4529 SIENNA/TOYOTA",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "ASKR AUTO INC",
+      "Annual_Insurance_Card": "2026-03-17",
+      "Vehicle_Registration": "2025-10-31",
+      "Division": "PA"
+    },
+    {
+      "FleetName": "Fleet: 4530 SIENNA/TOYOTA",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "TIBSHA TRANSPORTATION INC",
+      "Annual_Insurance_Card": "2026-03-17",
+      "Vehicle_Registration": "2025-10-31",
+      "Division": "PA"
+    },
+    {
+      "FleetName": "Fleet: 4531 SIENNA/TOYOTA",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Jara Trans LLC",
+      "Annual_Insurance_Card": "2026-03-17",
+      "Vehicle_Registration": "2025-10-31",
+      "Division": "PA"
+    },
+    {
+      "FleetName": "Fleet: 4532 SIENNA/TOYOTA",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "PUNCTUAL SERVICE LLC",
+      "Annual_Insurance_Card": "2025-06-29",
+      "Vehicle_Registration": "2025-10-31",
+      "Division": "PA"
+    },
+    {
+      "FleetName": "Fleet: 4533 SIENNA/TOYOTA",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "ABOU RANI TRANSIT LLC",
+      "Annual_Insurance_Card": "2026-03-17",
+      "Vehicle_Registration": "2027-10-31",
+      "Division": "PA"
+    },
+    {
+      "FleetName": "Fleet: 4534 SIENNA/TOYOTA",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "ABOU RANI TRANSIT LLC",
+      "Annual_Insurance_Card": "2026-03-17",
+      "Vehicle_Registration": "2025-10-31",
+      "Division": "PA"
+    },
+    {
+      "FleetName": "Fleet: 4535 SIENNA/TOYOTA",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Melinio Transit",
+      "Annual_Insurance_Card": "2025-06-29",
+      "Vehicle_Registration": "2025-10-31",
+      "Division": "PA"
+    },
+    {
+      "FleetName": "Fleet: 4536 SIENNA/TOYOTA",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "ABOU RANI TRANSIT LLC",
+      "Annual_Insurance_Card": "2026-03-17",
+      "Vehicle_Registration": "2025-12-31",
+      "Division": "PA"
+    },
+    {
+      "FleetName": "Fleet: 4537  - Split SIENNA/TOYOTA",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "UMDOR LIMO SERVICES LLC",
+      "Annual_Insurance_Card": "2026-03-17",
+      "Vehicle_Registration": "2025-10-31",
+      "Division": "PA"
+    },
+    {
+      "FleetName": "Fleet: 4538 SIENNA/TOYOTA",
+      "FleetStatus": "OOS- Major Repair",
+      "Provider": "Melinio Transit",
+      "Annual_Insurance_Card": "2026-03-17",
+      "Vehicle_Registration": "2027-10-31",
+      "Division": "PA"
+    },
+    {
+      "FleetName": "Fleet: 4539 SIENNA/TOYOTA",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Melinio Transit",
+      "Annual_Insurance_Card": "2026-03-17",
+      "Vehicle_Registration": "2025-10-31",
+      "Division": "PA"
+    },
+    {
+      "FleetName": "Fleet: 4540 SIENNA/TOYOTA",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Melinio Transit",
+      "Annual_Insurance_Card": "2026-03-17",
+      "Vehicle_Registration": "2025-10-31",
+      "Division": "PA"
+    },
+    {
+      "FleetName": "Fleet: 4541 SIENNA/TOYOTA",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Melinio Transit",
+      "Annual_Insurance_Card": "2026-03-17",
+      "Vehicle_Registration": "2025-10-31",
+      "Division": "PA"
+    },
+    {
+      "FleetName": "Fleet: 4542 SIENNA/TOYOTA",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Melinio Transit",
+      "Annual_Insurance_Card": "2026-03-17",
+      "Vehicle_Registration": "2025-10-31",
+      "Division": "PA"
+    },
+    {
+      "FleetName": "Fleet: 4543 SIENNA/TOYOTA",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Orion Transit, LLC",
+      "Annual_Insurance_Card": "2026-03-17",
+      "Vehicle_Registration": "2025-10-31",
+      "Division": "PA"
+    },
+    {
+      "FleetName": "Fleet: 4544 SIENNA/TOYOTA",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Orion Transit, LLC",
+      "Annual_Insurance_Card": "2026-03-17",
+      "Vehicle_Registration": "2025-10-31",
+      "Division": "PA"
+    },
+    {
+      "FleetName": "Fleet: 4545 SIENNA/TOYOTA",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Orion Transit, LLC",
+      "Annual_Insurance_Card": "2026-03-17",
+      "Vehicle_Registration": "2025-12-31",
+      "Division": "PA"
+    },
+    {
+      "FleetName": "Fleet: 4546 SIENNA/TOYOTA",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Melinio Transit",
+      "Annual_Insurance_Card": "2026-03-17",
+      "Vehicle_Registration": "2025-10-31",
+      "Division": "PA"
+    },
+    {
+      "FleetName": "Fleet: 4547 SIENNA/TOYOTA",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Shams Transportation LLC",
+      "Annual_Insurance_Card": "2026-03-17",
+      "Vehicle_Registration": "2027-10-31",
+      "Division": "PA"
+    },
+    {
+      "FleetName": "Fleet: 4548 SIENNA/TOYOTA",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Nubiantod LLC",
+      "Annual_Insurance_Card": "2026-03-17",
+      "Vehicle_Registration": "2025-12-31",
+      "Division": "PA"
+    },
+    {
+      "FleetName": "Fleet: 4549 SIENNA/TOYOTA",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "ASKR AUTO INC",
+      "Annual_Insurance_Card": "2026-03-17",
+      "Vehicle_Registration": "2026-01-31",
+      "Division": "PA"
+    },
+    {
+      "FleetName": "Fleet: 4550 SIENNA/TOYOTA",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Orion Transit, LLC",
+      "Annual_Insurance_Card": "2026-03-17",
+      "Vehicle_Registration": "2025-12-31",
+      "Division": "PA"
+    },
+    {
+      "FleetName": "Fleet: 4551 SIENNA/TOYOTA",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "WHITE NILE TRANSIT",
+      "Annual_Insurance_Card": "2026-03-17",
+      "Vehicle_Registration": "2025-06-30",
+      "Division": "PA"
+    },
+    {
+      "FleetName": "Fleet: 4552 SIENNA/TOYOTA",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Quaker State Trans LLC",
+      "Annual_Insurance_Card": "2026-03-17",
+      "Vehicle_Registration": "2026-01-31",
+      "Division": "PA"
+    },
+    {
+      "FleetName": "Fleet: 4553 SIENNA/TOYOTA",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Orion Transit, LLC",
+      "Annual_Insurance_Card": "2025-06-29",
+      "Vehicle_Registration": "2025-06-30",
+      "Division": "PA"
+    },
+    {
+      "FleetName": "Fleet: 4554 SIENNA/TOYOTA",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Safe Drive Trans LLC",
+      "Annual_Insurance_Card": "2026-03-17",
+      "Vehicle_Registration": "2026-01-31",
+      "Division": "PA"
+    },
+    {
+      "FleetName": "Fleet: 4555 SIENNA/TOYOTA",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Melinio Transit",
+      "Annual_Insurance_Card": "2026-03-17",
+      "Vehicle_Registration": "2025-10-31",
+      "Division": "PA"
+    },
+    {
+      "FleetName": "Fleet: 4556 SIENNA/TOYOTA",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Orion Transit, LLC",
+      "Annual_Insurance_Card": "2026-03-17",
+      "Vehicle_Registration": "2025-10-31",
+      "Division": "PA"
+    },
+    {
+      "FleetName": "Fleet: 4557 SIENNA/TOYOTA",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Orion Transit, LLC",
+      "Annual_Insurance_Card": "2026-03-17",
+      "Vehicle_Registration": "2025-10-31",
+      "Division": "PA"
+    },
+    {
+      "FleetName": "Fleet: 4558  SIENNA/TOYOTA",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Shams Transportation LLC",
+      "Annual_Insurance_Card": "2026-03-17",
+      "Vehicle_Registration": "2025-10-31",
+      "Division": "PA"
+    },
+    {
+      "FleetName": "Fleet: 4559 Spare SIENNA/TOYOTA",
+      "FleetStatus": "UNASSIGNED",
+      "Provider": "BIG STAR - 12",
+      "Annual_Insurance_Card": "2025-07-15",
+      "Vehicle_Registration": "2025-10-31",
+      "Division": "PA"
+    },
+    {
+      "FleetName": "Fleet: 4560 SIENNA/TOYOTA",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Orion Transit, LLC",
+      "Annual_Insurance_Card": "2026-03-17",
+      "Vehicle_Registration": "2025-10-31",
+      "Division": "PA"
+    },
+    {
+      "FleetName": "Fleet: 4561 SIENNA/TOYOTA",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "ASKR AUTO INC",
+      "Annual_Insurance_Card": "2026-03-17",
+      "Vehicle_Registration": "2025-10-30",
+      "Division": "PA"
+    },
+    {
+      "FleetName": "Fleet: 4562 SIENNA/TOYOTA",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "ZAHIA LLC",
+      "Annual_Insurance_Card": "2026-03-17",
+      "Vehicle_Registration": "2025-11-30",
+      "Division": "PA"
+    },
+    {
+      "FleetName": "Fleet: 4563 Spare SIENNA/TOYOTA",
+      "FleetStatus": "UNASSIGNED",
+      "Provider": "Melinio Transit",
+      "Annual_Insurance_Card": "2025-06-29",
+      "Vehicle_Registration": "2025-11-30",
+      "Division": "PA"
+    },
+    {
+      "FleetName": "Fleet: 4564 SIENNA/TOYOTA",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Shams Transportation LLC",
+      "Annual_Insurance_Card": "2026-03-17",
+      "Vehicle_Registration": "2025-11-30",
+      "Division": "PA"
+    },
+    {
+      "FleetName": "Fleet: 4565 SIENNA/TOYOTA",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "QUICK STARS LLC",
+      "Annual_Insurance_Card": "2026-03-17",
+      "Vehicle_Registration": "2025-11-30",
+      "Division": "PA"
+    },
+    {
+      "FleetName": "Fleet: 4566 SIENNA/TOYOTA",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "ZAHIA LLC",
+      "Annual_Insurance_Card": "2026-03-17",
+      "Vehicle_Registration": "2025-11-30",
+      "Division": "PA"
+    },
+    {
+      "FleetName": "Fleet: 4567 SIENNA/TOYOTA",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Jara Trans LLC",
+      "Annual_Insurance_Card": "2025-06-29",
+      "Vehicle_Registration": "2025-11-30",
+      "Division": "PA"
+    },
+    {
+      "FleetName": "Fleet: 4568 SIENNA/TOYOTA",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "ASKR AUTO INC",
+      "Annual_Insurance_Card": "2026-03-17",
+      "Vehicle_Registration": "2025-11-30",
+      "Division": "PA"
+    },
+    {
+      "FleetName": "Fleet: 4569 SIENNA/TOYOTA",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Quaker State Trans LLC",
+      "Annual_Insurance_Card": "2025-06-29",
+      "Vehicle_Registration": "2025-11-30",
+      "Division": "PA"
+    },
+    {
+      "FleetName": "Fleet: 4570 SIENNA/TOYOTA",
+      "FleetStatus": "OOS- Major Repair",
+      "Provider": "BIG STAR - 12",
+      "Annual_Insurance_Card": "2026-03-17",
+      "Vehicle_Registration": "2025-11-30",
+      "Division": "PA"
+    },
+    {
+      "FleetName": "Fleet: 4571 SIENNA/TOYOTA",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Melinio Transit",
+      "Annual_Insurance_Card": "2026-03-17",
+      "Vehicle_Registration": "2025-11-30",
+      "Division": "PA"
+    },
+    {
+      "FleetName": "Fleet: B301 VOYAGER/CHRYSLER",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Hundredfold Services",
+      "Annual_Insurance_Card": "2025-07-20",
+      "Vehicle_Registration": "2025-09-30",
+      "Division": "TX"
+    },
+    {
+      "FleetName": "Fleet: B302 VOYAGER/CHRYSLER",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Brookes Transportation, LLC",
+      "Annual_Insurance_Card": "2025-07-20",
+      "Vehicle_Registration": "2025-09-30",
+      "Division": "TX"
+    },
+    {
+      "FleetName": "Fleet: B303 VOYAGER/CHRYSLER",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "MELINIO TRANSIT (TX)",
+      "Annual_Insurance_Card": "2025-07-20",
+      "Vehicle_Registration": "2025-09-25",
+      "Division": "TX"
+    },
+    {
+      "FleetName": "Fleet: B304 VOYAGER/CHRYSLER",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "MELINIO TRANSIT (TX)",
+      "Annual_Insurance_Card": "2025-07-20",
+      "Vehicle_Registration": "2025-09-01",
+      "Division": "TX"
+    },
+    {
+      "FleetName": "Fleet: B305 VOYAGER/CHRYSLER",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "MELINIO TRANSIT (TX)",
+      "Annual_Insurance_Card": "2025-07-20",
+      "Vehicle_Registration": "2025-09-01",
+      "Division": "TX"
+    },
+    {
+      "FleetName": "Fleet: B306 VOYAGER/CHRYSLER",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "MELINIO TRANSIT (TX)",
+      "Annual_Insurance_Card": "2025-07-20",
+      "Vehicle_Registration": "2025-09-01",
+      "Division": "TX"
+    },
+    {
+      "FleetName": "Fleet: B307 VOYAGER/CHRYSLER",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "MELINIO TRANSIT (TX)",
+      "Annual_Insurance_Card": "2025-07-20",
+      "Vehicle_Registration": "2025-09-01",
+      "Division": "TX"
+    },
+    {
+      "FleetName": "Fleet: B308 VOYAGER/CHRYSLER",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "MELINIO TRANSIT (TX)",
+      "Annual_Insurance_Card": "2025-07-20",
+      "Vehicle_Registration": "2025-09-01",
+      "Division": "TX"
+    },
+    {
+      "FleetName": "Fleet: B309 VOYAGER/CHRYSLER",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "MELINIO TRANSIT (TX)",
+      "Annual_Insurance_Card": "2025-07-20",
+      "Vehicle_Registration": "2025-09-01",
+      "Division": "TX"
+    },
+    {
+      "FleetName": "Fleet: B310  VOYAGER/CHRYSLER",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "MELINIO TRANSIT (TX)",
+      "Annual_Insurance_Card": "2025-07-20",
+      "Vehicle_Registration": "2025-09-01",
+      "Division": "TX"
+    },
+    {
+      "FleetName": "Fleet: B311 VOYAGER/CHRYSLER",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Brookes Transportation, LLC",
+      "Annual_Insurance_Card": "2025-07-20",
+      "Vehicle_Registration": "2025-10-01",
+      "Division": "TX"
+    },
+    {
+      "FleetName": "Fleet: B312 VOYAGER/CHRYSLER",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Brookes Transportation, LLC",
+      "Annual_Insurance_Card": "2025-07-20",
+      "Vehicle_Registration": "2025-09-01",
+      "Division": "TX"
+    },
+    {
+      "FleetName": "Fleet: B313  VOYAGER/CHRYSLER",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "MELINIO TRANSIT (TX)",
+      "Annual_Insurance_Card": "2025-07-20",
+      "Vehicle_Registration": "2025-09-01",
+      "Division": "TX"
+    },
+    {
+      "FleetName": "Fleet: B314 VOYAGER/CHRYSLER",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Brookes Transportation, LLC",
+      "Annual_Insurance_Card": "2025-07-20",
+      "Vehicle_Registration": "2025-09-01",
+      "Division": "TX"
+    },
+    {
+      "FleetName": "Fleet: B315 VOYAGER/CHRYSLER",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Hundredfold Services",
+      "Annual_Insurance_Card": "2025-07-20",
+      "Vehicle_Registration": "2025-09-01",
+      "Division": "TX"
+    },
+    {
+      "FleetName": "Fleet: B316 VOYAGER/CHRYSLER",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Hundredfold Services",
+      "Annual_Insurance_Card": "2025-07-20",
+      "Vehicle_Registration": "2025-09-01",
+      "Division": "TX"
+    },
+    {
+      "FleetName": "Fleet: B317 VOYAGER/CHRYSLER",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "BOM Transportation LLC",
+      "Annual_Insurance_Card": "2025-07-20",
+      "Vehicle_Registration": "2025-09-01",
+      "Division": "TX"
+    },
+    {
+      "FleetName": "Fleet: B318 VOYAGER/CHRYSLER",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "BTS Investors Group LLC",
+      "Annual_Insurance_Card": "2025-07-20",
+      "Vehicle_Registration": "2025-11-04",
+      "Division": "TX"
+    },
+    {
+      "FleetName": "Fleet: B319 VOYAGER/CHRYSLER",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Igwe Six Transit LLC",
+      "Annual_Insurance_Card": "2025-07-20",
+      "Vehicle_Registration": "2025-10-01",
+      "Division": "TX"
+    },
+    {
+      "FleetName": "Fleet: B320 VOYAGER/CHRYSLER",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Orion Transit, LLC",
+      "Annual_Insurance_Card": "2025-07-20",
+      "Vehicle_Registration": "2025-09-01",
+      "Division": "TX"
+    },
+    {
+      "FleetName": "Fleet: B321 Spare VOYAGER/CHRYSLER",
+      "FleetStatus": "UNASSIGNED",
+      "Provider": "BIG STAR-3",
+      "Annual_Insurance_Card": "2025-07-20",
+      "Vehicle_Registration": "2025-10-01",
+      "Division": "TX"
+    },
+    {
+      "FleetName": "Fleet: B322 VOYAGER/CHRYSLER",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Orion Transit, LLC",
+      "Annual_Insurance_Card": "2025-07-20",
+      "Vehicle_Registration": "2025-09-01",
+      "Division": "TX"
+    },
+    {
+      "FleetName": "Fleet: B323  VOYAGER/CHRYSLER",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Dallas Motion LLC",
+      "Annual_Insurance_Card": "2025-07-20",
+      "Vehicle_Registration": "2025-10-01",
+      "Division": "TX"
+    },
+    {
+      "FleetName": "Fleet: B324 VOYAGER/CHRYSLER",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Orion Transit, LLC",
+      "Annual_Insurance_Card": "2025-07-20",
+      "Vehicle_Registration": "2025-09-01",
+      "Division": "TX"
+    },
+    {
+      "FleetName": "Fleet: B325 VOYAGER/CHRYSLER",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "BM3 Transportation LLC",
+      "Annual_Insurance_Card": "2025-07-20",
+      "Vehicle_Registration": "2025-09-01",
+      "Division": "TX"
+    },
+    {
+      "FleetName": "Fleet: B326 VOYAGER/CHRYSLER",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Ceasar WS LLC",
+      "Annual_Insurance_Card": "2025-07-20",
+      "Vehicle_Registration": "2025-10-01",
+      "Division": "TX"
+    },
+    {
+      "FleetName": "Fleet: B327 VOYAGER/CHRYSLER",
+      "FleetStatus": "OOS- Excess Fleet",
+      "Provider": "BIG STAR-3",
+      "Annual_Insurance_Card": "2025-07-20",
+      "Vehicle_Registration": "2025-10-01",
+      "Division": "TX"
+    },
+    {
+      "FleetName": "Fleet: B328 VOYAGER/CHRYSLER",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Orion Transit, LLC",
+      "Annual_Insurance_Card": "2025-07-20",
+      "Vehicle_Registration": "2025-09-01",
+      "Division": "TX"
+    },
+    {
+      "FleetName": "Fleet: B329 VOYAGER/CHRYSLER",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "ON-DIME LLC",
+      "Annual_Insurance_Card": "2025-07-20",
+      "Vehicle_Registration": "2025-09-01",
+      "Division": "TX"
+    },
+    {
+      "FleetName": "Fleet: B330 VOYAGER/CHRYSLER",
+      "FleetStatus": "OOS- Excess Fleet",
+      "Provider": "BIG STAR-3",
+      "Annual_Insurance_Card": "2025-07-20",
+      "Vehicle_Registration": "2025-10-01",
+      "Division": "TX"
+    },
+    {
+      "FleetName": "Fleet: B331 VOYAGER/CHRYSLER",
+      "FleetStatus": "OOS- Major Repair",
+      "Provider": "Orion Transit, LLC",
+      "Annual_Insurance_Card": "2025-07-20",
+      "Vehicle_Registration": "2025-09-01",
+      "Division": "TX"
+    },
+    {
+      "FleetName": "Fleet: B332 VOYAGER/CHRYSLER",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "RoyaL T Kare LLC",
+      "Annual_Insurance_Card": "2025-07-20",
+      "Vehicle_Registration": "2025-09-01",
+      "Division": "TX"
+    },
+    {
+      "FleetName": "Fleet: B333 VOYAGER/CHRYSLER",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "RoyaL T Kare LLC",
+      "Annual_Insurance_Card": "2025-07-20",
+      "Vehicle_Registration": "2025-09-01",
+      "Division": "TX"
+    },
+    {
+      "FleetName": "Fleet: B334 VOYAGER/CHRYSLER",
+      "FleetStatus": "OOS- Excess Fleet",
+      "Provider": "BIG STAR-3",
+      "Annual_Insurance_Card": "2025-07-20",
+      "Vehicle_Registration": "2025-10-01",
+      "Division": "TX"
+    },
+    {
+      "FleetName": "Fleet: B335 VOYAGER/CHRYSLER",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "MELINIO TRANSIT (TX)",
+      "Annual_Insurance_Card": "2025-07-20",
+      "Vehicle_Registration": "2025-10-01",
+      "Division": "TX"
+    },
+    {
+      "FleetName": "Fleet: B336 VOYAGER/CHRYSLER",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Hound Of Justice LLC",
+      "Annual_Insurance_Card": "2025-07-20",
+      "Vehicle_Registration": "2025-09-01",
+      "Division": "TX"
+    },
+    {
+      "FleetName": "Fleet: B337 VOYAGER/CHRYSLER",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "AngelsWay Transit LLC",
+      "Annual_Insurance_Card": "2025-07-20",
+      "Vehicle_Registration": "2025-09-30",
+      "Division": "TX"
+    },
+    {
+      "FleetName": "Fleet: B338 VOYAGER/CHRYSLER",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Orion Transit, LLC",
+      "Annual_Insurance_Card": "2025-07-20",
+      "Vehicle_Registration": "2025-09-01",
+      "Division": "TX"
+    },
+    {
+      "FleetName": "Fleet: B339 VOYAGER/CHRYSLER",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Brookes Transportation, LLC",
+      "Annual_Insurance_Card": "2025-07-20",
+      "Vehicle_Registration": "2025-09-01",
+      "Division": "TX"
+    },
+    {
+      "FleetName": "Fleet: B340 VOYAGER/CHRYSLER",
+      "FleetStatus": "OOS- Excess Fleet",
+      "Provider": "BIG STAR-3",
+      "Annual_Insurance_Card": "2025-07-20",
+      "Vehicle_Registration": "2025-10-01",
+      "Division": "TX"
+    },
+    {
+      "FleetName": "Fleet: B341 VOYAGER/CHRYSLER",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Grand Tour Transportation LLC",
+      "Annual_Insurance_Card": "2025-07-20",
+      "Vehicle_Registration": "2025-09-30",
+      "Division": "TX"
+    },
+    {
+      "FleetName": "Fleet: B342 VOYAGER/CHRYSLER",
+      "FleetStatus": "OOS- Excess Fleet",
+      "Provider": "BIG STAR-3",
+      "Annual_Insurance_Card": "2025-07-20",
+      "Vehicle_Registration": "2025-09-01",
+      "Division": "TX"
+    },
+    {
+      "FleetName": "Fleet: B343 VOYAGER/CHRYSLER",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Dallas Loves You, LLC",
+      "Annual_Insurance_Card": "2025-07-20",
+      "Vehicle_Registration": "2025-10-01",
+      "Division": "TX"
+    },
+    {
+      "FleetName": "Fleet: B344 VOYAGER/CHRYSLER",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Murdock Transportation & Services LLC",
+      "Annual_Insurance_Card": "2025-07-20",
+      "Vehicle_Registration": "2025-10-01",
+      "Division": "TX"
+    },
+    {
+      "FleetName": "Fleet: B345 VOYAGER/CHRYSLER",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Ash Elite Transportation LLC",
+      "Annual_Insurance_Card": "2025-07-20",
+      "Vehicle_Registration": "2025-10-01",
+      "Division": "TX"
+    },
+    {
+      "FleetName": "Fleet: B346 Spare VOYAGER/CHRYSLER",
+      "FleetStatus": "UNASSIGNED",
+      "Provider": "RoyaL T Kare LLC",
+      "Annual_Insurance_Card": "2025-07-20",
+      "Vehicle_Registration": "2025-10-01",
+      "Division": "TX"
+    },
+    {
+      "FleetName": "Fleet: B347 VOYAGER/CHRYSLER",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Evolve & Langhum",
+      "Annual_Insurance_Card": "2025-07-20",
+      "Vehicle_Registration": "2025-10-01",
+      "Division": "TX"
+    },
+    {
+      "FleetName": "Fleet: B348 VOYAGER/CHRYSLER",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "BIG STAR-3",
+      "Annual_Insurance_Card": "2025-07-20",
+      "Vehicle_Registration": "2025-09-01",
+      "Division": "TX"
+    },
+    {
+      "FleetName": "Fleet: B349 VOYAGER/CHRYSLER",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "BREISHABREE TRANSPORTATION LLC",
+      "Annual_Insurance_Card": "2025-07-20",
+      "Vehicle_Registration": "2025-10-01",
+      "Division": "TX"
+    },
+    {
+      "FleetName": "Fleet: B350 Spare VOYAGER/CHRYSLER",
+      "FleetStatus": "UNASSIGNED",
+      "Provider": "Orion Transit, LLC",
+      "Annual_Insurance_Card": "2025-07-20",
+      "Vehicle_Registration": "2025-10-01",
+      "Division": "TX"
+    },
+    {
+      "FleetName": "Fleet: B351 Spare VOYAGER/CHRYSLER",
+      "FleetStatus": "UNASSIGNED",
+      "Provider": "BIG STAR-3",
+      "Annual_Insurance_Card": "2025-07-20",
+      "Vehicle_Registration": "2025-10-01",
+      "Division": "TX"
+    },
+    {
+      "FleetName": "Fleet: B352 VOYAGER/CHRYSLER",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Lynn Traveling Transit LLC",
+      "Annual_Insurance_Card": "2025-07-20",
+      "Vehicle_Registration": "2025-10-01",
+      "Division": "TX"
+    },
+    {
+      "FleetName": "Fleet: B353 VOYAGER/CHRYSLER",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Alabaster Transportation, LLC",
+      "Annual_Insurance_Card": "2025-07-20",
+      "Vehicle_Registration": "2025-09-01",
+      "Division": "TX"
+    },
+    {
+      "FleetName": "Fleet: B354 VOYAGER/CHRYSLER",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "BIG STAR-3",
+      "Annual_Insurance_Card": "2025-07-20",
+      "Vehicle_Registration": "2025-10-01",
+      "Division": "TX"
+    },
+    {
+      "FleetName": "Fleet: B355 VOYAGER/CHRYSLER",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Brookes Transportation, LLC",
+      "Annual_Insurance_Card": "2025-07-20",
+      "Vehicle_Registration": "2025-09-30",
+      "Division": "TX"
+    },
+    {
+      "FleetName": "Fleet: B356 VOYAGER/CHRYSLER",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Brookes Transportation, LLC",
+      "Annual_Insurance_Card": "2025-07-20",
+      "Vehicle_Registration": "2025-09-01",
+      "Division": "TX"
+    },
+    {
+      "FleetName": "Fleet: B357 VOYAGER/CHRYSLER",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Brookes Transportation, LLC",
+      "Annual_Insurance_Card": "2025-07-20",
+      "Vehicle_Registration": "2025-10-01",
+      "Division": "TX"
+    },
+    {
+      "FleetName": "Fleet: B358 VOYAGER/CHRYSLER",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Health Direct Transportation Services Inc.",
+      "Annual_Insurance_Card": "2025-07-20",
+      "Vehicle_Registration": "2025-09-01",
+      "Division": "TX"
+    },
+    {
+      "FleetName": "Fleet: B359 VOYAGER/CHRYSLER",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "MELINIO TRANSIT (TX)",
+      "Annual_Insurance_Card": "2025-07-20",
+      "Vehicle_Registration": "2025-10-01",
+      "Division": "TX"
+    },
+    {
+      "FleetName": "Fleet: B360 VOYAGER/CHRYSLER",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "NTPVille LLC",
+      "Annual_Insurance_Card": "2025-07-20",
+      "Vehicle_Registration": "2025-10-01",
+      "Division": "TX"
+    },
+    {
+      "FleetName": "Fleet: B361 VOYAGER/CHRYSLER",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "BIG STAR-3",
+      "Annual_Insurance_Card": "2025-07-20",
+      "Vehicle_Registration": "2025-10-31",
+      "Division": "TX"
+    },
+    {
+      "FleetName": "Fleet: B362 VOYAGER/CHRYSLER",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Lizzy's Transportation LLC",
+      "Annual_Insurance_Card": "2025-07-20",
+      "Vehicle_Registration": "2025-09-30",
+      "Division": "TX"
+    },
+    {
+      "FleetName": "Fleet: B363 VOYAGER/CHRYSLER",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "BIG STAR-3",
+      "Annual_Insurance_Card": "2025-07-20",
+      "Vehicle_Registration": "2025-09-01",
+      "Division": "TX"
+    },
+    {
+      "FleetName": "Fleet: B364 VOYAGER/CHRYSLER",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "La Patrona Services LLC",
+      "Annual_Insurance_Card": "2025-07-20",
+      "Vehicle_Registration": "2025-10-01",
+      "Division": "TX"
+    },
+    {
+      "FleetName": "Fleet: B365 VOYAGER/CHRYSLER",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "BIG STAR-3",
+      "Annual_Insurance_Card": "2025-07-20",
+      "Vehicle_Registration": "2025-10-01",
+      "Division": "TX"
+    },
+    {
+      "FleetName": "Fleet: B366 VOYAGER/CHRYSLER",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Brookes Transportation, LLC",
+      "Annual_Insurance_Card": "2025-07-20",
+      "Vehicle_Registration": "2025-09-01",
+      "Division": "TX"
+    },
+    {
+      "FleetName": "Fleet: B367 VOYAGER/CHRYSLER",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Serenity Care Transportation LLC",
+      "Annual_Insurance_Card": "2025-07-20",
+      "Vehicle_Registration": "2025-09-01",
+      "Division": "TX"
+    },
+    {
+      "FleetName": "Fleet: B368 VOYAGER/CHRYSLER",
+      "FleetStatus": "OOS- Excess Fleet",
+      "Provider": "BIG STAR-3",
+      "Annual_Insurance_Card": "2025-07-20",
+      "Vehicle_Registration": "2025-10-01",
+      "Division": "TX"
+    },
+    {
+      "FleetName": "Fleet: B369 VOYAGER/CHRYSLER",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "RoyaL T Kare LLC",
+      "Annual_Insurance_Card": "2025-07-20",
+      "Vehicle_Registration": "2025-09-01",
+      "Division": "TX"
+    },
+    {
+      "FleetName": "Fleet: B370 VOYAGER/CHRYSLER",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Orion Transit, LLC",
+      "Annual_Insurance_Card": "2025-07-20",
+      "Vehicle_Registration": "2025-09-01",
+      "Division": "TX"
+    },
+    {
+      "FleetName": "Fleet: B371 Spare VOYAGER/CHRYSLER",
+      "FleetStatus": "UNASSIGNED",
+      "Provider": "MELINIO TRANSIT (TX)",
+      "Annual_Insurance_Card": "2025-07-20",
+      "Vehicle_Registration": "2025-09-01",
+      "Division": "TX"
+    },
+    {
+      "FleetName": "Fleet: B372  VOYAGER/CHRYSLER",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "BIG STAR-3",
+      "Annual_Insurance_Card": "2025-07-20",
+      "Vehicle_Registration": "2025-09-01",
+      "Division": "TX"
+    },
+    {
+      "FleetName": "Fleet: B373 Spare VOYAGER/CHRYSLER",
+      "FleetStatus": "UNASSIGNED",
+      "Provider": "BIG STAR-3",
+      "Annual_Insurance_Card": "2025-07-20",
+      "Vehicle_Registration": "2025-11-01",
+      "Division": "TX"
+    },
+    {
+      "FleetName": "Fleet: B374 VOYAGER/CHRYSLER",
+      "FleetStatus": "OOS- Major Repair",
+      "Provider": "Hub Solutions Management LLC",
+      "Annual_Insurance_Card": "2025-07-20",
+      "Vehicle_Registration": "2025-09-01",
+      "Division": "TX"
+    },
+    {
+      "FleetName": "Fleet: B375 VOYAGER/CHRYSLER",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Orion Transit, LLC",
+      "Annual_Insurance_Card": "2025-07-20",
+      "Vehicle_Registration": "2025-09-01",
+      "Division": "TX"
+    },
+    {
+      "FleetName": "Fleet: B376 VOYAGER/CHRYSLER",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "Brookes Transportation, LLC",
+      "Annual_Insurance_Card": "2025-07-20",
+      "Vehicle_Registration": "2025-09-01",
+      "Division": "TX"
+    },
+    {
+      "FleetName": "Fleet: B377 VOYAGER/CHRYSLER",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "MELINIO TRANSIT (TX)",
+      "Annual_Insurance_Card": "2025-07-20",
+      "Vehicle_Registration": "2025-10-01",
+      "Division": "TX"
+    },
+    {
+      "FleetName": "Fleet: B378 VOYAGER/CHRYSLER",
+      "FleetStatus": "IN-SERVICE",
+      "Provider": "BIG STAR-3",
+      "Annual_Insurance_Card": "2025-07-20",
+      "Vehicle_Registration": "2025-09-01",
+      "Division": "TX"
+    }
+  ]
+}

@@ -1,0 +1,166 @@
+{
+  "operators": {
+    "ADMIN": "#D3D3D3",
+    "Unknown": "#D3D3D3",
+    "UNKNOWN": "#D3D3D3",
+    "NEW": "#ffff00",
+    "REGISTRATION": "#00b0f0",
+    "ONBOARDING": "#ffe642",
+    "CREDENTIALING": "#f7d600",
+    "DOT SCREENING": "#e0ca02",
+    "DOT SCREENING (NON)": "#e0ca02",
+    "ORIENTATION- EV VIDEO ORIENTATION": "#bfbc04",
+    "ORIENTATION- AutoSync Safety and Service": "#bfbc04",
+    "ORIENTATION-BIG STAR SAFETY & SERVICE": "#bfbc04",
+    "ORIENTATION-CLIENT HOSTED": "#bfbc04",
+    "ORIENTATION-CLIENT HOSTED (Medicar)": "#bfbc04",
+    "APPROVED-ORIENTATION BTW": "#9c9903",
+    "APPROVED-ORIENTATION BTW(Go Link)": "#9c9903",
+    "COMPLIANCE REVIEW": "#b668f2",
+    "SBPC APPROVED FOR SERVICE": "#945cbf",
+    "APPROVED FOR CONTRACTING": "#945cbf",
+    "APPROVED FOR LEASING": "#945cbf",
+    "APPROVED FOR SERVICE": "#7030a0",
+    "Approved for CHO (Client Hosted Orientation)": "#7030a0",
+    "IN-SERVICE": "#61c796",
+    "PENDING NEED": "#FF9966",
+    "OUT OF SERVICE": "#FF6633",
+    "DISQUALIFIED": "#FF3300",
+    "TERM": "#CC0000",
+    "REMOVED": "#ff6666"
+  },
+  "vehicles": {
+    "IN-SERVICE": "#28a745",
+    "OOS- Accident": "#FF0000",
+    "OOS- Compliance": "#FF4500",
+    "OOS- Excess Fleet": "#FF8C00",
+    "OOS- Major Repair": "#FFA500",
+    "OOS- Trans": "#FF7F50",
+    "SCRAPPED": "#8B0000",
+    "UNASSIGNED": "#778899"
+  },
+  "description": {
+    "operators": {
+      "ADMIN": "Light Gray - Administrative/Unknown statuses",
+      "Unknown": "Light Gray - Administrative/Unknown statuses",
+      "UNKNOWN": "Light Gray - Administrative/Unknown statuses",
+      "NEW": "Gold - New operator status",
+      "REGISTRATION": "Blue - Initial registration process",
+      "ONBOARDING": "Darker Gold - Onboarding process",
+      "CREDENTIALING": "Metallic Gold - Credentialing process",
+      "DOT SCREENING": "Antique Gold - DOT screening process",
+      "DOT SCREENING (NON)": "Antique Gold - Non-DOT screening process",
+      "ORIENTATION- EV VIDEO ORIENTATION": "Darker Antique Gold - Video orientation process",
+      "ORIENTATION- AutoSync Safety and Service": "Darker Antique Gold - AutoSync orientation",
+      "ORIENTATION-BIG STAR SAFETY & SERVICE": "Darker Antique Gold - Big Star orientation",
+      "ORIENTATION-CLIENT HOSTED": "Darker Antique Gold - Client hosted orientation",
+      "ORIENTATION-CLIENT HOSTED (Medicar)": "Darker Antique Gold - Medicar client hosted orientation",
+      "APPROVED-ORIENTATION BTW": "Deep Gold - Bridge between orientation and approvals",
+      "APPROVED-ORIENTATION BTW(Go Link)": "Deep Gold - Go Link bridge between orientation and approvals",
+      "COMPLIANCE REVIEW": "Light Purple - Compliance review process",
+      "SBPC APPROVED FOR SERVICE": "Amethyst - SBPC approval",
+      "APPROVED FOR CONTRACTING": "Amethyst - Approved for contracting",
+      "APPROVED FOR LEASING": "Amethyst - Approved for leasing",
+      "APPROVED FOR SERVICE": "Medium Purple - Approved for service",
+      "Approved for CHO (Client Hosted Orientation)": "Medium Purple - Approved for client hosted orientation",
+      "IN-SERVICE": "Teal/Green - Active operator status",
+      "PENDING NEED": "Light Orange - Pending need status",
+      "OUT OF SERVICE": "Orange - Out of service status",
+      "DISQUALIFIED": "Dark Orange - Disqualified status",
+      "TERM": "Red - Terminated status",
+      "REMOVED": "Light Red - Removed from system"
+    },
+    "vehicles": {
+      "IN-SERVICE": "Green - Active vehicle status",
+      "OOS- Accident": "Red - Out of service due to accident",
+      "OOS- Compliance": "OrangeRed - Out of service due to compliance issues",
+      "OOS- Excess Fleet": "Dark Orange - Out of service excess fleet",
+      "OOS- Major Repair": "Orange - Out of service due to major repair",
+      "OOS- Trans": "Coral - Out of service transitional status",
+      "SCRAPPED": "Dark Red - Permanently scrapped vehicles",
+      "UNASSIGNED": "Light Slate Gray - Unassigned vehicles"
+    }
+  },
+  "status_groups": {
+    "0": {
+      "statuses": ["ADMIN", "Unknown", "UNKNOWN"],
+      "color": "#D3D3D3",
+      "description": "Administrative/Unknown"
+    },
+    "1": {
+      "statuses": ["NEW"],
+      "color": "#ffff00",
+      "description": "New Operators"
+    },
+    "2": {
+      "statuses": ["REGISTRATION"],
+      "color": "#00b0f0",
+      "description": "Registration"
+    },
+    "3": {
+      "statuses": ["ONBOARDING"],
+      "color": "#ffe642",
+      "description": "Onboarding"
+    },
+    "4": {
+      "statuses": ["CREDENTIALING"],
+      "color": "#f7d600",
+      "description": "Credentialing"
+    },
+    "5": {
+      "statuses": ["DOT SCREENING", "DOT SCREENING (NON)"],
+      "color": "#e0ca02",
+      "description": "DOT Screening"
+    },
+    "6": {
+      "statuses": ["ORIENTATION- EV VIDEO ORIENTATION", "ORIENTATION- AutoSync Safety and Service", "ORIENTATION-BIG STAR SAFETY & SERVICE", "ORIENTATION-CLIENT HOSTED", "ORIENTATION-CLIENT HOSTED (Medicar)"],
+      "color": "#bfbc04",
+      "description": "Orientation Processes"
+    },
+    "7": {
+      "statuses": ["APPROVED-ORIENTATION BTW", "APPROVED-ORIENTATION BTW(Go Link)"],
+      "color": "#9c9903",
+      "description": "Orientation Bridge"
+    },
+    "8": {
+      "statuses": ["COMPLIANCE REVIEW"],
+      "color": "#b668f2",
+      "description": "Compliance Review"
+    },
+    "9": {
+      "statuses": ["SBPC APPROVED FOR SERVICE", "APPROVED FOR CONTRACTING", "APPROVED FOR LEASING"],
+      "color": "#945cbf",
+      "description": "Service Approvals"
+    },
+    "10": {
+      "statuses": ["APPROVED FOR SERVICE", "Approved for CHO (Client Hosted Orientation)"],
+      "color": "#7030a0",
+      "description": "Final Approvals"
+    },
+    "11": {
+      "statuses": ["IN-SERVICE"],
+      "color": "#61c796",
+      "description": "Active Service"
+    },
+    "12": {
+      "statuses": ["PENDING NEED"],
+      "color": "#FF9966",
+      "description": "Pending States"
+    },
+    "13": {
+      "statuses": ["OUT OF SERVICE"],
+      "color": "#FF6633",
+      "description": "Out of Service"
+    },
+    "14": {
+      "statuses": ["DISQUALIFIED"],
+      "color": "#FF3300",
+      "description": "Disqualified"
+    },
+    "15": {
+      "statuses": ["TERM"],
+      "color": "#CC0000",
+      "description": "Terminated"
+    }
+  }
+} 

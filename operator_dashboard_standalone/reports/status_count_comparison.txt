@@ -1,0 +1,16 @@
+COMPARISON FOR STATUS: CREDENTIALING
+==================================
+
+Regular method count: 109
+DSA method count: 109
+DSA total spans: 116
+Current status count: 19
+
+Difference (DSA - Regular): 0
+
+Operators with multiple spans in CREDENTIALING: 5
+  - Ali Furqan: 4 spans
+  - Adams Kiarra: 2 spans
+  - Johnson Roosevelt : 2 spans
+  - COITAN CORNELIU: 2 spans
+  - ARMSTRONG DAVIDA: 2 spans

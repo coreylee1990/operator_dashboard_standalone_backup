@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Excel Reports - Orion Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.datatables.net/1.13.7/css/dataTables.bootstrap5.min.css" rel="stylesheet">
+    <style>
+        body { background: #f8f9fa; }
+        .action-card {
+            border-radius: 1rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+            transition: box-shadow 0.2s;
+        }
+        .action-card:hover {
+            box-shadow: 0 4px 16px rgba(112,48,160,0.13);
+        }
+        .btn-primary {
+            background-color: #7030A0;
+            border-color: #7030A0;
+        }
+        .btn-primary:hover {
+            background-color: #5d2580;
+            border-color: #5d2580;
+        }
+        .file-item {
+            border: 1px solid #dee2e6;
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin-bottom: 0.5rem;
+            transition: background-color 0.2s;
+        }
+        .file-item:hover {
+            background-color: #f8f9fa;
+        }
+        .file-icon {
+            color: #198754;
+            font-size: 1.2rem;
+        }
+        .file-size {
+            color: #6c757d;
+            font-size: 0.9rem;
+        }
+        .nav-tabs .nav-link.active {
+            background-color: #7030A0;
+            border-color: #7030A0;
+            color: white;
+        }
+        .nav-tabs .nav-link {
+            color: #7030A0;
+        }
+        .table-container {
+            max-height: 500px;
+            overflow-y: auto;
+        }
+        .dataTables_wrapper .dataTables_filter input {
+            margin-left: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+<div class="container py-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1>Operator Excel Reports</h1>
+        <a href="/home" class="btn btn-outline-secondary">
+            <i class="fa-solid fa-home"></i> Back to Home
+        </a>
+    </div>
+    
+    <div class="row g-4">
+        <div class="col-md-12">
+            <div class="action-card p-4 mb-4">
+                <h4 class="mb-3">Generate New Operator Excel Report</h4>
+                <p class="text-muted mb-4">
+                    Generate comprehensive Excel reports with operator data, statistics, and analytics using the Operator Excel Generator.
+                </p>
+                
+                <button id="generate-excel-btn" class="btn btn-primary">
+                    <i class="fa-solid fa-file-excel"></i> Generate New Operator Report
+                </button>
+                
+                <div id="excel-progress" class="d-none mt-3">
+                    <div class="alert alert-info">
+                        <strong>Generating Excel Report...</strong>
+                        <div class="progress mt-2">
+                            <div class="progress-bar progress-bar-striped progress-bar-animated" style="width: 100%"></div>
+                        </div>
+                        <small class="text-muted">Processing operator data and generating comprehensive report...</small>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="action-card p-4">
+                <h4 class="mb-3">File Browser & Downloads</h4>
+                <p class="text-muted mb-4">Browse and download all available reports and data files.</p>
+                
+                <!-- Navigation Tabs -->
+                <ul class="nav nav-tabs mb-4" id="fileTabs" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="reports-tab" data-bs-toggle="tab" data-bs-target="#reports" type="button" role="tab">
+                            <i class="fa-solid fa-chart-bar me-2"></i>Reports
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="processed-tab" data-bs-toggle="tab" data-bs-target="#processed" type="button" role="tab">
+                            <i class="fa-solid fa-database me-2"></i>Processed Data
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="daily-audits-tab" data-bs-toggle="tab" data-bs-target="#daily-audits" type="button" role="tab">
+                            <i class="fa-solid fa-calendar-day me-2"></i>Daily Audits
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="raw-files-tab" data-bs-toggle="tab" data-bs-target="#raw-files" type="button" role="tab">
+                            <i class="fa-solid fa-file-import me-2"></i>Raw Files
+                        </button>
+                    </li>
+                </ul>
+                
+                <!-- Tab Content -->
+                <div class="tab-content" id="fileTabsContent">
+                    <!-- Reports Tab -->
+                    <div class="tab-pane fade show active" id="reports" role="tabpanel">
+                        <div class="table-container">
+                            <table id="reportsTable" class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>File Name</th>
+                                        <th>Type</th>
+                                        <th>Description</th>
+                                        <th>Size</th>
+                                        <th>Modified</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="reports-tbody">
+                                    <!-- Will be populated by JavaScript -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <!-- Processed Data Tab -->
+                    <div class="tab-pane fade" id="processed" role="tabpanel">
+                        <div class="table-container">
+                            <table id="processedTable" class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>File Name</th>
+                                        <th>Type</th>
+                                        <th>Category</th>
+                                        <th>Date</th>
+                                        <th>Size</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="processed-tbody">
+                                    <!-- Will be populated by JavaScript -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <!-- Daily Audits Tab -->
+                    <div class="tab-pane fade" id="daily-audits" role="tabpanel">
+                        <div class="table-container">
+                            <table id="auditsTable" class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>File Name</th>
+                                        <th>Type</th>
+                                        <th>Category</th>
+                                        <th>Date</th>
+                                        <th>Size</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="audits-tbody">
+                                    <!-- Will be populated by JavaScript -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <!-- Raw Files Tab -->
+                    <div class="tab-pane fade" id="raw-files" role="tabpanel">
+                        <div class="table-container">
+                            <table id="rawTable" class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>File Name</th>
+                                        <th>Type</th>
+                                        <th>Category</th>
+                                        <th>Size</th>
+                                        <th>Modified</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="raw-tbody">
+                                    <!-- Will be populated by JavaScript -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.7/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.7/js/dataTables.bootstrap5.min.js"></script>
+
+<script>
+let tables = {};
+
+// Initialize DataTables when tabs are shown
+document.addEventListener('DOMContentLoaded', function() {
+    console.log('Page loaded, initializing...');
+    
+    // Load reports data first
+    loadReportsData();
+    
+    // Add click handlers for tabs
+    document.getElementById('processed-tab').addEventListener('click', function() {
+        console.log('Processed tab clicked');
+        setTimeout(() => {
+            loadProcessedData();
+        }, 100);
+    });
+    
+    document.getElementById('daily-audits-tab').addEventListener('click', function() {
+        console.log('Daily audits tab clicked');
+        setTimeout(() => {
+            loadAuditsData();
+        }, 100);
+    });
+    
+    document.getElementById('raw-files-tab').addEventListener('click', function() {
+        console.log('Raw files tab clicked');
+        setTimeout(() => {
+            loadRawData();
+        }, 100);
+    });
+    
+    document.getElementById('reports-tab').addEventListener('click', function() {
+        console.log('Reports tab clicked');
+        setTimeout(() => {
+            loadReportsData();
+        }, 100);
+    });
+});
+
+// Generate Excel Report
+document.getElementById('generate-excel-btn').addEventListener('click', function() {
+    const btn = this;
+    const progressDiv = document.getElementById('excel-progress');
+    
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Generating...';
+    progressDiv.classList.remove('d-none');
+    
+    // Call the generate Excel API
+    fetch('/api/generate_excel', { method: 'POST' })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            progressDiv.innerHTML = '<div class="alert alert-success">Excel report generated successfully! <a href="/download_excel" class="btn btn-sm btn-success ms-2">Download Report</a></div>';
+            // Refresh reports table
+            setTimeout(() => {
+                loadReportsData();
+                if (tables.reports) {
+                    tables.reports.ajax.reload();
+                }
+            }, 1000);
+        } else {
+            progressDiv.innerHTML = '<div class="alert alert-danger">Error: ' + data.error + '</div>';
+        }
+    })
+    .catch(error => {
+        progressDiv.innerHTML = '<div class="alert alert-danger">Error generating report: ' + error.message + '</div>';
+    })
+    .finally(() => {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fa-solid fa-file-excel"></i> Generate New Operator Report';
+    });
+});
+
+// File type icon function
+function getFileIcon(filename) {
+    const ext = filename.split('.').pop().toLowerCase();
+    switch(ext) {
+        case 'xlsx':
+        case 'xls':
+            return '<i class="fa-solid fa-file-excel text-success"></i>';
+        case 'csv':
+            return '<i class="fa-solid fa-file-csv text-info"></i>';
+        case 'txt':
+            return '<i class="fa-solid fa-file-alt text-secondary"></i>';
+        case 'json':
+            return '<i class="fa-solid fa-file-code text-warning"></i>';
+        case 'html':
+            return '<i class="fa-solid fa-file-code text-primary"></i>';
+        default:
+            return '<i class="fa-solid fa-file text-muted"></i>';
+    }
+}
+
+// Format file size
+function formatFileSize(bytes) {
+    if (bytes === 0) return '0 Bytes';
+    const k = 1024;
+    const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+    const i = Math.floor(Math.log(bytes) / Math.log(k));
+    return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+}
+
+// Format date
+function formatDate(dateString) {
+    return new Date(dateString).toLocaleDateString() + ' ' + new Date(dateString).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+}
+
+// Load data functions
+function loadReportsData() {
+    console.log('Loading reports data...');
+    fetch('/api/list_files/reports')
+    .then(response => {
+        console.log('Reports response:', response);
+        return response.json();
+    })
+    .then(files => {
+        console.log('Reports files:', files);
+        const tbody = document.getElementById('reports-tbody');
+        tbody.innerHTML = '';
+        
+        files.forEach(file => {
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td>${getFileIcon(file.name)} ${file.name}</td>
+                <td><span class="badge bg-secondary">${file.name.split('.').pop().toUpperCase()}</span></td>
+                <td>${getFileDescription(file.name)}</td>
+                <td>${formatFileSize(file.size)}</td>
+                <td>${formatDate(file.modified)}</td>
+                <td>
+                    <a href="/download_file/reports/${file.name}" class="btn btn-sm btn-outline-success">
+                        <i class="fa-solid fa-download"></i> Download
+                    </a>
+                </td>
+            `;
+            tbody.appendChild(row);
+        });
+    })
+    .catch(error => {
+        console.error('Error loading reports:', error);
+        const tbody = document.getElementById('reports-tbody');
+        tbody.innerHTML = '<tr><td colspan="6" class="text-center text-danger">Error loading files</td></tr>';
+    });
+}
+
+function loadProcessedData() {
+    console.log('Loading processed data...');
+    fetch('/api/list_files/processed')
+    .then(response => {
+        console.log('Processed response:', response);
+        return response.json();
+    })
+    .then(files => {
+        console.log('Processed files:', files);
+        const tbody = document.getElementById('processed-tbody');
+        tbody.innerHTML = '';
+        
+        files.forEach(file => {
+            const row = document.createElement('tr');
+            const category = file.path.includes('operators') ? 'Operators' : 'Vehicles';
+            const dateMatch = file.name.match(/(\d{8})/);
+            const date = dateMatch ? dateMatch[1] : 'N/A';
+            
+            row.innerHTML = `
+                <td>${getFileIcon(file.name)} ${file.name}</td>
+                <td><span class="badge bg-info">${file.name.split('.').pop().toUpperCase()}</span></td>
+                <td><span class="badge bg-primary">${category}</span></td>
+                <td>${date}</td>
+                <td>${formatFileSize(file.size)}</td>
+                <td>
+                    <a href="/download_file/processed/${file.path}" class="btn btn-sm btn-outline-success">
+                        <i class="fa-solid fa-download"></i> Download
+                    </a>
+                </td>
+            `;
+            tbody.appendChild(row);
+        });
+    })
+    .catch(error => {
+        console.error('Error loading processed data:', error);
+        const tbody = document.getElementById('processed-tbody');
+        tbody.innerHTML = '<tr><td colspan="6" class="text-center text-danger">Error loading files</td></tr>';
+    });
+}
+
+function loadAuditsData() {
+    console.log('Loading audits data...');
+    fetch('/api/list_files/audits')
+    .then(response => {
+        console.log('Audits response:', response);
+        return response.json();
+    })
+    .then(files => {
+        console.log('Audits files:', files);
+        const tbody = document.getElementById('audits-tbody');
+        tbody.innerHTML = '';
+        
+        files.forEach(file => {
+            const row = document.createElement('tr');
+            const category = file.path.includes('Operator') ? 'Operators' : 'Vehicles';
+            const dateMatch = file.name.match(/(\d{8})/);
+            const date = dateMatch ? dateMatch[1] : 'N/A';
+            
+            row.innerHTML = `
+                <td>${getFileIcon(file.name)} ${file.name}</td>
+                <td><span class="badge bg-success">${file.name.split('.').pop().toUpperCase()}</span></td>
+                <td><span class="badge bg-primary">${category}</span></td>
+                <td>${date}</td>
+                <td>${formatFileSize(file.size)}</td>
+                <td>
+                    <a href="/download_file/audits/${file.path}" class="btn btn-sm btn-outline-success">
+                        <i class="fa-solid fa-download"></i> Download
+                    </a>
+                </td>
+            `;
+            tbody.appendChild(row);
+        });
+    })
+    .catch(error => {
+        console.error('Error loading audits data:', error);
+        const tbody = document.getElementById('audits-tbody');
+        tbody.innerHTML = '<tr><td colspan="6" class="text-center text-danger">Error loading files</td></tr>';
+    });
+}
+
+function loadRawData() {
+    console.log('Loading raw data...');
+    fetch('/api/list_files/raw')
+    .then(response => {
+        console.log('Raw response:', response);
+        return response.json();
+    })
+    .then(files => {
+        console.log('Raw files:', files);
+        const tbody = document.getElementById('raw-tbody');
+        tbody.innerHTML = '';
+        
+        files.forEach(file => {
+            const row = document.createElement('tr');
+            const category = file.path.includes('Operators') ? 'Operators' : 'Vehicles';
+            
+            row.innerHTML = `
+                <td>${getFileIcon(file.name)} ${file.name}</td>
+                <td><span class="badge bg-warning">${file.name.split('.').pop().toUpperCase()}</span></td>
+                <td><span class="badge bg-primary">${category}</span></td>
+                <td>${formatFileSize(file.size)}</td>
+                <td>${formatDate(file.modified)}</td>
+                <td>
+                    <a href="/download_file/raw/${file.path}" class="btn btn-sm btn-outline-success">
+                        <i class="fa-solid fa-download"></i> Download
+                    </a>
+                </td>
+            `;
+            tbody.appendChild(row);
+        });
+    })
+    .catch(error => {
+        console.error('Error loading raw data:', error);
+        const tbody = document.getElementById('raw-tbody');
+        tbody.innerHTML = '<tr><td colspan="6" class="text-center text-danger">Error loading files</td></tr>';
+    });
+}
+
+function getFileDescription(filename) {
+    if (filename.includes('operator_status_report')) return 'Comprehensive operator status report';
+    if (filename.includes('status_statistics.csv')) return 'Current status statistics';
+    if (filename.includes('status_statistics_all_operators')) return 'All operators status statistics';
+    if (filename.includes('status_count_comparison')) return 'Status count comparison report';
+    if (filename.includes('dashboard_data')) return 'Dashboard data export';
+    if (filename.includes('latest_operators')) return 'Latest operator data';
+    if (filename.includes('latest_vehicles')) return 'Latest vehicle data';
+    return 'Data file';
+}
+</script>
+</body>
+</html>

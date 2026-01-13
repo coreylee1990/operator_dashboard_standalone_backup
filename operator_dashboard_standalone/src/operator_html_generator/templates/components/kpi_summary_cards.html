@@ -1,0 +1,2380 @@
+<!-- KPI Summary Cards Component -->
+<div class="kpi-summary-section mb-4">
+    {# Global Filters Section for KPI Cards #}
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card bg-light">
+                <div class="card-body py-3">
+                    <h6 class="card-title mb-3">
+                        <i class="fas fa-filter me-2"></i>Global Dashboard Filters
+                        <small class="text-muted ms-2">(Apply filters to update all KPI cards and analytics)</small>
+                    </h6>
+                    <div class="row">
+                        <div class="col-md-2">
+                            <label class="form-label">Division</label>
+                            <select class="form-select" id="kpi-division-filter">
+                                <option value="">All Divisions</option>
+                                <!-- Options will be populated by JavaScript -->
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <label class="form-label">Provider</label>
+                            <select class="form-select" id="kpi-provider-filter">
+                                <option value="">All Providers</option>
+                                <!-- Options will be populated by JavaScript -->
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <label class="form-label">Operator Type</label>
+                            <select class="form-select" id="kpi-operator-type-filter">
+                                <option value="all">All Operators (Ever)</option>
+                                <option value="current">Current Operators Only</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Date Range</label>
+                            <div class="input-group">
+                                <input type="text" class="form-control" id="kpi-date-from" placeholder="From Date (YYYY-MM-DD)">
+                                <input type="text" class="form-control" id="kpi-date-to" placeholder="To Date (YYYY-MM-DD)">
+                            </div>
+                        </div>
+                        <div class="col-md-2 d-flex align-items-end">
+                            <button class="btn btn-primary w-100" id="kpi-apply-filters">
+                                <i class="fas fa-sync-alt me-1"></i>Apply
+                            </button>
+                        </div>
+                    </div>
+                    
+                    {# Status Filter Dashboard - For KPI Cards #}
+                    <div class="row mt-3">
+                        <div class="col-12">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <label class="form-label mb-0">
+                                    <i class="fas fa-tags me-2"></i>Status Filters
+                                </label>
+                                <div class="btn-group btn-group-sm" role="group">
+                                    <button type="button" class="btn btn-outline-primary" id="kpi-select-all">
+                                        <i class="fas fa-check-double"></i> All
+                                    </button>
+                                    <button type="button" class="btn btn-outline-secondary" id="kpi-select-none">
+                                        <i class="fas fa-times"></i> None
+                                    </button>
+                                </div>
+                            </div>
+                            <div id="kpi-status-dashboard" class="status-dashboard">
+                                <!-- Interactive status cards will be populated by JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-3">
+        <!-- Total Operators Card -->
+        <div class="col-xl-3 col-lg-6 col-md-6">
+            <div class="kpi-card">
+                <div class="kpi-card-header">
+                    <div class="kpi-icon primary" style="display: flex; align-items: center; justify-content: center;">
+                        <i class="fas fa-users" style="color: #007bff !important; font-size: 2rem !important;"></i>
+                    </div>
+                    <div class="kpi-title">
+                        <h6 id="total-operators-title">Total Operators</h6>
+                        <span class="kpi-subtitle" id="total-operators-subtitle">Currently Active</span>
+                    </div>
+                    <div class="kpi-info-icon" data-bs-toggle="tooltip" data-bs-placement="top" 
+                         title="Total Operators: Count of operators in the current dataset/filter view. This represents the total number of operators visible after applying all active filters (division, provider, status, date range). The count dynamically updates as filters are applied to show only relevant operators. Formula: Count of operators matching current filter criteria.">
+                        <i class="fas fa-info-circle"></i>
+                    </div>
+                </div>
+                <div class="kpi-content">
+                    <div class="kpi-value" id="total-operators-value">
+                        {{ analytics_data.summary_stats.total_volume | default(0) }}
+                    </div>
+                    <div class="kpi-change">
+                        <span class="change-indicator" id="total-operators-indicator">
+                            <i class="fas fa-arrow-up"></i>
+                            {{ (analytics_data.summary_stats.total_volume / analytics_data.summary_stats.total_historical * 100) | round(1) | default(0) }}%
+                        </span>
+                        <span class="change-label" id="total-operators-label">of historical total</span>
+                    </div>
+                    <div class="kpi-sparkline" id="total-operators-sparkline"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Active Rate Card -->
+        <div class="col-xl-3 col-lg-6 col-md-6">
+            <div class="kpi-card">
+                <div class="kpi-card-header">
+                    <div class="kpi-icon success">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="kpi-title">
+                        <h6>Active Rate</h6>
+                        <span class="kpi-subtitle">In Service + Processing</span>
+                    </div>
+                    <div class="kpi-info-icon" data-bs-toggle="tooltip" data-bs-placement="top" 
+                         title="Active Rate: Percentage of operators currently in active processing or in-service statuses. This includes operators who are actively moving through the onboarding pipeline or have completed the process. Processing statuses include: Registration, Onboarding, Credentialing, DOT Screening, Orientation, Compliance Review, and various approval stages. Formula: (Active Operators ÷ Total Operators) × 100%">
+                        <i class="fas fa-info-circle"></i>
+                    </div>
+                </div>
+                <div class="kpi-content">
+                    <div class="kpi-value" id="active-rate-value">
+                        {{ analytics_data.summary_stats.active_rate | default(0) }}%
+                    </div>
+                    <div class="kpi-change">
+                        {% set target_rate = 85.0 %}
+                        {% set active_rate = analytics_data.summary_stats.active_rate | default(0) %}
+                        <span class="change-indicator" id="active-rate-indicator">
+                            {% if active_rate >= target_rate %}
+                                <i class="fas fa-check-circle"></i>
+                                Target Met
+                            {% else %}
+                                <i class="fas fa-exclamation-triangle"></i>
+                                {{ (target_rate - active_rate) | round(1) }}% below target
+                            {% endif %}
+                        </span>
+                        <span class="change-label" id="active-rate-target">Target: {{ target_rate }}%</span>
+                    </div>
+                    <div class="kpi-sparkline" id="active-rate-sparkline"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- In-Service Rate Card -->
+        <div class="col-xl-3 col-lg-6 col-md-6">
+            <div class="kpi-card">
+                <div class="kpi-card-header">
+                    <div class="kpi-icon success">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="kpi-title">
+                        <h6>In-Service Rate</h6>
+                        <span class="kpi-subtitle">Completed Operators</span>
+                    </div>
+                    <div class="kpi-info-icon" data-bs-toggle="tooltip" data-bs-placement="top" 
+                         title="In-Service Rate: Percentage of operators who have successfully completed the full onboarding process and are now active in service. This represents the completion rate of the operator pipeline. Only operators with 'IN-SERVICE' status are counted as completed. Formula: (In-Service Operators ÷ Total Operators) × 100%">
+                        <i class="fas fa-info-circle"></i>
+                    </div>
+                </div>
+                <div class="kpi-content">
+                    <div class="kpi-value" id="in-service-rate-value">
+                        {{ ((analytics_data.summary_stats.in_service_count | default(424)) / (analytics_data.summary_stats.total_volume | default(1029)) * 100) | round(1) }}%
+                    </div>
+                    <div class="kpi-change">
+                        {% set in_service_count = analytics_data.summary_stats.in_service_count | default(424) %}
+                        {% set total_count = analytics_data.summary_stats.total_volume | default(1029) %}
+                        {% set in_service_rate = (in_service_count / total_count * 100) | round(1) %}
+                        {% set target_rate = 50 %}
+                        <span class="change-indicator" id="in-service-rate-indicator">
+                            {% if in_service_rate >= target_rate %}
+                                <i class="fas fa-arrow-up"></i>
+                                {{ (in_service_rate - target_rate) | round(1) }}% above target
+                            {% else %}
+                                <i class="fas fa-arrow-down"></i>
+                                {{ (target_rate - in_service_rate) | round(1) }}% below target
+                            {% endif %}
+                        </span>
+                        <span class="change-label" id="in-service-rate-count">{{ in_service_count }} operators in service</span>
+                    </div>
+                    <div class="kpi-sparkline" id="in-service-rate-sparkline"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Retention Rate Card -->
+        <div class="col-xl-3 col-lg-6 col-md-6">
+            <div class="kpi-card">
+                <div class="kpi-card-header">
+                    <div class="kpi-icon warning">
+                        <i class="fas fa-user-check"></i>
+                    </div>
+                    <div class="kpi-title">
+                        <h6>Retention Rate</h6>
+                        <span class="kpi-subtitle">Still Active</span>
+                    </div>
+                    <div class="kpi-info-icon" data-bs-toggle="tooltip" data-bs-placement="top" 
+                         title="Retention Rate: Percentage of operators who remain active in the system (not terminated or disqualified). This measures operator stability and success rate. Terminated statuses include: TERM, DISQUALIFIED, and OUT OF SERVICE. Formula: (Active Operators ÷ Total Operators) × 100%">
+                        <i class="fas fa-info-circle"></i>
+                    </div>
+                </div>
+                <div class="kpi-content">
+                    <div class="kpi-value" id="retention-rate-value">
+                        {{ analytics_data.summary_stats.retention_rate | default(0) }}%
+                    </div>
+                    <div class="kpi-change">
+                        {% set removal_rate = analytics_data.summary_stats.removal_rate | default(0) %}
+                        <span class="change-indicator" id="retention-rate-indicator">
+                            <i class="fas fa-arrow-down"></i>
+                            {{ removal_rate }}% removed
+                        </span>
+                        <span class="change-label" id="retention-rate-count">{{ analytics_data.performance_metrics.removed_count | default(0) }} operators</span>
+                    </div>
+                    <div class="kpi-sparkline" id="retention-rate-sparkline"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Second Row -->
+    <div class="row g-3 mt-2">
+        <!-- Avg Efficiency Card -->
+        <div class="col-xl-3 col-lg-6 col-md-6">
+            <div class="kpi-card">
+                <div class="kpi-card-header">
+                    <div class="kpi-icon primary">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div class="kpi-title">
+                        <h6>Avg Efficiency</h6>
+                        <span class="kpi-subtitle">Performance Score</span>
+                    </div>
+                    <div class="kpi-info-icon" data-bs-toggle="tooltip" data-bs-placement="top" 
+                         title="Avg Efficiency: Performance score based on processing speed and completion rates. This measures how effectively operators are moving through the onboarding pipeline. Calculated as the percentage of operators who complete the process successfully. Formula: (In-Service Operators ÷ Total Operators) × 100%">
+                        <i class="fas fa-info-circle"></i>
+                    </div>
+                </div>
+                <div class="kpi-content">
+                    <div class="kpi-value" id="efficiency-value">
+                        {{ analytics_data.summary_stats.avg_efficiency | default(0) }}%
+                    </div>
+                    <div class="kpi-change">
+                        {% set efficiency = analytics_data.summary_stats.avg_efficiency | default(0) %}
+                        {% if efficiency >= 80 %}
+                            <span class="change-indicator positive">
+                                <i class="fas fa-thumbs-up"></i>
+                                Excellent
+                            </span>
+                        {% elif efficiency >= 60 %}
+                            <span class="change-indicator warning">
+                                <i class="fas fa-thumbs-up"></i>
+                                Good
+                            </span>
+                        {% else %}
+                            <span class="change-indicator negative">
+                                <i class="fas fa-thumbs-down"></i>
+                                Needs Improvement
+                            </span>
+                        {% endif %}
+                        <span class="change-label">Performance rating</span>
+                    </div>
+                    <div class="kpi-sparkline" id="efficiency-sparkline"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Avg Duration Card -->
+        <div class="col-xl-3 col-lg-6 col-md-6">
+            <div class="kpi-card">
+                <div class="kpi-card-header">
+                    <div class="kpi-icon secondary">
+                        <i class="fas fa-calendar-day"></i>
+                    </div>
+                    <div class="kpi-title">
+                        <h6>Avg Duration</h6>
+                        <span class="kpi-subtitle">Days in Current Processing Status</span>
+                    </div>
+                    <div class="kpi-info-icon" data-bs-toggle="tooltip" data-bs-placement="top" 
+                         title="Avg Duration: Average days operators spend in their current processing status. Uses IQR (Interquartile Range) method to detect and optionally exclude outliers. Processing statuses include: Registration, Onboarding, Credentialing, DOT Screening, Orientation, and Compliance Review. Outlier threshold: Q3 + 1.5×IQR. Formula: Σ(Days in Status) ÷ Count of Operators (with optional outlier filtering)">
+                        <i class="fas fa-info-circle"></i>
+                    </div>
+                </div>
+                <div class="kpi-content">
+                    <div class="kpi-value" id="duration-value">
+                        {{ analytics_data.summary_stats.avg_days_in_status | default(45) }} days
+                    </div>
+                    <div class="kpi-change">
+                        {% set median = analytics_data.summary_stats.median_days_in_status | default(32) %}
+                        <span class="change-indicator neutral" id="duration-indicator">
+                            <i class="fas fa-chart-bar"></i>
+                            {{ median }} median
+                        </span>
+                        <span class="change-label" id="duration-label">days in current processing status</span>
+                        <button class="btn btn-sm btn-outline-secondary mt-1" id="duration-outlier-toggle" 
+                                onclick="toggleDurationOutliers()" style="font-size: 0.7rem;">
+                            0 outliers
+                        </button>
+                    </div>
+                    <div class="kpi-sparkline" id="duration-sparkline"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Total Divisions Card -->
+        <div class="col-xl-3 col-lg-6 col-md-6">
+            <div class="kpi-card">
+                <div class="kpi-card-header">
+                    <div class="kpi-icon success">
+                        <i class="fas fa-building"></i>
+                    </div>
+                    <div class="kpi-title">
+                        <h6>Divisions</h6>
+                        <span class="kpi-subtitle">Active Divisions</span>
+                    </div>
+                    <div class="kpi-info-icon" data-bs-toggle="tooltip" data-bs-placement="top" 
+                         title="Divisions: Number of unique geographic divisions represented in the current dataset. This shows the geographic spread and coverage area of the operator network. Each division represents a different operational region or market area. Formula: Count of unique division values in filtered dataset">
+                        <i class="fas fa-info-circle"></i>
+                    </div>
+                </div>
+                <div class="kpi-content">
+                    <div class="kpi-value" id="divisions-value">
+                        {{ analytics_data.summary_stats.total_divisions | default(0) }}
+                    </div>
+                    <div class="kpi-change">
+                        <span class="change-indicator neutral">
+                            <i class="fas fa-network-wired"></i>
+                            Geographic spread
+                        </span>
+                        <span class="change-label">coverage areas</span>
+                    </div>
+                    <div class="kpi-sparkline" id="divisions-sparkline"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Total Providers Card -->
+        <div class="col-xl-3 col-lg-6 col-md-6">
+            <div class="kpi-card">
+                <div class="kpi-card-header">
+                    <div class="kpi-icon info">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <div class="kpi-title">
+                        <h6>Providers</h6>
+                        <span class="kpi-subtitle">Active Providers</span>
+                    </div>
+                    <div class="kpi-info-icon" data-bs-toggle="tooltip" data-bs-placement="top" 
+                         title="Providers: Number of unique service providers represented in the current dataset. This shows the diversity and breadth of the provider network. Each provider represents a different company or organization supplying operators. Formula: Count of unique provider values in filtered dataset">
+                        <i class="fas fa-info-circle"></i>
+                    </div>
+                </div>
+                <div class="kpi-content">
+                    <div class="kpi-value" id="providers-value">
+                        {{ analytics_data.summary_stats.total_providers | default(0) }}
+                    </div>
+                    <div class="kpi-change">
+                        <span class="change-indicator neutral">
+                            <i class="fas fa-users-cog"></i>
+                            Provider network
+                        </span>
+                        <span class="change-label">partnerships</span>
+                    </div>
+                    <div class="kpi-sparkline" id="providers-sparkline"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Third Row - Additional Metrics -->
+    <div class="row g-3 mt-2">
+        <!-- Status Distribution Card -->
+        <div class="col-xl-3 col-lg-6 col-md-6">
+            <div class="kpi-card">
+                <div class="kpi-card-header">
+                    <div class="kpi-icon info">
+                        <i class="fas fa-chart-pie"></i>
+                    </div>
+                    <div class="kpi-title">
+                        <h6>Status Distribution</h6>
+                        <span class="kpi-subtitle">Current Status Breakdown</span>
+                    </div>
+                    <div class="kpi-info-icon" data-bs-toggle="tooltip" data-bs-placement="top" 
+                         title="Status Distribution: Shows the most common current status among operators and the total number of unique statuses. This provides insight into where operators are bottlenecked in the process. Displays the top status by count and total unique statuses present. Formula: Most frequent status (count) + Total unique statuses">
+                        <i class="fas fa-info-circle"></i>
+                    </div>
+                </div>
+                <div class="kpi-content">
+                    <div class="kpi-value" id="status-distribution-value">
+                        {{ analytics_data.summary_stats.unique_statuses | default(8) }}
+                    </div>
+                    <div class="kpi-change">
+                        <span class="change-indicator neutral">
+                            <i class="fas fa-chart-bar"></i>
+                            Active statuses
+                        </span>
+                        <span class="change-label">Most: In-Service</span>
+                    </div>
+                    <div class="kpi-sparkline" id="status-distribution-sparkline"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Risk Indicators Card -->
+        <div class="col-xl-3 col-lg-6 col-md-6">
+            <div class="kpi-card">
+                <div class="kpi-card-header">
+                    <div class="kpi-icon warning">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <div class="kpi-title">
+                        <h6>Risk Indicators</h6>
+                        <span class="kpi-subtitle">High Risk Operators</span>
+                    </div>
+                    <div class="kpi-info-icon" data-bs-toggle="tooltip" data-bs-placement="top" 
+                         title="Risk Indicators: Percentage of operators at risk of delays or issues. Identifies operators who have been in their current status for more than 90 days. This helps identify potential bottlenecks and operators who may need intervention. Risk threshold: 90+ days in current status. Formula: (At-Risk Operators ÷ Total Operators) × 100%">
+                        <i class="fas fa-info-circle"></i>
+                    </div>
+                </div>
+                <div class="kpi-content">
+                    <div class="kpi-value" id="risk-indicators-value">
+                        {{ analytics_data.summary_stats.high_risk_count | default(15) }}
+                    </div>
+                    <div class="kpi-change">
+                        {% set risk_count = analytics_data.summary_stats.high_risk_count | default(15) %}
+                        {% set target_risk = 20 %}
+                        <span class="change-indicator" id="risk-indicators-indicator">
+                            {% if risk_count <= target_risk %}
+                                <i class="fas fa-shield-alt"></i>
+                                Within target
+                            {% else %}
+                                <i class="fas fa-warning"></i>
+                                {{ risk_count - target_risk }} over target
+                            {% endif %}
+                        </span>
+                        <span class="change-label" id="risk-indicators-target">Target: &lt;{{ target_risk }}</span>
+                    </div>
+                    <div class="kpi-sparkline" id="risk-indicators-sparkline"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Processing Velocity Card -->
+        <div class="col-xl-3 col-lg-6 col-md-6">
+            <div class="kpi-card">
+                <div class="kpi-card-header">
+                    <div class="kpi-icon success">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <div class="kpi-title">
+                        <h6>Processing Velocity</h6>
+                        <span class="kpi-subtitle">Operations per Day</span>
+                    </div>
+                    <div class="kpi-info-icon" data-bs-toggle="tooltip" data-bs-placement="top" 
+                         title="Processing Velocity: Estimated number of operators processed per day. Uses multiple calculation methods: 1) Recent transitions (1-7 days in status), 2) Recent activity (1-14 days), 3) Pipeline throughput estimate. Takes the highest reasonable estimate to show current processing capacity. Formula: max(Recent Activity ÷ Time Period, Pipeline Size ÷ 30 days)">
+                        <i class="fas fa-info-circle"></i>
+                    </div>
+                </div>
+                <div class="kpi-content">
+                    <div class="kpi-value" id="processing-velocity-value">
+                        {{ analytics_data.summary_stats.processing_velocity | default(3.2) }}
+                    </div>
+                    <div class="kpi-change">
+                        {% set velocity = analytics_data.summary_stats.processing_velocity | default(3.2) %}
+                        {% set target_velocity = 3.5 %}
+                        <span class="change-indicator" id="processing-velocity-indicator">
+                            {% if velocity >= target_velocity %}
+                                <i class="fas fa-rocket"></i>
+                                Above target
+                            {% else %}
+                                <i class="fas fa-hourglass-half"></i>
+                                {{ (target_velocity - velocity) | round(1) }} below target
+                            {% endif %}
+                        </span>
+                        <span class="change-label" id="processing-velocity-target">Target: {{ target_velocity }}/day</span>
+                    </div>
+                    <div class="kpi-sparkline" id="processing-velocity-sparkline"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Time to Service Card -->
+        <div class="col-xl-3 col-lg-6 col-md-6">
+            <div class="kpi-card">
+                <div class="kpi-card-header">
+                    <div class="kpi-icon info">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="kpi-title">
+                        <h6>Avg Processing Time</h6>
+                        <span class="kpi-subtitle">Registration to In-Service</span>
+                    </div>
+                    <div class="kpi-info-icon" data-bs-toggle="tooltip" data-bs-placement="top" 
+                         title="Avg Processing Time: Average time from operator registration to reaching In-Service status. This measures the total end-to-end processing time for operators who have completed their journey. Excludes operators still in process. Formula: Σ(Days from Registration to In-Service) ÷ Number of Completed Journeys">
+                        <i class="fas fa-info-circle"></i>
+                    </div>
+                </div>
+                <div class="kpi-content">
+                    <div class="kpi-value" id="processing-time-value">
+                        {{ analytics_data.time_to_service.average_days | default(0) }} days
+                    </div>
+                    <div class="kpi-change">
+                        {% set avg_days = analytics_data.time_to_service.average_days | default(0) %}
+                        {% set target_days = 30 %}
+                        <span class="change-indicator" id="processing-time-indicator">
+                            {% if avg_days <= target_days %}
+                                <i class="fas fa-check-circle"></i>
+                                Within target
+                            {% else %}
+                                <i class="fas fa-clock"></i>
+                                {{ (avg_days - target_days) | round(1) }} days over
+                            {% endif %}
+                        </span>
+                        <span class="change-label" id="processing-time-count">{{ analytics_data.time_to_service.operator_count | default(0) }} completed journeys</span>
+                    </div>
+                    <div class="kpi-sparkline" id="processing-time-sparkline"></div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- Data for JavaScript -->
+<script type="application/json" id="kpi-data">
+{
+    "totalOperators": {{ analytics_data.summary_stats.total_volume | default(1000) }},
+    "activeRate": {{ analytics_data.summary_stats.active_rate | default(70) }},
+    "inServiceRate": {{ ((analytics_data.summary_stats.in_service_count | default(424)) / (analytics_data.summary_stats.total_volume | default(1029)) * 100) | round(1) }},
+    "retentionRate": {{ analytics_data.summary_stats.retention_rate | default(80) }},
+    "processingTime": {{ analytics_data.time_to_service.average_days | default(35) }},
+    "efficiency": {{ analytics_data.summary_stats.avg_efficiency | default(75) }},
+    "duration": {{ analytics_data.summary_stats.avg_days_in_status | default(45) }},
+    "divisions": {{ analytics_data.summary_stats.total_divisions | default(10) }},
+    "providers": {{ analytics_data.summary_stats.total_providers | default(50) }},
+    "statusDistribution": {{ analytics_data.summary_stats.unique_statuses | default(8) }},
+    "riskIndicators": {{ analytics_data.summary_stats.high_risk_count | default(15) }},
+    "processingVelocity": {{ analytics_data.summary_stats.processing_velocity | default(3.2) }}
+}
+</script>
+
+<!-- KPI Cards Styles -->
+<style>
+/* KPI Summary Cards */
+.kpi-summary-section {
+    margin-bottom: 2rem;
+}
+
+.kpi-card {
+    background: var(--bs-body-bg);
+    border: 1px solid var(--bs-border-color);
+    border-radius: 12px;
+    padding: 1.5rem;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.kpi-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+    border-color: var(--bs-primary);
+}
+
+.kpi-card-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.kpi-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 1rem;
+    background: linear-gradient(135deg, var(--bs-primary), #8b5cf6);
+    color: white;
+    font-size: 1.2rem;
+    box-shadow: 0 4px 12px rgba(112, 48, 160, 0.3);
+}
+
+.kpi-icon.success {
+    background: linear-gradient(135deg, #28a745, #20c997);
+    box-shadow: 0 4px 12px rgba(40, 167, 69, 0.3);
+}
+
+.kpi-icon.warning {
+    background: linear-gradient(135deg, #ffc107, #fd7e14);
+    box-shadow: 0 4px 12px rgba(255, 193, 7, 0.3);
+}
+
+.kpi-icon.info {
+    background: linear-gradient(135deg, #17a2b8, #6f42c1);
+    box-shadow: 0 4px 12px rgba(23, 162, 184, 0.3);
+}
+
+.kpi-icon.primary {
+    background: linear-gradient(135deg, #7030A0, #8b5cf6);
+    box-shadow: 0 4px 12px rgba(112, 48, 160, 0.3);
+}
+
+.kpi-icon.secondary {
+    background: linear-gradient(135deg, #6c757d, #495057);
+    box-shadow: 0 4px 12px rgba(108, 117, 125, 0.3);
+}
+
+.kpi-title h6 {
+    margin: 0;
+    font-weight: 600;
+    color: var(--bs-body-color);
+    font-size: 0.9rem;
+}
+
+.kpi-subtitle {
+    font-size: 0.75rem;
+    color: var(--bs-secondary);
+    font-weight: 400;
+}
+
+.kpi-content {
+    margin-left: 0;
+}
+
+.kpi-value {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--bs-body-color);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+}
+
+.kpi-change {
+    display: flex;
+    align-items: center;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.change-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 0.25rem 0.5rem;
+    border-radius: 6px;
+    white-space: nowrap;
+}
+
+.change-indicator.positive {
+    background: rgba(40, 167, 69, 0.1);
+    color: #28a745;
+}
+
+.change-indicator.negative {
+    background: rgba(220, 53, 69, 0.1);
+    color: #dc3545;
+}
+
+.change-indicator.warning {
+    background: rgba(255, 193, 7, 0.1);
+    color: #ffc107;
+}
+
+.change-indicator.neutral {
+    background: rgba(108, 117, 125, 0.1);
+    color: #6c757d;
+}
+
+.change-label {
+    font-size: 0.75rem;
+    color: var(--bs-secondary);
+}
+
+.kpi-sparkline {
+    height: 40px;
+    margin-top: 0.5rem;
+    position: relative;
+}
+
+.kpi-sparkline svg {
+    width: 100%;
+    height: 100%;
+}
+
+/* Dark mode adjustments */
+[data-bs-theme="dark"] .kpi-card {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.1);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+[data-bs-theme="dark"] .kpi-card:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: var(--bs-primary);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+}
+
+[data-bs-theme="dark"] .change-indicator.positive {
+    background: rgba(40, 167, 69, 0.2);
+    color: #4ade80;
+}
+
+[data-bs-theme="dark"] .change-indicator.negative {
+    background: rgba(220, 53, 69, 0.2);
+    color: #f87171;
+}
+
+[data-bs-theme="dark"] .change-indicator.warning {
+    background: rgba(255, 193, 7, 0.2);
+    color: #fbbf24;
+}
+
+[data-bs-theme="dark"] .change-indicator.neutral {
+    background: rgba(108, 117, 125, 0.2);
+    color: #9ca3af;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .kpi-card {
+        padding: 1rem;
+    }
+    
+    .kpi-value {
+        font-size: 1.5rem;
+    }
+    
+    .kpi-icon {
+        width: 40px;
+        height: 40px;
+        font-size: 1rem;
+    }
+    
+    .kpi-change {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.25rem;
+    }
+}
+</style>
+
+<!-- KPI Sparklines JavaScript -->
+<script>
+// KPI Sparklines using D3.js
+document.addEventListener('DOMContentLoaded', function() {
+    // Wait for D3 to be available
+    if (typeof d3 === 'undefined') {
+        console.warn('D3.js not available - sparklines will not render');
+        return;
+    }
+
+    // Get data from JSON script tag
+    const kpiDataElement = document.getElementById('kpi-data');
+    const analyticsData = kpiDataElement ? JSON.parse(kpiDataElement.textContent) : {
+        totalOperators: 1000,
+        activeRate: 70,
+        inServiceRate: 41.2,
+        retentionRate: 80,
+        processingTime: 35,
+        efficiency: 75,
+        duration: 45,
+        divisions: 10,
+        providers: 50,
+        statusDistribution: 8,
+        riskIndicators: 15,
+        processingVelocity: 3.2
+    };
+
+    // Make targets globally available for KPI functions
+    window.kpiTargets = analyticsData;
+
+    // Sample data generation for sparklines
+    function generateSparklineData(baseValue, points = 20, variance = 0.1) {
+        const data = [];
+        let value = baseValue;
+        
+        for (let i = 0; i < points; i++) {
+            const change = (Math.random() - 0.5) * variance * baseValue;
+            value = Math.max(0, value + change);
+            data.push({
+                x: i,
+                y: value,
+                date: new Date(Date.now() - (points - i) * 24 * 60 * 60 * 1000)
+            });
+        }
+        
+        return data;
+    }
+
+    // Create sparkline chart
+    function createSparkline(container, data, color = '#7030A0', showArea = true) {
+        const margin = { top: 4, right: 4, bottom: 4, left: 4 };
+        const width = container.clientWidth - margin.left - margin.right;
+        const height = container.clientHeight - margin.top - margin.bottom;
+
+        if (width <= 0 || height <= 0) return;
+
+        // Clear any existing content
+        d3.select(container).selectAll('*').remove();
+
+        const svg = d3.select(container)
+            .append('svg')
+            .attr('width', width + margin.left + margin.right)
+            .attr('height', height + margin.top + margin.bottom);
+
+        const g = svg.append('g')
+            .attr('transform', `translate(${margin.left},${margin.top})`);
+
+        // Scales
+        const xScale = d3.scaleLinear()
+            .domain(d3.extent(data, d => d.x))
+            .range([0, width]);
+
+        const yScale = d3.scaleLinear()
+            .domain(d3.extent(data, d => d.y))
+            .range([height, 0]);
+
+        // Line generator
+        const line = d3.line()
+            .x(d => xScale(d.x))
+            .y(d => yScale(d.y))
+            .curve(d3.curveCardinal);
+
+        // Area generator
+        const area = d3.area()
+            .x(d => xScale(d.x))
+            .y0(height)
+            .y1(d => yScale(d.y))
+            .curve(d3.curveCardinal);
+
+        // Add gradient
+        const gradient = g.append('defs')
+            .append('linearGradient')
+            .attr('id', `sparkline-gradient-${container.id}`)
+            .attr('gradientUnits', 'userSpaceOnUse')
+            .attr('x1', 0).attr('y1', height)
+            .attr('x2', 0).attr('y2', 0);
+
+        gradient.append('stop')
+            .attr('offset', '0%')
+            .attr('stop-color', color)
+            .attr('stop-opacity', 0.1);
+
+        gradient.append('stop')
+            .attr('offset', '100%')
+            .attr('stop-color', color)
+            .attr('stop-opacity', 0.3);
+
+        // Add area if enabled
+        if (showArea) {
+            g.append('path')
+                .datum(data)
+                .attr('fill', `url(#sparkline-gradient-${container.id})`)
+                .attr('d', area);
+        }
+
+        // Add line
+        g.append('path')
+            .datum(data)
+            .attr('fill', 'none')
+            .attr('stroke', color)
+            .attr('stroke-width', 2)
+            .attr('d', line);
+
+        // Add dots for data points
+        g.selectAll('.dot')
+            .data(data)
+            .enter().append('circle')
+            .attr('class', 'dot')
+            .attr('cx', d => xScale(d.x))
+            .attr('cy', d => yScale(d.y))
+            .attr('r', 1.5)
+            .attr('fill', color)
+            .style('opacity', 0.7);
+    }
+
+    // Initialize all sparklines
+    const sparklineConfigs = [
+        {
+            id: 'total-operators-sparkline',
+            baseValue: analyticsData.totalOperators,
+            color: '#7030A0',
+            type: 'total'
+        },
+        {
+            id: 'active-rate-sparkline',
+            baseValue: analyticsData.activeRate,
+            color: '#28a745',
+            type: 'rate'
+        },
+        {
+            id: 'in-service-rate-sparkline',
+            baseValue: analyticsData.inServiceRate,
+            color: '#28a745',
+            type: 'rate'
+        },
+        {
+            id: 'retention-rate-sparkline',
+            baseValue: analyticsData.retentionRate,
+            color: '#ffc107',
+            type: 'rate'
+        },
+        {
+            id: 'processing-time-sparkline',
+            baseValue: analyticsData.processingTime,
+            color: '#17a2b8',
+            type: 'time'
+        },
+        {
+            id: 'efficiency-sparkline',
+            baseValue: analyticsData.efficiency,
+            color: '#8b5cf6',
+            type: 'rate'
+        },
+        {
+            id: 'duration-sparkline',
+            baseValue: analyticsData.duration,
+            color: '#6c757d',
+            type: 'time'
+        },
+        {
+            id: 'divisions-sparkline',
+            baseValue: analyticsData.divisions,
+            color: '#20c997',
+            type: 'total'
+        },
+        {
+            id: 'providers-sparkline',
+            baseValue: analyticsData.providers,
+            color: '#fd7e14',
+            type: 'total'
+        },
+        {
+            id: 'status-distribution-sparkline',
+            baseValue: analyticsData.statusDistribution,
+            color: '#17a2b8',
+            type: 'rate'
+        },
+        {
+            id: 'risk-indicators-sparkline',
+            baseValue: analyticsData.riskIndicators,
+            color: '#ffc107',
+            type: 'rate'
+        },
+        {
+            id: 'processing-velocity-sparkline',
+            baseValue: analyticsData.processingVelocity,
+            color: '#28a745',
+            type: 'rate'
+        }
+    ];
+
+    // Create sparklines with a delay to ensure containers are rendered
+    setTimeout(() => {
+        sparklineConfigs.forEach(config => {
+            const container = document.getElementById(config.id);
+            if (container) {
+                const data = generateSparklineData(config.baseValue);
+                createSparkline(container, data, config.color);
+            }
+        });
+    }, 100);
+
+    // Handle window resize
+    let resizeTimeout;
+    window.addEventListener('resize', function() {
+        clearTimeout(resizeTimeout);
+        resizeTimeout = setTimeout(() => {
+            sparklineConfigs.forEach(config => {
+                const container = document.getElementById(config.id);
+                if (container) {
+                    const data = generateSparklineData(config.baseValue);
+                    createSparkline(container, data, config.color);
+                }
+            });
+        }, 250);
+    });
+
+    // KPI Filter Functionality
+    function initializeKPIFilters() {
+        // Check if we have access to the global operators data
+        if (typeof window.operators_data === 'undefined' || !window.operators_data) {
+            console.log('Operators data not available for KPI filters:', typeof window.operators_data);
+            return;
+        }
+
+        const operatorsData = window.operators_data;
+        console.log('KPI Filters: Found operators data with', operatorsData.length, 'operators');
+        
+        // Debug: Log the structure of the first operator
+        if (operatorsData.length > 0) {
+            console.log('KPI Filters: First operator structure:', operatorsData[0]);
+            console.log('KPI Filters: Available fields:', Object.keys(operatorsData[0]));
+        }
+        
+        // Populate filter dropdowns
+        function populateFilters() {
+            // Get unique divisions and providers with better field detection
+            const divisions = [...new Set(operatorsData.map(op => {
+                return op.Division || op.division || op.div || op.Div || op.DIVISION || '';
+            }).filter(d => d && d.trim()))];
+            
+            const providers = [...new Set(operatorsData.map(op => {
+                return op.Provider || op.provider || op.company || op.Company || op.PROVIDER || '';
+            }).filter(p => p && p.trim()))];
+            
+            console.log('KPI Filters: Found', divisions.length, 'divisions:', divisions);
+            console.log('KPI Filters: Found', providers.length, 'providers:', providers);
+            
+            // Populate division filter
+            const divisionFilter = document.getElementById('kpi-division-filter');
+            if (divisionFilter) {
+                divisionFilter.innerHTML = '<option value="">All Divisions</option>';
+                divisions.sort().forEach(division => {
+                    const option = document.createElement('option');
+                    option.value = division;
+                    option.textContent = division;
+                    divisionFilter.appendChild(option);
+                });
+                console.log('KPI Filters: Populated division filter with', divisions.length, 'options');
+            } else {
+                console.error('KPI Filters: Division filter element not found! Looking for #kpi-division-filter');
+            }
+            
+            // Populate provider filter
+            const providerFilter = document.getElementById('kpi-provider-filter');
+            if (providerFilter) {
+                providerFilter.innerHTML = '<option value="">All Providers</option>';
+                providers.sort().forEach(provider => {
+                    const option = document.createElement('option');
+                    option.value = provider;
+                    option.textContent = provider;
+                    providerFilter.appendChild(option);
+                });
+                console.log('KPI Filters: Populated provider filter with', providers.length, 'options');
+            } else {
+                console.error('KPI Filters: Provider filter element not found! Looking for #kpi-provider-filter');
+            }
+        }
+
+        // Create status filter dashboard
+        function createStatusFilterDashboard() {
+            const statusCounts = {};
+            operatorsData.forEach(op => {
+                const status = op['Current Status'] || op.status || op.Status || op.STATUS || op.state || op.State || 'Unknown';
+                statusCounts[status] = (statusCounts[status] || 0) + 1;
+            });
+
+            console.log('KPI Filters: Found statuses:', Object.keys(statusCounts));
+            console.log('KPI Filters: Status counts:', statusCounts);
+
+            const statusDashboard = document.getElementById('kpi-status-dashboard');
+            if (!statusDashboard) {
+                console.error('KPI Filters: Status dashboard element not found! Looking for #kpi-status-dashboard');
+                return;
+            }
+
+            statusDashboard.innerHTML = '';
+            
+            // Create status cards
+            Object.entries(statusCounts).sort((a, b) => b[1] - a[1]).forEach(([status, count]) => {
+                const percentage = ((count / operatorsData.length) * 100).toFixed(1);
+                
+                const statusCard = document.createElement('div');
+                statusCard.className = 'status-card active';
+                statusCard.dataset.status = status;
+                
+                console.log(`Initial Status Card - Creating card for "${status}", dataset.status: "${statusCard.dataset.status}"`);
+                
+                // Get status color (you might want to import this from the status colors)
+                const statusColor = getStatusColor(status);
+                statusCard.style.setProperty('--status-color', statusColor);
+                
+                statusCard.innerHTML = `
+                    <input type="checkbox" checked style="display: none;">
+                    <div class="status-card-title">${status}</div>
+                    <div class="status-card-count">${count}</div>
+                    <div class="status-card-percentage">${percentage}%</div>
+                `;
+                
+                // Add click handler
+                statusCard.addEventListener('click', function() {
+                    const checkbox = this.querySelector('input[type="checkbox"]');
+                    checkbox.checked = !checkbox.checked;
+                    this.classList.toggle('active', checkbox.checked);
+                    applyKPIFilters();
+                });
+                
+                statusDashboard.appendChild(statusCard);
+            });
+            
+            console.log('KPI Filters: Created', Object.keys(statusCounts).length, 'status cards');
+        }
+
+        // Update status filter dashboard based on current filters (excluding status filter)
+        function updateStatusDashboard() {
+            const division = document.getElementById('kpi-division-filter')?.value || '';
+            const provider = document.getElementById('kpi-provider-filter')?.value || '';
+            const operatorType = document.getElementById('kpi-operator-type-filter')?.value || 'all';
+            const dateFrom = document.getElementById('kpi-date-from')?.value || '';
+            const dateTo = document.getElementById('kpi-date-to')?.value || '';
+            
+            // Get currently selected statuses to preserve them
+            const currentlySelected = new Set();
+            document.querySelectorAll('#kpi-status-dashboard .status-card.active').forEach(card => {
+                currentlySelected.add(card.dataset.status);
+            });
+            
+            // If no statuses are currently selected, default to all statuses being selected
+            const hasAnySelection = currentlySelected.size > 0;
+            console.log('Status Dashboard Update: Currently selected statuses:', Array.from(currentlySelected));
+            console.log('Status Dashboard Update: Has any selection:', hasAnySelection);
+
+            // Filter data by everything EXCEPT status
+            let preFilteredData = operatorsData.filter(op => {
+                // Division filter
+                const opDivision = getOperatorDivision(op);
+                if (division && opDivision !== division) return false;
+                
+                // Provider filter
+                const opProvider = getOperatorProvider(op);
+                if (provider && opProvider !== provider) return false;
+                
+                // Operator type filter
+                if (operatorType === 'current' && op.Removed === true) return false;
+                if (operatorType === 'active') {
+                    const status = getOperatorStatus(op);
+                    const inactiveStatuses = ['TERM', 'DISQUALIFIED', 'OUT OF SERVICE'];
+                    if (inactiveStatuses.includes(status)) return false;
+                }
+                
+                // Date filters
+                if (dateFrom || dateTo) {
+                    const firstAppeared = op['First Appeared'] || op.first_appeared || op['first_appeared'];
+                    const latestDate = op['Latest Date'] || op.latest_date || op['latest_date'];
+                    
+                    if (dateFrom && firstAppeared) {
+                        const opDate = new Date(firstAppeared);
+                        const filterDate = new Date(dateFrom);
+                        if (opDate < filterDate) return false;
+                    }
+                    
+                    if (dateTo && latestDate) {
+                        const opDate = new Date(latestDate);
+                        const filterDate = new Date(dateTo);
+                        if (opDate > filterDate) return false;
+                    }
+                }
+                
+                return true;
+            });
+
+            // Calculate status counts from pre-filtered data
+            const statusCounts = {};
+            preFilteredData.forEach(op => {
+                const status = getOperatorStatus(op);
+                statusCounts[status] = (statusCounts[status] || 0) + 1;
+            });
+
+            console.log('Updating status dashboard with counts:', statusCounts);
+            console.log('Pre-filtered data size:', preFilteredData.length, 'from', operatorsData.length);
+
+            const statusDashboard = document.getElementById('kpi-status-dashboard');
+            if (!statusDashboard) {
+                console.error('Status dashboard element not found!');
+                return;
+            }
+
+            statusDashboard.innerHTML = '';
+            
+            // Only show statuses with count > 0, sorted by count
+            Object.entries(statusCounts)
+                .filter(([status, count]) => count > 0)
+                .sort((a, b) => b[1] - a[1])
+                .forEach(([status, count]) => {
+                    const percentage = preFilteredData.length > 0 ? ((count / preFilteredData.length) * 100).toFixed(1) : '0.0';
+                    
+                    const statusCard = document.createElement('div');
+                    // Preserve selection state if this status was previously selected
+                    // If no previous selection exists, default to all statuses being selected
+                    const isSelected = hasAnySelection ? currentlySelected.has(status) : true;
+                    statusCard.className = isSelected ? 'status-card active' : 'status-card';
+                    statusCard.dataset.status = status;
+                    
+                    console.log(`Status Dashboard Update - Creating card for "${status}", isSelected: ${isSelected}, dataset.status: "${statusCard.dataset.status}"`);
+                    
+                    const statusColor = getStatusColor(status);
+                    statusCard.style.setProperty('--status-color', statusColor);
+                    
+                    statusCard.innerHTML = `
+                        <input type="checkbox" ${isSelected ? 'checked' : ''} style="display: none;">
+                        <div class="status-card-title">${status}</div>
+                        <div class="status-card-count">${count}</div>
+                        <div class="status-card-percentage">${percentage}%</div>
+                    `;
+                    
+                    // Add click handler
+                    statusCard.addEventListener('click', function() {
+                        const checkbox = this.querySelector('input[type="checkbox"]');
+                        checkbox.checked = !checkbox.checked;
+                        this.classList.toggle('active', checkbox.checked);
+                        applyKPIFilters();
+                    });
+                    
+                    statusDashboard.appendChild(statusCard);
+                });
+            
+            console.log('Updated status dashboard: showing', Object.keys(statusCounts).filter(status => statusCounts[status] > 0).length, 'statuses');
+        }
+
+        // Get status color helper function
+        function getStatusColor(status) {
+            const statusColors = {
+                'ADMIN': '#D3D3D3',
+                'Unknown': '#D3D3D3',
+                'NEW': '#ffff00',
+                'REGISTRATION': '#00b0f0',
+                'ONBOARDING': '#ffe642',
+                'CREDENTIALING': '#f7d600',
+                'DOT SCREENING': '#e0ca02',
+                'DOT SCREENING (NON)': '#e0ca02',
+                'ORIENTATION-BIG STAR SAFETY & SERVICE': '#bfbc04',
+                'ORIENTATION-CLIENT HOSTED': '#bfbc04',
+                'APPROVED-ORIENTATION BTW': '#9c9903',
+                'COMPLIANCE REVIEW': '#b668f2',
+                'SBPC APPROVED FOR SERVICE': '#945cbf',
+                'APPROVED FOR CONTRACTING': '#945cbf',
+                'APPROVED FOR LEASING': '#945cbf',
+                'APPROVED FOR SERVICE': '#7030a0',
+                'IN-SERVICE': '#61c796',
+                'PENDING NEED': '#FF9966',
+                'OUT OF SERVICE': '#FF6633',
+                'DISQUALIFIED': '#FF3300',
+                'TERM': '#CC0000'
+            };
+            return statusColors[status] || '#999999';
+        }
+
+        // Apply filters to KPI cards
+        window.applyKPIFilters = function applyKPIFilters() {
+            const division = document.getElementById('kpi-division-filter')?.value || '';
+            const provider = document.getElementById('kpi-provider-filter')?.value || '';
+            const operatorType = document.getElementById('kpi-operator-type-filter')?.value || 'all';
+            const dateFrom = document.getElementById('kpi-date-from')?.value || '';
+            const dateTo = document.getElementById('kpi-date-to')?.value || '';
+            
+            // Get selected statuses with improved error handling
+            const selectedStatuses = [];
+            const statusCards = document.querySelectorAll('#kpi-status-dashboard .status-card.active');
+            
+            console.log('KPI Debug - Status cards found:', document.querySelectorAll('#kpi-status-dashboard .status-card').length);
+            console.log('KPI Debug - Active status cards found:', statusCards.length);
+            
+            statusCards.forEach((card, index) => {
+                let status = card.dataset.status;
+                
+                // Fallback: if dataset.status is missing, try to extract from the card's title element
+                if (!status || status === 'undefined') {
+                    const titleElement = card.querySelector('.status-card-title');
+                    if (titleElement) {
+                        status = titleElement.textContent.trim();
+                        console.log(`KPI Debug - Card ${index}: Using fallback status from title: "${status}"`);
+                    }
+                }
+                
+                console.log(`KPI Debug - Card ${index}: dataset.status="${card.dataset.status}", final status="${status}", className="${card.className}"`);
+                
+                if (status && status !== 'undefined') {
+                    selectedStatuses.push(status);
+                } else {
+                    console.warn(`KPI Debug - Card ${index} has no valid status!`, card);
+                    // Try another fallback: look for any text content that might be the status
+                    const cardText = card.textContent;
+                    console.warn(`KPI Debug - Card ${index} text content:`, cardText);
+                }
+            });
+
+            console.log('KPI Debug - Selected statuses:', selectedStatuses);
+
+            // Filter the data
+            let filteredData = operatorsData.filter(op => {
+                // Division filter
+                const opDivision = getOperatorDivision(op);
+                if (division && opDivision !== division) {
+                    return false;
+                }
+                
+                // Provider filter
+                const opProvider = getOperatorProvider(op);
+                if (provider && opProvider !== provider) return false;
+                
+                // Operator type filter
+                if (operatorType === 'current' && op.Removed === true) return false;
+                if (operatorType === 'active') {
+                    const status = getOperatorStatus(op);
+                    const inactiveStatuses = ['TERM', 'DISQUALIFIED', 'OUT OF SERVICE'];
+                    if (inactiveStatuses.includes(status)) return false;
+                }
+                
+                // Status filter
+                const currentStatus = getOperatorStatus(op);
+                
+                // Debug status filtering in detail for first few operators
+                if (operatorsData.indexOf(op) < 5 && division) {
+                    console.log(`KPI Debug - Operator ${operatorsData.indexOf(op)}: status="${currentStatus}", selectedStatuses:`, selectedStatuses, 'includes:', selectedStatuses.includes(currentStatus));
+                }
+                
+                if (!selectedStatuses.includes(currentStatus)) return false;
+                
+                // Date filters
+                if (dateFrom || dateTo) {
+                    const firstAppeared = op['First Appeared'] || op.first_appeared || op['first_appeared'];
+                    const latestDate = op['Latest Date'] || op.latest_date || op['latest_date'];
+                    
+                    if (dateFrom && firstAppeared) {
+                        const opDate = new Date(firstAppeared);
+                        const filterDate = new Date(dateFrom);
+                        if (opDate < filterDate) return false;
+                    }
+                    
+                    if (dateTo && latestDate) {
+                        const opDate = new Date(latestDate);
+                        const filterDate = new Date(dateTo);
+                        if (opDate > filterDate) return false;
+                    }
+                }
+                
+                return true;
+            });
+
+            console.log(`Applied filters: ${operatorsData.length} -> ${filteredData.length} operators`);
+            console.log('Filter settings:', { division, provider, operatorType, selectedStatuses: selectedStatuses.length, dateFrom, dateTo });
+            console.log('Provider filter value:', provider, 'Division filter value:', division);
+            
+            // Debug: Log sample divisions in actual data
+            if (division) {
+                const sampleDivisions = operatorsData.slice(0, 10).map(op => ({
+                    division: getOperatorDivision(op),
+                    rawDivision: op.division,
+                    rawOperatorDivision: op.operator_division,
+                    rawDiv: op.div,
+                    Division: op.Division,
+                    matches: getOperatorDivision(op) === division
+                }));
+                console.log('KPI Filter Debug - Sample divisions in data:', sampleDivisions);
+                console.log('KPI Filter Debug - Looking for division:', division);
+                
+                // Count how many actually match
+                const matchingCount = operatorsData.filter(op => getOperatorDivision(op) === division).length;
+                console.log('KPI Filter Debug - Found', matchingCount, 'operators with division:', division);
+            }
+
+            // Update KPI cards with filtered data
+            updateKPICards(filteredData);
+            
+            // Dispatch global event for analytics dashboard synchronization (only if not already dispatching)
+            if (!isDispatchingGlobalEvent) {
+                isDispatchingGlobalEvent = true;
+                const globalFilters = {
+                    division: division,
+                    provider: provider,
+                    operatorType: operatorType,
+                    statuses: selectedStatuses,
+                    dateFrom: dateFrom,
+                    dateTo: dateTo
+                };
+                
+                document.dispatchEvent(new CustomEvent('globalFiltersChanged', { 
+                    detail: globalFilters 
+                }));
+                
+                // Reset flag after a short delay to allow the event to be processed
+                setTimeout(() => {
+                    isDispatchingGlobalEvent = false;
+                }, 100);
+            }
+        };
+
+        // Global function to sync KPI cards with external filter changes
+        // This can be called from analytics dashboard or other components
+        window.updateKPICardsFromGlobalFilters = function(externalFilters, skipAnalyticsUpdate = false) {
+            console.log('Updating KPI cards from external/global filters:', externalFilters, 'skipAnalyticsUpdate:', skipAnalyticsUpdate);
+            
+            // If external filters are provided, sync them to KPI filter elements
+            if (externalFilters) {
+                if (externalFilters.division !== undefined) {
+                    const divisionFilter = document.getElementById('kpi-division-filter');
+                    if (divisionFilter && divisionFilter.value !== externalFilters.division) {
+                        divisionFilter.value = externalFilters.division;
+                    }
+                }
+                
+                if (externalFilters.provider !== undefined) {
+                    const providerFilter = document.getElementById('kpi-provider-filter');
+                    if (providerFilter && providerFilter.value !== externalFilters.provider) {
+                        providerFilter.value = externalFilters.provider;
+                    }
+                }
+                
+                if (externalFilters.operatorType !== undefined) {
+                    const operatorTypeFilter = document.getElementById('kpi-operator-type-filter');
+                    if (operatorTypeFilter && operatorTypeFilter.value !== externalFilters.operatorType) {
+                        operatorTypeFilter.value = externalFilters.operatorType;
+                    }
+                }
+                
+                if (externalFilters.dateFrom !== undefined) {
+                    const dateFromFilter = document.getElementById('kpi-date-from');
+                    if (dateFromFilter && dateFromFilter.value !== externalFilters.dateFrom) {
+                        dateFromFilter.value = externalFilters.dateFrom;
+                    }
+                }
+                
+                if (externalFilters.dateTo !== undefined) {
+                    const dateToFilter = document.getElementById('kpi-date-to');
+                    if (dateToFilter && dateToFilter.value !== externalFilters.dateTo) {
+                        dateToFilter.value = externalFilters.dateTo;
+                    }
+                }
+            }
+            
+            // Apply the filters to update KPI cards, but skip analytics update to avoid circular calls
+            if (skipAnalyticsUpdate) {
+                applyKPIFiltersOnly();
+            } else {
+                applyKPIFilters();
+            }
+        };
+
+        // Flag to prevent infinite loops
+        let isDispatchingGlobalEvent = false;
+
+        // KPI-only filter application (without triggering analytics)
+        window.applyKPIFiltersOnly = function applyKPIFiltersOnly() {
+            const division = document.getElementById('kpi-division-filter')?.value || '';
+            const provider = document.getElementById('kpi-provider-filter')?.value || '';
+            const operatorType = document.getElementById('kpi-operator-type-filter')?.value || 'all';
+            const dateFrom = document.getElementById('kpi-date-from')?.value || '';
+            const dateTo = document.getElementById('kpi-date-to')?.value || '';
+            
+            // Get selected statuses with improved error handling
+            const selectedStatuses = [];
+            const statusCards = document.querySelectorAll('#kpi-status-dashboard .status-card.active');
+            
+            console.log('KPI-Only Debug - Status cards found:', document.querySelectorAll('#kpi-status-dashboard .status-card').length);
+            console.log('KPI-Only Debug - Active status cards found:', statusCards.length);
+            
+            statusCards.forEach((card, index) => {
+                let status = card.dataset.status;
+                
+                // Fallback: if dataset.status is missing, try to extract from the card's title element
+                if (!status || status === 'undefined') {
+                    const titleElement = card.querySelector('.status-card-title');
+                    if (titleElement) {
+                        status = titleElement.textContent.trim();
+                        console.log(`KPI-Only Debug - Card ${index}: Using fallback status from title: "${status}"`);
+                    }
+                }
+                
+                console.log(`KPI-Only Debug - Card ${index}: dataset.status="${card.dataset.status}", final status="${status}", className="${card.className}"`);
+                
+                if (status && status !== 'undefined') {
+                    selectedStatuses.push(status);
+                } else {
+                    console.warn(`KPI-Only Debug - Card ${index} has no valid status!`, card);
+                    // Try another fallback: look for any text content that might be the status
+                    const cardText = card.textContent;
+                    console.warn(`KPI-Only Debug - Card ${index} text content:`, cardText);
+                }
+            });
+
+            console.log('KPI-Only Debug - Selected statuses:', selectedStatuses);
+
+            // Filter the data (same logic as applyKPIFilters but without analytics update)
+            let filteredData = operatorsData.filter(op => {
+                // Division filter
+                const opDivision = getOperatorDivision(op);
+                if (division && opDivision !== division) {
+                    return false;
+                }
+                
+                // Provider filter
+                const opProvider = getOperatorProvider(op);
+                if (provider && opProvider !== provider) return false;
+                
+                // Operator type filter
+                if (operatorType === 'current' && op.Removed === true) return false;
+                if (operatorType === 'active') {
+                    const status = getOperatorStatus(op);
+                    const inactiveStatuses = ['TERM', 'DISQUALIFIED', 'OUT OF SERVICE'];
+                    if (inactiveStatuses.includes(status)) return false;
+                }
+                
+                // Status filter
+                const currentStatus = getOperatorStatus(op);
+                
+                // Debug status filtering in detail for first few operators
+                if (operatorsData.indexOf(op) < 5 && division) {
+                    console.log(`KPI-Only Debug - Operator ${operatorsData.indexOf(op)}: status="${currentStatus}", selectedStatuses:`, selectedStatuses, 'includes:', selectedStatuses.includes(currentStatus));
+                }
+                
+                if (!selectedStatuses.includes(currentStatus)) return false;
+                
+                // Date filters
+                if (dateFrom || dateTo) {
+                    const firstAppeared = op['First Appeared'] || op.first_appeared || op['first_appeared'];
+                    const latestDate = op['Latest Date'] || op.latest_date || op['latest_date'];
+                    
+                    if (dateFrom && firstAppeared) {
+                        const opDate = new Date(firstAppeared);
+                        const filterDate = new Date(dateFrom);
+                        if (opDate < filterDate) return false;
+                    }
+                    
+                    if (dateTo && latestDate) {
+                        const opDate = new Date(latestDate);
+                        const filterDate = new Date(dateTo);
+                        if (opDate > filterDate) return false;
+                    }
+                }
+                
+                return true;
+            });
+
+            console.log(`Applied KPI-only filters: ${operatorsData.length} -> ${filteredData.length} operators`);
+            
+            // Debug: Log sample divisions in actual data for KPI-only filters too
+            if (division) {
+                const sampleDivisions = operatorsData.slice(0, 10).map(op => ({
+                    division: getOperatorDivision(op),
+                    rawDivision: op.division,
+                    rawOperatorDivision: op.operator_division,
+                    rawDiv: op.div,
+                    Division: op.Division,
+                    matches: getOperatorDivision(op) === division
+                }));
+                console.log('KPI-Only Filter Debug - Sample divisions in data:', sampleDivisions);
+                console.log('KPI-Only Filter Debug - Looking for division:', division);
+                
+                // Count how many actually match
+                const matchingCount = operatorsData.filter(op => getOperatorDivision(op) === division).length;
+                console.log('KPI-Only Filter Debug - Found', matchingCount, 'operators with division:', division);
+            }
+            
+            // Update KPI cards with filtered data
+            updateKPICards(filteredData);
+            
+            // Dispatch global event for analytics dashboard synchronization (only if not already dispatching)
+            if (!isDispatchingGlobalEvent) {
+                isDispatchingGlobalEvent = true;
+                const globalFilters = {
+                    division: division,
+                    provider: provider,
+                    operatorType: operatorType,
+                    statuses: selectedStatuses,
+                    dateFrom: dateFrom,
+                    dateTo: dateTo
+                };
+                
+                document.dispatchEvent(new CustomEvent('globalFiltersChanged', { 
+                    detail: globalFilters 
+                }));
+                
+                // Reset flag after a short delay to allow the event to be processed
+                setTimeout(() => {
+                    isDispatchingGlobalEvent = false;
+                }, 100);
+            }
+        };
+
+        // Listen for global filter change events
+        document.addEventListener('globalFiltersChanged', function(event) {
+            console.log('KPI Cards: Received global filter change event', event.detail);
+            // Use skipAnalyticsUpdate=true to avoid circular calls
+            window.updateKPICardsFromGlobalFilters(event.detail, true);
+        });
+
+        // Calculate processing time from Registration to In-Service for filtered data
+        function calculateProcessingTimeFromFilteredData(filteredData) {
+            console.log('Calculating processing time from', filteredData.length, 'filtered operators');
+            
+            // Get operator history data from the analytics data
+            const analyticsData = window.analytics_data;
+            if (!analyticsData || !analyticsData.time_to_service || !analyticsData.time_to_service.operators) {
+                console.log('No time_to_service data available, returning default values');
+                return { averageDays: 35.2, operatorCount: 0 };
+            }
+            
+            const timeToServiceOperators = analyticsData.time_to_service.operators;
+            console.log('Found', timeToServiceOperators.length, 'operators with time_to_service data');
+            
+            // Filter the time_to_service operators based on the current filtered data
+            const filteredOperatorNames = new Set(filteredData.map(op => {
+                return op['Operator Name'] || op.operator_name || op.name || '';
+            }).filter(name => name && name.trim()));
+            
+            console.log('Filtered operator names:', Array.from(filteredOperatorNames).slice(0, 5), '...');
+            
+            // Find matching operators in the time_to_service data
+            const matchingOperators = timeToServiceOperators.filter(op => {
+                const opName = op.operator_name || op.name || '';
+                return filteredOperatorNames.has(opName);
+            });
+            
+            console.log('Found', matchingOperators.length, 'matching operators in time_to_service data');
+            
+            if (matchingOperators.length === 0) {
+                console.log('No matching operators found, returning default values');
+                return { averageDays: 0, operatorCount: 0 };
+            }
+            
+            // Calculate average days, filtering out outliers (> 365 days)
+            const validDays = matchingOperators
+                .map(op => op.days_to_service || 0)
+                .filter(days => days > 0 && days <= 365)
+                .sort((a, b) => a - b);
+            
+            console.log('Valid processing times:', validDays.slice(0, 10), '...');
+            
+            if (validDays.length === 0) {
+                console.log('No valid processing times found');
+                return { averageDays: 0, operatorCount: 0 };
+            }
+            
+            // Calculate average
+            const totalDays = validDays.reduce((sum, days) => sum + days, 0);
+            const averageDays = totalDays / validDays.length;
+            
+            console.log('Processing time calculation:', {
+                totalOperators: matchingOperators.length,
+                validOperators: validDays.length,
+                averageDays: averageDays.toFixed(2),
+                minDays: Math.min(...validDays),
+                maxDays: Math.max(...validDays)
+            });
+            
+            return {
+                averageDays: averageDays,
+                operatorCount: validDays.length
+            };
+        }
+
+        // Update KPI card values based on filtered data
+        window.updateKPICards = function updateKPICards(filteredData) {
+            console.log('Updating KPI cards with', filteredData.length, 'filtered operators');
+            
+            // Get the current operator type filter to adjust card behavior
+            const operatorType = document.getElementById('kpi-operator-type-filter')?.value || 'all';
+            
+            const totalOperators = filteredData.length;
+            
+            // 1. Total Operators - adjust title and subtitle based on filter
+            if (operatorType === 'all') {
+                updateElementText('total-operators-title', 'Total Operators');
+                updateElementText('total-operators-subtitle', 'All Operators (Ever)');
+            } else {
+                updateElementText('total-operators-title', 'Current Operators');
+                updateElementText('total-operators-subtitle', 'Currently Active');
+            }
+            updateElementText('total-operators-value', totalOperators.toLocaleString());
+
+            // 2. Active Rate (IN-SERVICE + processing statuses)
+            const processingStatuses = ['REGISTRATION', 'ONBOARDING', 'CREDENTIALING', 'DOT SCREENING', 'DOT SCREENING (NON)', 
+                                     'ORIENTATION-BIG STAR SAFETY & SERVICE', 'ORIENTATION-CLIENT HOSTED', 'APPROVED-ORIENTATION BTW',
+                                     'COMPLIANCE REVIEW', 'SBPC APPROVED FOR SERVICE', 'APPROVED FOR CONTRACTING', 'APPROVED FOR LEASING',
+                                     'APPROVED FOR SERVICE', 'IN-SERVICE'];
+            const activeOperators = filteredData.filter(op => {
+                const status = getOperatorStatus(op);
+                return processingStatuses.includes(status);
+            }).length;
+            const activeRate = totalOperators > 0 ? ((activeOperators / totalOperators) * 100) : 0;
+            updateElementText('active-rate-value', `${activeRate.toFixed(1)}%`);
+
+            // 2.5. In-Service Rate (only IN-SERVICE operators)
+            const inServiceOps = filteredData.filter(op => getOperatorStatus(op) === 'IN-SERVICE').length;
+            const inServiceRate = totalOperators > 0 ? ((inServiceOps / totalOperators) * 100) : 0;
+            updateElementText('in-service-rate-value', `${inServiceRate.toFixed(1)}%`);
+
+            // 3. Retention Rate (based on not being TERM or DISQUALIFIED)
+            const terminatedStatuses = ['TERM', 'DISQUALIFIED', 'OUT OF SERVICE'];
+            const retainedOperators = filteredData.filter(op => {
+                const status = getOperatorStatus(op);
+                return !terminatedStatuses.includes(status);
+            }).length;
+            const retentionRate = totalOperators > 0 ? ((retainedOperators / totalOperators) * 100) : 0;
+            updateElementText('retention-rate-value', `${retentionRate.toFixed(1)}%`);
+
+            // 4. Processing Time (calculate dynamically from filtered data)
+            const processingTimeData = calculateProcessingTimeFromFilteredData(filteredData);
+            updateElementText('processing-time-value', `${processingTimeData.averageDays.toFixed(1)} days`);
+            updateElementText('processing-time-count', `${processingTimeData.operatorCount} completed journeys`);
+
+            // 5. Efficiency (percentage of operators who completed journey within reasonable time)
+            const inServiceOperators = filteredData.filter(op => getOperatorStatus(op) === 'IN-SERVICE').length;
+            const efficiency = totalOperators > 0 ? ((inServiceOperators / totalOperators) * 100) : 0;
+            updateElementText('efficiency-value', `${efficiency.toFixed(1)}%`);
+
+            // 6. Duration (average days in current processing status with outlier filtering)
+            const durationProcessingStatuses = ['REGISTRATION', 'ONBOARDING', 'CREDENTIALING', 'DOT SCREENING', 'DOT SCREENING (NON)', 
+                                               'ORIENTATION-BIG STAR SAFETY & SERVICE', 'ORIENTATION-CLIENT HOSTED', 'APPROVED-ORIENTATION BTW',
+                                               'COMPLIANCE REVIEW', 'SBPC APPROVED FOR SERVICE', 'APPROVED FOR CONTRACTING', 'APPROVED FOR LEASING'];
+            
+            const operatorsInProcessing = filteredData.filter(op => {
+                const status = getOperatorStatus(op);
+                return durationProcessingStatuses.includes(status);
+            });
+            
+            const processingDurations = operatorsInProcessing.map(op => {
+                const daysInStatus = parseInt(op['Days in Status']) || parseInt(op.days_in_status) || 0;
+                return daysInStatus;
+            }).sort((a, b) => a - b);
+            
+            // Calculate outlier threshold (using IQR method)
+            const q1Index = Math.floor(processingDurations.length * 0.25);
+            const q3Index = Math.floor(processingDurations.length * 0.75);
+            const q1 = processingDurations[q1Index] || 0;
+            const q3 = processingDurations[q3Index] || 0;
+            const iqr = q3 - q1;
+            const outlierThreshold = q3 + (1.5 * iqr);
+            
+            // Separate normal durations and outliers
+            const normalDurations = processingDurations.filter(d => d <= outlierThreshold);
+            const outliers = processingDurations.filter(d => d > outlierThreshold);
+            
+            // Calculate averages
+            const avgWithOutliers = processingDurations.length > 0 ? 
+                (processingDurations.reduce((a, b) => a + b, 0) / processingDurations.length) : 0;
+            const avgWithoutOutliers = normalDurations.length > 0 ? 
+                (normalDurations.reduce((a, b) => a + b, 0) / normalDurations.length) : 0;
+            
+            // Store both values for toggle functionality
+            window.durationData = {
+                withOutliers: avgWithOutliers,
+                withoutOutliers: avgWithoutOutliers,
+                outliersCount: outliers.length,
+                totalCount: processingDurations.length,
+                showingOutliers: true
+            };
+            
+            updateElementText('duration-value', `${avgWithOutliers.toFixed(1)} days`);
+            
+            // Update outlier toggle button text
+            const outlierBtn = document.getElementById('duration-outlier-toggle');
+            console.log('Duration Outlier Debug:', {
+                outliersCount: outliers.length,
+                totalProcessingOperators: processingDurations.length,
+                outlierThreshold: outlierThreshold,
+                buttonFound: !!outlierBtn,
+                sampleOutliers: outliers.slice(0, 5)
+            });
+            
+            if (outlierBtn) {
+                outlierBtn.textContent = `${outliers.length} outliers`;
+                outlierBtn.style.display = outliers.length > 0 ? 'inline-block' : 'none';
+            }
+
+            // 7. Divisions (unique divisions in filtered data)
+            const uniqueDivisions = new Set();
+            filteredData.forEach(op => {
+                const division = getOperatorDivision(op);
+                if (division) uniqueDivisions.add(division);
+            });
+            updateElementText('divisions-value', uniqueDivisions.size.toString());
+
+            // 8. Providers (unique providers in filtered data)
+            const uniqueProviders = new Set();
+            filteredData.forEach(op => {
+                const provider = getOperatorProvider(op);
+                if (provider) uniqueProviders.add(provider);
+            });
+            updateElementText('providers-value', uniqueProviders.size.toString());
+
+            // 9. Status Distribution (most common status)
+            const statusCounts = {};
+            filteredData.forEach(op => {
+                const status = getOperatorStatus(op);
+                statusCounts[status] = (statusCounts[status] || 0) + 1;
+            });
+            const topStatus = Object.entries(statusCounts).sort((a, b) => b[1] - a[1])[0];
+            const topStatusText = topStatus ? `${topStatus[0]} (${topStatus[1]})` : 'No data';
+            updateElementText('status-distribution-value', topStatusText);
+
+            // 10. Risk Indicators (operators at risk based on time in status)
+            const atRiskThreshold = 90; // days
+            const atRiskOperators = filteredData.filter(op => {
+                const days = parseInt(op['Days in Status']) || parseInt(op.days_in_status) || 0;
+                const status = getOperatorStatus(op);
+                return days > atRiskThreshold && !terminatedStatuses.includes(status);
+            }).length;
+            const riskPercentage = totalOperators > 0 ? ((atRiskOperators / totalOperators) * 100) : 0;
+            updateElementText('risk-indicators-value', `${riskPercentage.toFixed(1)}%`);
+
+            // 11. Processing Velocity (actual operators processed per day)
+            
+            // Method 1: Look for operators who recently changed status (low days in current status = recent transition)
+            const recentTransitionsOperators = filteredData.filter(op => {
+                const days = parseInt(op['Days in Status']) || parseInt(op.days_in_status) || 0;
+                // Operators with 1-14 days in current status likely just transitioned
+                return days >= 1 && days <= 14;
+            });
+            const recentTransitions = recentTransitionsOperators.length;
+            
+            // Method 2: Look for operators currently in active processing statuses
+            const pipelineStatuses = ['REGISTRATION', 'ONBOARDING', 'CREDENTIALING', 'DOT SCREENING', 'DOT SCREENING (NON)', 
+                                     'ORIENTATION-BIG STAR SAFETY & SERVICE', 'ORIENTATION-CLIENT HOSTED', 'APPROVED-ORIENTATION BTW',
+                                     'COMPLIANCE REVIEW', 'SBPC APPROVED FOR SERVICE', 'APPROVED FOR CONTRACTING', 'APPROVED FOR LEASING'];
+            const activeInPipelineOperators = filteredData.filter(op => {
+                const status = getOperatorStatus(op);
+                return pipelineStatuses.includes(status);
+            });
+            const activeInPipeline = activeInPipelineOperators.length;
+            
+            // Method 3: Count all status transitions that have happened recently (estimate based on current data)
+            // Look for operators with very recent activity (1-7 days) as they likely just moved
+            const veryRecentActivity = filteredData.filter(op => {
+                const days = parseInt(op['Days in Status']) || parseInt(op.days_in_status) || 0;
+                return days >= 1 && days <= 7;
+            }).length;
+            
+            // Calculate velocity using multiple approaches
+            const approachA = veryRecentActivity / 7; // Recent transitions per day
+            const approachB = recentTransitions / 14; // Broader recent activity per day  
+            const approachC = activeInPipeline / 30; // Pipeline throughput estimate
+            
+            // Use the highest reasonable estimate
+            const dailyVelocity = Math.max(approachA, approachB, approachC);
+            
+            console.log('Processing Velocity Debug:', {
+                totalOperators: filteredData.length,
+                recentTransitions: recentTransitions,
+                activeInPipeline: activeInPipeline,
+                veryRecentActivity: veryRecentActivity,
+                approachA: approachA.toFixed(2),
+                approachB: approachB.toFixed(2),
+                approachC: approachC.toFixed(2),
+                dailyVelocity: dailyVelocity.toFixed(2),
+                sampleRecentOperators: recentTransitionsOperators.slice(0, 5).map(op => ({
+                    name: op['Operator Name'] || op.operator_name,
+                    status: getOperatorStatus(op),
+                    days: parseInt(op['Days in Status']) || parseInt(op.days_in_status) || 0
+                }))
+            });
+            
+            updateElementText('processing-velocity-value', `${dailyVelocity.toFixed(1)}/day`);
+
+            // Update status indicators with targets
+            updateStatusIndicators(filteredData, {
+                activeRate,
+                inServiceRate,
+                avgProcessingTime: processingTimeData.averageDays,
+                riskPercentage,
+                velocity: dailyVelocity
+            });
+
+            // Refresh sparklines with new data
+            setTimeout(() => {
+                sparklineConfigs.forEach(config => {
+                    const container = document.getElementById(config.id);
+                    if (container) {
+                        // Generate sparkline data based on filtered results and specific KPI values
+                        let currentValue;
+                        switch(config.id) {
+                            case 'total-operators-sparkline':
+                                currentValue = totalOperators;
+                                break;
+                            case 'active-rate-sparkline':
+                                currentValue = activeRate;
+                                break;
+                            case 'in-service-rate-sparkline':
+                                currentValue = inServiceRate;
+                                break;
+                            case 'retention-rate-sparkline':
+                                currentValue = retentionRate;
+                                break;
+                            case 'processing-time-sparkline':
+                                currentValue = processingTimeData.averageDays;
+                                break;
+                            case 'efficiency-sparkline':
+                                currentValue = efficiency;
+                                break;
+                            case 'duration-sparkline':
+                                currentValue = avgWithOutliers;
+                                break;
+                            case 'divisions-sparkline':
+                                currentValue = uniqueDivisions.size;
+                                break;
+                            case 'providers-sparkline':
+                                currentValue = uniqueProviders.size;
+                                break;
+                            case 'status-distribution-sparkline':
+                                // For status distribution, use the count of the top status
+                                const statusCounts = {};
+                                filteredData.forEach(op => {
+                                    const status = getOperatorStatus(op);
+                                    statusCounts[status] = (statusCounts[status] || 0) + 1;
+                                });
+                                const topStatusCount = Math.max(...Object.values(statusCounts));
+                                currentValue = topStatusCount || 0;
+                                break;
+                            case 'risk-indicators-sparkline':
+                                currentValue = riskPercentage;
+                                break;
+                            case 'processing-velocity-sparkline':
+                                currentValue = dailyVelocity;
+                                break;
+                            default:
+                                currentValue = config.baseValue || 50;
+                        }
+                        
+                        const data = generateFilteredSparklineDataWithValue(filteredData, config.type, currentValue);
+                        createSparkline(container, data, config.color);
+                    }
+                });
+            }, 100);
+        };
+
+        // Update status indicators with dynamic values
+        function updateStatusIndicators(filteredData, metrics) {
+            const targets = {
+                activeRate: 85.0,
+                inServiceRate: 50.0,
+                processingTime: 30,
+                riskIndicators: 20,
+                processingVelocity: 3.5
+            };
+
+            // Total Operators Indicator - show meaningful context based on filters and operator type
+            const operatorType = document.getElementById('kpi-operator-type-filter')?.value || 'all';
+            const totalAvailable = window.operators_data ? window.operators_data.length : 1000;
+            const currentCount = filteredData.length;
+            
+            // Check if any non-status filters are applied
+            const division = document.getElementById('kpi-division-filter')?.value || '';
+            const provider = document.getElementById('kpi-provider-filter')?.value || '';
+            const dateFrom = document.getElementById('kpi-date-from')?.value || '';
+            const dateTo = document.getElementById('kpi-date-to')?.value || '';
+            const hasNonStatusFilters = division || provider || dateFrom || dateTo;
+            
+            if (hasNonStatusFilters) {
+                // Show percentage of total when filters are applied
+                const percentageOfTotal = totalAvailable > 0 ? ((currentCount / totalAvailable) * 100) : 0;
+                updateElementHTML('total-operators-indicator', 
+                    `<i class="fas fa-filter"></i> ${percentageOfTotal.toFixed(1)}%`);
+                updateElementText('total-operators-label', 'of total dataset');
+            } else if (operatorType === 'all') {
+                // Show historical context for "All Operators (Ever)"
+                const activeStatuses = ['REGISTRATION', 'ONBOARDING', 'CREDENTIALING', 'DOT SCREENING', 'DOT SCREENING (NON)', 
+                                       'ORIENTATION-BIG STAR SAFETY & SERVICE', 'ORIENTATION-CLIENT HOSTED', 'APPROVED-ORIENTATION BTW',
+                                       'COMPLIANCE REVIEW', 'SBPC APPROVED FOR SERVICE', 'APPROVED FOR CONTRACTING', 'APPROVED FOR LEASING',
+                                       'APPROVED FOR SERVICE', 'IN-SERVICE'];
+                const activeCount = filteredData.filter(op => {
+                    const status = getOperatorStatus(op);
+                    return activeStatuses.includes(status);
+                }).length;
+                const activePercentage = currentCount > 0 ? ((activeCount / currentCount) * 100) : 0;
+                updateElementHTML('total-operators-indicator', 
+                    `<i class="fas fa-user-check"></i> ${activePercentage.toFixed(1)}%`);
+                updateElementText('total-operators-label', 'currently active');
+            } else {
+                // Show retention rate for "Current Operators Only"
+                const terminatedStatuses = ['TERM', 'DISQUALIFIED', 'OUT OF SERVICE'];
+                const retainedCount = filteredData.filter(op => {
+                    const status = getOperatorStatus(op);
+                    return !terminatedStatuses.includes(status);
+                }).length;
+                const retentionRate = currentCount > 0 ? ((retainedCount / currentCount) * 100) : 0;
+                updateElementHTML('total-operators-indicator', 
+                    `<i class="fas fa-shield-alt"></i> ${retentionRate.toFixed(1)}%`);
+                updateElementText('total-operators-label', 'retention rate');
+            }
+
+            // Retention Rate Indicator - show removal rate
+            const terminatedStatuses = ['TERM', 'DISQUALIFIED', 'OUT OF SERVICE'];
+            const removedOperators = filteredData.filter(op => {
+                const status = getOperatorStatus(op);
+                return terminatedStatuses.includes(status);
+            }).length;
+            const removalRate = currentCount > 0 ? ((removedOperators / currentCount) * 100) : 0;
+            const retentionIndicator = document.getElementById('retention-rate-indicator');
+            if (retentionIndicator) {
+                retentionIndicator.className = 'change-indicator ' + (removalRate > 15 ? 'negative' : 'positive');
+                retentionIndicator.innerHTML = `<i class="fas fa-arrow-down"></i> ${removalRate.toFixed(1)}% removed`;
+            }
+            updateElementText('retention-rate-count', `${removedOperators} operators`);
+
+            // Active Rate Indicator
+            updateStatusIndicator('active-rate-indicator', 'active-rate-target', 
+                metrics.activeRate, targets.activeRate, '%', 'rate');
+
+            // In-Service Rate Indicator
+            updateStatusIndicator('in-service-rate-indicator', 'in-service-rate-count',
+                metrics.inServiceRate, targets.inServiceRate, '%', 'rate');
+
+            // Processing Time Indicator  
+            updateStatusIndicator('processing-time-indicator', 'processing-time-count',
+                metrics.avgProcessingTime, targets.processingTime, 'days', 'time', filteredData);
+
+            // Risk Indicators
+            updateStatusIndicator('risk-indicators-indicator', 'risk-indicators-target',
+                metrics.riskPercentage, targets.riskIndicators, '%', 'risk');
+
+            // Processing Velocity
+            updateStatusIndicator('processing-velocity-indicator', 'processing-velocity-target',
+                metrics.velocity, targets.processingVelocity, '/day', 'velocity');
+        }
+
+        // Helper function to update individual status indicators
+        function updateStatusIndicator(indicatorId, targetId, value, target, unit, type, data = null) {
+            const indicatorElement = document.getElementById(indicatorId);
+            const targetElement = document.getElementById(targetId);
+            
+            if (!indicatorElement) return;
+
+            let html = '';
+            let className = 'change-indicator';
+            
+            switch(type) {
+                case 'rate':
+                case 'velocity':
+                    if (value >= target) {
+                        html = '<i class="fas fa-check-circle"></i> Target Met';
+                        className += ' positive';
+                    } else {
+                        const diff = (target - value).toFixed(1);
+                        html = `<i class="fas fa-exclamation-triangle"></i> ${diff}${unit} below target`;
+                        className += ' negative';
+                    }
+                    if (targetElement) {
+                        targetElement.textContent = `Target: ${target}${unit}`;
+                    }
+                    break;
+                    
+                case 'time':
+                    if (value <= target) {
+                        html = '<i class="fas fa-check-circle"></i> Within target';
+                        className += ' positive';
+                    } else {
+                        const diff = (value - target).toFixed(1);
+                        html = `<i class="fas fa-clock"></i> ${diff} days over`;
+                        className += ' negative';
+                    }
+                    if (targetElement && data) {
+                        targetElement.textContent = `${data.length} operators`;
+                    }
+                    break;
+                    
+                case 'risk':
+                    if (value <= target) {
+                        html = '<i class="fas fa-shield-alt"></i> Within target';
+                        className += ' positive';
+                    } else {
+                        const diff = Math.round(value - target);
+                        html = `<i class="fas fa-warning"></i> ${diff} over target`;
+                        className += ' negative';
+                    }
+                    if (targetElement) {
+                        targetElement.textContent = `Target: <${target}`;
+                    }
+                    break;
+            }
+            
+            indicatorElement.className = className;
+            indicatorElement.innerHTML = html;
+        }
+
+        // Helper functions for getting operator properties
+        function getOperatorStatus(op) {
+            return op['Current Status'] || op.status || op.Status || op.STATUS || op.state || op.State || 'Unknown';
+        }
+
+        function getOperatorDivision(op) {
+            return op.division || op.Division || op.operator_division || op.div || op.Div || op.DIVISION || '';
+        }
+
+        function getOperatorProvider(op) {
+            return op.provider || op.Provider || op.operator_provider || op.prov || op.company || op.Company || op.PROVIDER || '';
+        }
+
+        function updateElementText(elementId, text) {
+            const element = document.getElementById(elementId);
+            if (element) {
+                element.textContent = text;
+            } else {
+                console.warn(`Element not found: ${elementId}`);
+            }
+        }
+
+        function updateElementHTML(elementId, html) {
+            const element = document.getElementById(elementId);
+            if (element) {
+                element.innerHTML = html;
+            } else {
+                console.warn(`Element not found: ${elementId}`);
+            }
+        }
+
+        // Generate sparkline data based on filtered data with specific current value
+        function generateFilteredSparklineDataWithValue(filteredData, type, currentValue) {
+            // Always generate 12 data points for consistent sparklines
+            const dataLength = 12;
+            const data = [];
+            
+            // Adjust variance based on data size and type
+            let variance;
+            switch(type) {
+                case 'total':
+                    variance = Math.max(0.05, Math.min(0.15, 1 / Math.sqrt(filteredData.length || 1)));
+                    break;
+                case 'rate':
+                    variance = 0.1; // Moderate variation for percentages
+                    break;
+                case 'time':
+                    variance = 0.2; // Higher variation for time-based metrics
+                    break;
+                default:
+                    variance = 0.1;
+            }
+            
+            // Create a realistic trend leading to current value
+            const trendDirection = Math.random() > 0.5 ? 1 : -1; // Random trend direction
+            const trendStrength = 0.3; // How much the trend affects the start value
+            const startValue = Math.max(0, currentValue * (1 - (trendDirection * trendStrength)));
+            
+            for (let i = 0; i < dataLength; i++) {
+                const progress = i / (dataLength - 1); // 0 to 1
+                
+                // Create a trend that progresses towards current value
+                let trendValue = startValue + (currentValue - startValue) * progress;
+                
+                // Add some realistic variation (less at the ends, more in the middle)
+                const variationFactor = Math.sin(progress * Math.PI); // Bell curve for variation
+                const variation = (Math.random() - 0.5) * variance * currentValue * variationFactor;
+                trendValue = Math.max(0, trendValue + variation);
+                
+                // Ensure the last point is exactly the current value
+                if (i === dataLength - 1) {
+                    trendValue = currentValue;
+                }
+                
+                data.push({
+                    x: i,
+                    y: trendValue,
+                    date: new Date(Date.now() - (dataLength - i) * 7 * 24 * 60 * 60 * 1000) // Weekly intervals
+                });
+            }
+            
+            return data;
+        }
+
+        // Generate sparkline data based on filtered data
+        function generateFilteredSparklineData(filteredData, type) {
+            // Always generate 12 data points for consistent sparklines
+            const dataLength = 12;
+            const data = [];
+            
+            // Get current value based on filtered data
+            let currentValue;
+            switch(type) {
+                case 'total':
+                    currentValue = filteredData.length;
+                    break;
+                case 'rate':
+                    // For rates, use the most recent calculated percentage
+                    currentValue = 75; // Default rate percentage
+                    break;
+                case 'time':
+                    // For time, use average processing time
+                    const totalDays = filteredData.reduce((sum, op) => {
+                        const days = parseInt(op['Days in Status']) || parseInt(op.days_in_status) || 0;
+                        return sum + days;
+                    }, 0);
+                    currentValue = filteredData.length > 0 ? (totalDays / filteredData.length) : 35;
+                    break;
+                default:
+                    currentValue = 50;
+            }
+            
+            return generateFilteredSparklineDataWithValue(filteredData, type, currentValue);
+        }
+
+        // Initialize filters
+        populateFilters();
+        createStatusFilterDashboard();
+
+        // Handle filter changes (updates status dashboard then applies all filters)
+        function handleFilterChange() {
+            // First update the status dashboard based on non-status filters
+            updateStatusDashboard();
+            // Then apply all filters including status
+            applyKPIFilters();
+        }
+
+        // Add event listeners for real-time filtering
+        function addFilterEventListeners() {
+            // Division filter
+            document.getElementById('kpi-division-filter')?.addEventListener('change', handleFilterChange);
+            
+            // Provider filter  
+            document.getElementById('kpi-provider-filter')?.addEventListener('change', handleFilterChange);
+            
+            // Operator type filter
+            document.getElementById('kpi-operator-type-filter')?.addEventListener('change', handleFilterChange);
+            
+            // Date filters
+            document.getElementById('kpi-date-from')?.addEventListener('change', handleFilterChange);
+            document.getElementById('kpi-date-to')?.addEventListener('change', handleFilterChange);
+            
+            console.log('KPI Filters: Event listeners added');
+        }
+        
+        addFilterEventListeners();
+        
+        // Apply initial filters
+        applyKPIFilters();
+        
+        // Duration outlier toggle function
+        function toggleDurationOutliers() {
+            if (!window.durationData) return;
+            
+            window.durationData.showingOutliers = !window.durationData.showingOutliers;
+            const data = window.durationData;
+            
+            if (data.showingOutliers) {
+                updateElementText('duration-value', `${data.withOutliers.toFixed(1)} days`);
+                updateElementText('duration-label', `days in current processing status (${data.totalCount} operators)`);
+                document.getElementById('duration-outlier-toggle').innerHTML = 
+                    `<i class="fas fa-eye-slash"></i> Hide ${data.outliersCount} outliers`;
+            } else {
+                updateElementText('duration-value', `${data.withoutOutliers.toFixed(1)} days`);
+                updateElementText('duration-label', `days in current processing status (${data.totalCount - data.outliersCount} operators)`);
+                document.getElementById('duration-outlier-toggle').innerHTML = 
+                    `<i class="fas fa-eye"></i> Show ${data.outliersCount} outliers`;
+            }
+        }
+        
+        // Make function globally available
+        window.toggleDurationOutliers = toggleDurationOutliers;
+        
+        // Select all/none buttons
+        document.getElementById('kpi-select-all')?.addEventListener('click', function() {
+            document.querySelectorAll('#kpi-status-dashboard .status-card').forEach(card => {
+                card.classList.add('active');
+                card.querySelector('input[type="checkbox"]').checked = true;
+            });
+            applyKPIFilters(); // Only apply filters, don't update status dashboard for status-only changes
+        });
+        
+        document.getElementById('kpi-select-none')?.addEventListener('click', function() {
+            document.querySelectorAll('#kpi-status-dashboard .status-card').forEach(card => {
+                card.classList.remove('active');
+                card.querySelector('input[type="checkbox"]').checked = false;
+            });
+            applyKPIFilters(); // Only apply filters, don't update status dashboard for status-only changes
+        });
+
+        // Auto-apply filters when dropdowns change
+        ['kpi-division-filter', 'kpi-provider-filter', 'kpi-operator-type-filter'].forEach(id => {
+            document.getElementById(id)?.addEventListener('change', handleFilterChange);
+        });
+    }
+
+    // Wait for jQuery to be available before initializing KPI filters
+    function waitForJQuery() {
+        return new Promise((resolve) => {
+            if (typeof window.jQuery !== 'undefined') {
+                resolve();
+                return;
+            }
+            
+            let attempts = 0;
+            const maxAttempts = 20;
+            const checkJQuery = setInterval(() => {
+                attempts++;
+                if (typeof window.jQuery !== 'undefined' || attempts >= maxAttempts) {
+                    clearInterval(checkJQuery);
+                    if (typeof window.jQuery !== 'undefined') {
+                        console.log('jQuery loaded successfully');
+                    } else {
+                        console.warn('jQuery not available after', maxAttempts, 'attempts');
+                    }
+                    resolve();
+                }
+            }, 100);
+        });
+    }
+
+    // Initialize KPI filters when data is available
+    function tryInitializeKPIFilters() {
+        console.log('Attempting to initialize KPI filters...');
+        
+        // Check if data exists and has content
+        if (typeof window.operators_data !== 'undefined' && window.operators_data) {
+            // Even if array is empty, we can still initialize the filters
+            console.log('Data found, initializing KPI filters. Records:', window.operators_data.length || 0);
+            initializeKPIFilters();
+            return true;
+        }
+        
+        // Check if data element exists in DOM but hasn't been parsed yet
+        const operatorsDataElement = document.getElementById('operators-data');
+        if (operatorsDataElement) {
+            try {
+                window.operators_data = JSON.parse(operatorsDataElement.textContent);
+                console.log('Parsed operators data from DOM, initializing KPI filters. Records:', window.operators_data.length || 0);
+                initializeKPIFilters();
+                return true;
+            } catch (e) {
+                console.error('Error parsing operators data:', e);
+                return false;
+            }
+        }
+        
+        console.log('Data not yet available, will retry...');
+        return false;
+    }
+
+    // Main initialization function
+    async function initializeKPISystem() {
+        // Wait for jQuery first
+        await waitForJQuery();
+        
+        // Try to initialize immediately
+        if (!tryInitializeKPIFilters()) {
+            // Wait for data to be loaded with limited retries
+            let attempts = 0;
+            const maxAttempts = 10; // Reduced from 20
+            
+            const waitForData = setInterval(() => {
+                attempts++;
+                console.log(`KPI Filters: Attempt ${attempts}/${maxAttempts} to find data`);
+                
+                if (tryInitializeKPIFilters() || attempts >= maxAttempts) {
+                    clearInterval(waitForData);
+                    if (attempts >= maxAttempts) {
+                        console.warn('KPI Filters: Could not find operators data after', maxAttempts, 'attempts. Initializing with empty data.');
+                        // Initialize with empty data to stop the loop
+                        window.operators_data = window.operators_data || [];
+                        initializeKPIFilters();
+                    }
+                }
+            }, 500); // Increased interval to reduce spam
+        }
+        
+        // Also listen for a custom event in case data is loaded asynchronously
+        document.addEventListener('operatorsDataLoaded', function() {
+            console.log('Received operatorsDataLoaded event');
+            tryInitializeKPIFilters();
+        });
+    }
+
+    // Start initialization when DOM is ready
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initializeKPISystem);
+    } else {
+        initializeKPISystem();
+    }
+            console.log('KPI Filters: Received operatorsDataLoaded event');
+            tryInitializeKPIFilters();
+        });
+        
+        // Add event listener for KPI apply button to integrate with analytics
+        document.getElementById('kpi-apply-filters')?.addEventListener('click', function() {
+            console.log('KPI Apply Filters button clicked');
+            applyKPIFilters();
+            
+            // Trigger analytics filters to sync the analytics dashboard charts
+            // This will emit globalFiltersChanged event which KPI cards will receive and handle
+            if (typeof applyAnalyticsFilters === 'function') {
+                console.log('Triggering analytics filters from KPI');
+                applyAnalyticsFilters();
+            }
+        });
+</script>

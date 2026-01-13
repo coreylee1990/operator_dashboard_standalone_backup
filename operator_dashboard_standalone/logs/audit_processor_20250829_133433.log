@@ -1,0 +1,307 @@
+2025-08-29 13:34:33,647 - audit_processor - INFO - Starting audit processing workflow...
+2025-08-29 13:34:33,647 - audit_processor - INFO - Python version: 3.13.3 (tags/v3.13.3:6280bb5, Apr  8 2025, 14:47:33) [MSC v.1943 64 bit (AMD64)]
+2025-08-29 13:34:33,647 - audit_processor - INFO - Running on: nt platform
+2025-08-29 13:34:33,647 - audit_processor - INFO - Current directory: C:\Users\PC\Desktop\Projects\operator_dashboard_standalone
+2025-08-29 13:34:33,648 - audit_processor - INFO - Script location: C:\Users\PC\Desktop\Projects\operator_dashboard_standalone
+2025-08-29 13:34:33,648 - audit_processor - INFO - STEP 1: Copy and rename files
+2025-08-29 13:34:33,649 - audit_processor - INFO - Clearing downloads directories...
+2025-08-29 13:34:33,960 - audit_processor - INFO - Cleared 10 files from C:\Users\PC\Desktop\Projects\operator_dashboard_standalone\downloads\operator
+2025-08-29 13:34:34,261 - audit_processor - INFO - Cleared 10 files from C:\Users\PC\Desktop\Projects\operator_dashboard_standalone\downloads\vehicle
+2025-08-29 13:34:34,262 - audit_processor - INFO - Processing operator files...
+2025-08-29 13:34:34,268 - audit_processor - DEBUG - Copied C:\Users\PC\Desktop\Projects\operator_dashboard_standalone\Files\raw_files\Operators\ExportTemplate.xlsx to C:\Users\PC\Desktop\Projects\operator_dashboard_standalone\downloads\operator\IL.xlsx
+2025-08-29 13:34:34,270 - audit_processor - DEBUG - Copied C:\Users\PC\Desktop\Projects\operator_dashboard_standalone\Files\raw_files\Operators\ExportTemplate (1).xlsx to C:\Users\PC\Desktop\Projects\operator_dashboard_standalone\downloads\operator\TX.xlsx
+2025-08-29 13:34:34,274 - audit_processor - DEBUG - Copied C:\Users\PC\Desktop\Projects\operator_dashboard_standalone\Files\raw_files\Operators\ExportTemplate (2).xlsx to C:\Users\PC\Desktop\Projects\operator_dashboard_standalone\downloads\operator\CA.xlsx
+2025-08-29 13:34:34,277 - audit_processor - DEBUG - Copied C:\Users\PC\Desktop\Projects\operator_dashboard_standalone\Files\raw_files\Operators\ExportTemplate (3).xlsx to C:\Users\PC\Desktop\Projects\operator_dashboard_standalone\downloads\operator\FL.xlsx
+2025-08-29 13:34:34,280 - audit_processor - DEBUG - Copied C:\Users\PC\Desktop\Projects\operator_dashboard_standalone\Files\raw_files\Operators\ExportTemplate (4).xlsx to C:\Users\PC\Desktop\Projects\operator_dashboard_standalone\downloads\operator\MI.xlsx
+2025-08-29 13:34:34,283 - audit_processor - DEBUG - Copied C:\Users\PC\Desktop\Projects\operator_dashboard_standalone\Files\raw_files\Operators\ExportTemplate (5).xlsx to C:\Users\PC\Desktop\Projects\operator_dashboard_standalone\downloads\operator\OH.xlsx
+2025-08-29 13:34:34,285 - audit_processor - DEBUG - Copied C:\Users\PC\Desktop\Projects\operator_dashboard_standalone\Files\raw_files\Operators\ExportTemplate (6).xlsx to C:\Users\PC\Desktop\Projects\operator_dashboard_standalone\downloads\operator\OR.xlsx
+2025-08-29 13:34:34,287 - audit_processor - DEBUG - Copied C:\Users\PC\Desktop\Projects\operator_dashboard_standalone\Files\raw_files\Operators\ExportTemplate (7).xlsx to C:\Users\PC\Desktop\Projects\operator_dashboard_standalone\downloads\operator\GA.xlsx
+2025-08-29 13:34:34,291 - audit_processor - DEBUG - Copied C:\Users\PC\Desktop\Projects\operator_dashboard_standalone\Files\raw_files\Operators\ExportTemplate (8).xlsx to C:\Users\PC\Desktop\Projects\operator_dashboard_standalone\downloads\operator\PA.xlsx
+2025-08-29 13:34:34,293 - audit_processor - DEBUG - Copied C:\Users\PC\Desktop\Projects\operator_dashboard_standalone\Files\raw_files\Operators\ExportTemplate (9).xlsx to C:\Users\PC\Desktop\Projects\operator_dashboard_standalone\downloads\operator\AutoSync-CHI.xlsx
+2025-08-29 13:34:34,293 - audit_processor - INFO - Copied 10 operator files
+2025-08-29 13:34:34,293 - audit_processor - INFO - Processing vehicle files...
+2025-08-29 13:34:34,295 - audit_processor - DEBUG - Copied C:\Users\PC\Desktop\Projects\operator_dashboard_standalone\Files\raw_files\Vehicles\ExportTemplateFleet.xlsx to C:\Users\PC\Desktop\Projects\operator_dashboard_standalone\downloads\vehicle\IL.xlsx
+2025-08-29 13:34:34,297 - audit_processor - DEBUG - Copied C:\Users\PC\Desktop\Projects\operator_dashboard_standalone\Files\raw_files\Vehicles\ExportTemplateFleet (1).xlsx to C:\Users\PC\Desktop\Projects\operator_dashboard_standalone\downloads\vehicle\TX.xlsx
+2025-08-29 13:34:34,300 - audit_processor - DEBUG - Copied C:\Users\PC\Desktop\Projects\operator_dashboard_standalone\Files\raw_files\Vehicles\ExportTemplateFleet (2).xlsx to C:\Users\PC\Desktop\Projects\operator_dashboard_standalone\downloads\vehicle\CA.xlsx
+2025-08-29 13:34:34,302 - audit_processor - DEBUG - Copied C:\Users\PC\Desktop\Projects\operator_dashboard_standalone\Files\raw_files\Vehicles\ExportTemplateFleet (3).xlsx to C:\Users\PC\Desktop\Projects\operator_dashboard_standalone\downloads\vehicle\FL.xlsx
+2025-08-29 13:34:34,304 - audit_processor - DEBUG - Copied C:\Users\PC\Desktop\Projects\operator_dashboard_standalone\Files\raw_files\Vehicles\ExportTemplateFleet (4).xlsx to C:\Users\PC\Desktop\Projects\operator_dashboard_standalone\downloads\vehicle\MI.xlsx
+2025-08-29 13:34:34,307 - audit_processor - DEBUG - Copied C:\Users\PC\Desktop\Projects\operator_dashboard_standalone\Files\raw_files\Vehicles\ExportTemplateFleet (5).xlsx to C:\Users\PC\Desktop\Projects\operator_dashboard_standalone\downloads\vehicle\OH.xlsx
+2025-08-29 13:34:34,309 - audit_processor - DEBUG - Copied C:\Users\PC\Desktop\Projects\operator_dashboard_standalone\Files\raw_files\Vehicles\ExportTemplateFleet (6).xlsx to C:\Users\PC\Desktop\Projects\operator_dashboard_standalone\downloads\vehicle\OR.xlsx
+2025-08-29 13:34:34,310 - audit_processor - DEBUG - Copied C:\Users\PC\Desktop\Projects\operator_dashboard_standalone\Files\raw_files\Vehicles\ExportTemplateFleet (7).xlsx to C:\Users\PC\Desktop\Projects\operator_dashboard_standalone\downloads\vehicle\GA.xlsx
+2025-08-29 13:34:34,312 - audit_processor - DEBUG - Copied C:\Users\PC\Desktop\Projects\operator_dashboard_standalone\Files\raw_files\Vehicles\ExportTemplateFleet (8).xlsx to C:\Users\PC\Desktop\Projects\operator_dashboard_standalone\downloads\vehicle\PA.xlsx
+2025-08-29 13:34:34,315 - audit_processor - DEBUG - Copied C:\Users\PC\Desktop\Projects\operator_dashboard_standalone\Files\raw_files\Vehicles\ExportTemplateFleet (9).xlsx to C:\Users\PC\Desktop\Projects\operator_dashboard_standalone\downloads\vehicle\AutoSync-CHI.xlsx
+2025-08-29 13:34:34,316 - audit_processor - INFO - Copied 10 vehicle files
+2025-08-29 13:34:34,316 - audit_processor - INFO - STEP 2: Update daily audits
+2025-08-29 13:34:34,316 - audit_processor - INFO - Creating operator daily audit file...
+2025-08-29 13:34:34,316 - audit_processor - INFO - Creating combined Excel file: C:\Users\PC\Desktop\Projects\operator_dashboard_standalone\Files\DailyAudits\OperatorDailyAudits\OperatorCertifications_20250829.xlsx
+2025-08-29 13:34:34,319 - audit_processor - INFO - Found 10 operator files to process
+2025-08-29 13:34:34,323 - audit_processor - DEBUG - Processing operator file for division: AutoSync-CHI
+2025-08-29 13:34:34,336 - audit_processor - DEBUG - Read 0 rows from C:\Users\PC\Desktop\Projects\operator_dashboard_standalone\downloads\operator\AutoSync-CHI.xlsx
+2025-08-29 13:34:34,336 - audit_processor - DEBUG - Found additional columns: Defensive_Driving, Drivers_License, Driver's_License_BACKSIDE, Social_Security_Card
+2025-08-29 13:34:34,337 - audit_processor - DEBUG - Filtered from 24 columns to 7 columns
+2025-08-29 13:34:34,337 - audit_processor - WARNING - Skipping empty DataFrame for AutoSync-CHI
+2025-08-29 13:34:34,337 - audit_processor - DEBUG - Processing operator file for division: CA
+2025-08-29 13:34:34,356 - audit_processor - DEBUG - Read 46 rows from C:\Users\PC\Desktop\Projects\operator_dashboard_standalone\downloads\operator\CA.xlsx
+2025-08-29 13:34:34,356 - audit_processor - DEBUG - Found additional columns: Defensive_Driving, Drivers_License, Driver's_License_BACKSIDE, Social_Security_Card, CTAA_Passenger_Assistance
+2025-08-29 13:34:34,357 - audit_processor - DEBUG - Filtered from 28 columns to 8 columns
+2025-08-29 13:34:34,358 - audit_processor - DEBUG - Created sheet for division: CA
+2025-08-29 13:34:34,359 - audit_processor - DEBUG - Added 47 rows to sheet CA
+2025-08-29 13:34:34,362 - audit_processor - DEBUG - Found 5 unique OperatorStatus values for CA
+2025-08-29 13:34:34,363 - audit_processor - DEBUG - Found 17 unique Provider values for CA
+2025-08-29 13:34:34,363 - audit_processor - INFO - Added sheet for CA with 46 rows
+2025-08-29 13:34:34,363 - audit_processor - DEBUG - Processing operator file for division: FL
+2025-08-29 13:34:34,392 - audit_processor - DEBUG - Read 103 rows from C:\Users\PC\Desktop\Projects\operator_dashboard_standalone\downloads\operator\FL.xlsx
+2025-08-29 13:34:34,392 - audit_processor - DEBUG - Found additional columns: Defensive_Driving, Drivers_License, Driver's_License_BACKSIDE, Social_Security_Card, CTAA_Passenger_Assistance
+2025-08-29 13:34:34,392 - audit_processor - DEBUG - Filtered from 32 columns to 8 columns
+2025-08-29 13:34:34,392 - audit_processor - DEBUG - Created sheet for division: FL
+2025-08-29 13:34:34,394 - audit_processor - DEBUG - Added 104 rows to sheet FL
+2025-08-29 13:34:34,395 - audit_processor - DEBUG - Found 8 unique OperatorStatus values for FL
+2025-08-29 13:34:34,395 - audit_processor - DEBUG - Found 26 unique Provider values for FL
+2025-08-29 13:34:34,396 - audit_processor - INFO - Added sheet for FL with 103 rows
+2025-08-29 13:34:34,421 - audit_processor - DEBUG - Processing operator file for division: GA
+2025-08-29 13:34:34,446 - audit_processor - DEBUG - Read 113 rows from C:\Users\PC\Desktop\Projects\operator_dashboard_standalone\downloads\operator\GA.xlsx
+2025-08-29 13:34:34,447 - audit_processor - DEBUG - Found additional columns: Defensive_Driving, Drivers_License, Social_Security_Card, CTAA_Passenger_Assistance
+2025-08-29 13:34:34,447 - audit_processor - DEBUG - Filtered from 31 columns to 7 columns
+2025-08-29 13:34:34,447 - audit_processor - DEBUG - Created sheet for division: GA
+2025-08-29 13:34:34,449 - audit_processor - DEBUG - Added 114 rows to sheet GA
+2025-08-29 13:34:34,449 - audit_processor - DEBUG - Found 10 unique OperatorStatus values for GA
+2025-08-29 13:34:34,450 - audit_processor - DEBUG - Found 23 unique Provider values for GA
+2025-08-29 13:34:34,450 - audit_processor - INFO - Added sheet for GA with 113 rows
+2025-08-29 13:34:34,450 - audit_processor - DEBUG - Processing operator file for division: IL
+2025-08-29 13:34:34,461 - audit_processor - DEBUG - Read 35 rows from C:\Users\PC\Desktop\Projects\operator_dashboard_standalone\downloads\operator\IL.xlsx
+2025-08-29 13:34:34,461 - audit_processor - DEBUG - Found additional columns: Defensive_Driving, Drivers_License, Driver's_License_BACKSIDE, Social_Security_Card, CTAA_Passenger_Assistance
+2025-08-29 13:34:34,462 - audit_processor - DEBUG - Filtered from 25 columns to 8 columns
+2025-08-29 13:34:34,462 - audit_processor - DEBUG - Created sheet for division: IL
+2025-08-29 13:34:34,463 - audit_processor - DEBUG - Added 36 rows to sheet IL
+2025-08-29 13:34:34,463 - audit_processor - DEBUG - Found 6 unique OperatorStatus values for IL
+2025-08-29 13:34:34,464 - audit_processor - DEBUG - Found 8 unique Provider values for IL
+2025-08-29 13:34:34,464 - audit_processor - INFO - Added sheet for IL with 35 rows
+2025-08-29 13:34:34,464 - audit_processor - DEBUG - Processing operator file for division: MI
+2025-08-29 13:34:34,492 - audit_processor - DEBUG - Read 118 rows from C:\Users\PC\Desktop\Projects\operator_dashboard_standalone\downloads\operator\MI.xlsx
+2025-08-29 13:34:34,492 - audit_processor - DEBUG - Found additional columns: Defensive_Driving_, DRIVERS_LICENSE_w_CHAUF_ENDORSE, Driver's_License_BACKSIDE_, SOCIAL_SECURITY_CARD, CTAA_PASSENGER_ASSISTANCE
+2025-08-29 13:34:34,492 - audit_processor - DEBUG - Filtered from 29 columns to 8 columns
+2025-08-29 13:34:34,492 - audit_processor - DEBUG - Created sheet for division: MI
+2025-08-29 13:34:34,494 - audit_processor - DEBUG - Added 119 rows to sheet MI
+2025-08-29 13:34:34,495 - audit_processor - DEBUG - Found 12 unique OperatorStatus values for MI
+2025-08-29 13:34:34,496 - audit_processor - DEBUG - Found 14 unique Provider values for MI
+2025-08-29 13:34:34,496 - audit_processor - INFO - Added sheet for MI with 118 rows
+2025-08-29 13:34:34,496 - audit_processor - DEBUG - Processing operator file for division: OH
+2025-08-29 13:34:34,511 - audit_processor - DEBUG - Read 41 rows from C:\Users\PC\Desktop\Projects\operator_dashboard_standalone\downloads\operator\OH.xlsx
+2025-08-29 13:34:34,511 - audit_processor - DEBUG - Found additional columns: Defensive_Driving, Drivers_License, Driver's_License_BACKSIDE_, Social_Security_Card, CTAA_Passenger_Assistance
+2025-08-29 13:34:34,511 - audit_processor - DEBUG - Filtered from 29 columns to 8 columns
+2025-08-29 13:34:34,511 - audit_processor - DEBUG - Created sheet for division: OH
+2025-08-29 13:34:34,513 - audit_processor - DEBUG - Added 42 rows to sheet OH
+2025-08-29 13:34:34,513 - audit_processor - DEBUG - Found 10 unique OperatorStatus values for OH
+2025-08-29 13:34:34,513 - audit_processor - DEBUG - Found 19 unique Provider values for OH
+2025-08-29 13:34:34,514 - audit_processor - INFO - Added sheet for OH with 41 rows
+2025-08-29 13:34:34,514 - audit_processor - DEBUG - Processing operator file for division: OR
+2025-08-29 13:34:34,536 - audit_processor - DEBUG - Read 58 rows from C:\Users\PC\Desktop\Projects\operator_dashboard_standalone\downloads\operator\OR.xlsx
+2025-08-29 13:34:34,536 - audit_processor - DEBUG - Found additional columns: Defensive_Driving_, Driver's_License_BACKSIDE, Social_Security_Card, CTAA_Passenger_Assistance
+2025-08-29 13:34:34,536 - audit_processor - DEBUG - Filtered from 36 columns to 7 columns
+2025-08-29 13:34:34,537 - audit_processor - DEBUG - Created sheet for division: OR
+2025-08-29 13:34:34,538 - audit_processor - DEBUG - Added 59 rows to sheet OR
+2025-08-29 13:34:34,539 - audit_processor - DEBUG - Found 6 unique OperatorStatus values for OR
+2025-08-29 13:34:34,539 - audit_processor - DEBUG - Found 21 unique Provider values for OR
+2025-08-29 13:34:34,539 - audit_processor - INFO - Added sheet for OR with 58 rows
+2025-08-29 13:34:34,539 - audit_processor - DEBUG - Processing operator file for division: PA
+2025-08-29 13:34:34,572 - audit_processor - DEBUG - Read 162 rows from C:\Users\PC\Desktop\Projects\operator_dashboard_standalone\downloads\operator\PA.xlsx
+2025-08-29 13:34:34,572 - audit_processor - DEBUG - Found additional columns: Defensive_Driving, Drivers_License, Driver's_License_BACKSIDE, Social_Security_Card, CTAA_Passenger_Assistance
+2025-08-29 13:34:34,572 - audit_processor - DEBUG - Filtered from 26 columns to 8 columns
+2025-08-29 13:34:34,573 - audit_processor - DEBUG - Created sheet for division: PA
+2025-08-29 13:34:34,575 - audit_processor - DEBUG - Added 163 rows to sheet PA
+2025-08-29 13:34:34,576 - audit_processor - DEBUG - Found 8 unique OperatorStatus values for PA
+2025-08-29 13:34:34,577 - audit_processor - DEBUG - Found 20 unique Provider values for PA
+2025-08-29 13:34:34,577 - audit_processor - INFO - Added sheet for PA with 162 rows
+2025-08-29 13:34:34,577 - audit_processor - DEBUG - Processing operator file for division: TX
+2025-08-29 13:34:34,648 - audit_processor - DEBUG - Read 363 rows from C:\Users\PC\Desktop\Projects\operator_dashboard_standalone\downloads\operator\TX.xlsx
+2025-08-29 13:34:34,648 - audit_processor - DEBUG - Found additional columns: Defensive_Driving, Drivers_License, Driver's_License_BACKSIDE, Social_Security_Card, CTAA_Passenger_Assistance
+2025-08-29 13:34:34,648 - audit_processor - DEBUG - Filtered from 29 columns to 8 columns
+2025-08-29 13:34:34,649 - audit_processor - DEBUG - Created sheet for division: TX
+2025-08-29 13:34:34,655 - audit_processor - DEBUG - Added 364 rows to sheet TX
+2025-08-29 13:34:34,657 - audit_processor - DEBUG - Found 12 unique OperatorStatus values for TX
+2025-08-29 13:34:34,657 - audit_processor - DEBUG - Found 43 unique Provider values for TX
+2025-08-29 13:34:34,657 - audit_processor - INFO - Added sheet for TX with 363 rows
+2025-08-29 13:34:34,657 - audit_processor - INFO - Creating summary sheet...
+2025-08-29 13:34:34,869 - audit_processor - INFO - Saved workbook to C:\Users\PC\Desktop\Projects\operator_dashboard_standalone\Files\DailyAudits\OperatorDailyAudits\OperatorCertifications_20250829.xlsx with 9 division sheets
+2025-08-29 13:34:34,869 - audit_processor - INFO - Creating vehicle daily audit file...
+2025-08-29 13:34:34,869 - audit_processor - INFO - Creating combined Excel file: C:\Users\PC\Desktop\Projects\operator_dashboard_standalone\Files\DailyAudits\VehicleDailyAudits\VehicleCertifications_20250829.xlsx
+2025-08-29 13:34:34,870 - audit_processor - INFO - Found 10 vehicle files to process
+2025-08-29 13:34:34,870 - audit_processor - DEBUG - Processing vehicle file for division: AutoSync-CHI
+2025-08-29 13:34:34,874 - audit_processor - DEBUG - Read 0 rows from C:\Users\PC\Desktop\Projects\operator_dashboard_standalone\downloads\vehicle\AutoSync-CHI.xlsx
+2025-08-29 13:34:34,874 - audit_processor - DEBUG - Found additional columns: Vehicle_Lease_Inspection, WAV_Vehicle_Modification_Quality_Assurance
+2025-08-29 13:34:34,874 - audit_processor - DEBUG - Filtered from 7 columns to 7 columns
+2025-08-29 13:34:34,874 - audit_processor - WARNING - Skipping empty DataFrame for AutoSync-CHI
+2025-08-29 13:34:34,875 - audit_processor - DEBUG - Processing vehicle file for division: CA
+2025-08-29 13:34:34,881 - audit_processor - DEBUG - Read 37 rows from C:\Users\PC\Desktop\Projects\operator_dashboard_standalone\downloads\vehicle\CA.xlsx
+2025-08-29 13:34:34,881 - audit_processor - DEBUG - Found additional columns: Vehicle_Lease_Inspection
+2025-08-29 13:34:34,881 - audit_processor - DEBUG - Filtered from 7 columns to 6 columns
+2025-08-29 13:34:34,882 - audit_processor - DEBUG - Created sheet for division: CA
+2025-08-29 13:34:34,883 - audit_processor - DEBUG - Added 38 rows to sheet CA
+2025-08-29 13:34:34,883 - audit_processor - DEBUG - Found 7 unique FleetStatus values for CA
+2025-08-29 13:34:34,883 - audit_processor - DEBUG - Found 16 unique Provider values for CA
+2025-08-29 13:34:34,883 - audit_processor - INFO - Added sheet for CA with 37 rows
+2025-08-29 13:34:34,883 - audit_processor - DEBUG - Processing vehicle file for division: FL
+2025-08-29 13:34:34,890 - audit_processor - DEBUG - Read 38 rows from C:\Users\PC\Desktop\Projects\operator_dashboard_standalone\downloads\vehicle\FL.xlsx
+2025-08-29 13:34:34,890 - audit_processor - WARNING - Missing common columns: Annual_Insurance_Card
+2025-08-29 13:34:34,891 - audit_processor - DEBUG - Found additional columns: Vehicle_Lease_Inspection
+2025-08-29 13:34:34,891 - audit_processor - DEBUG - Filtered from 7 columns to 5 columns
+2025-08-29 13:34:34,891 - audit_processor - DEBUG - Created sheet for division: FL
+2025-08-29 13:34:34,892 - audit_processor - DEBUG - Added 39 rows to sheet FL
+2025-08-29 13:34:34,892 - audit_processor - DEBUG - Found 4 unique FleetStatus values for FL
+2025-08-29 13:34:34,893 - audit_processor - DEBUG - Found 24 unique Provider values for FL
+2025-08-29 13:34:34,893 - audit_processor - INFO - Added sheet for FL with 38 rows
+2025-08-29 13:34:34,893 - audit_processor - DEBUG - Processing vehicle file for division: GA
+2025-08-29 13:34:34,900 - audit_processor - DEBUG - Read 42 rows from C:\Users\PC\Desktop\Projects\operator_dashboard_standalone\downloads\vehicle\GA.xlsx
+2025-08-29 13:34:34,900 - audit_processor - DEBUG - Found additional columns: Vehicle_Lease_Inspection, Annual_Emissions_Test
+2025-08-29 13:34:34,901 - audit_processor - DEBUG - Filtered from 8 columns to 7 columns
+2025-08-29 13:34:34,901 - audit_processor - DEBUG - Created sheet for division: GA
+2025-08-29 13:34:34,902 - audit_processor - DEBUG - Added 43 rows to sheet GA
+2025-08-29 13:34:34,903 - audit_processor - DEBUG - Found 6 unique FleetStatus values for GA
+2025-08-29 13:34:34,903 - audit_processor - DEBUG - Found 19 unique Provider values for GA
+2025-08-29 13:34:34,903 - audit_processor - INFO - Added sheet for GA with 42 rows
+2025-08-29 13:34:34,903 - audit_processor - DEBUG - Processing vehicle file for division: IL
+2025-08-29 13:34:34,908 - audit_processor - DEBUG - Read 10 rows from C:\Users\PC\Desktop\Projects\operator_dashboard_standalone\downloads\vehicle\IL.xlsx
+2025-08-29 13:34:34,908 - audit_processor - DEBUG - Found additional columns: Vehicle_Lease_Inspection, WAV_Vehicle_Modification_Quality_Assurance
+2025-08-29 13:34:34,908 - audit_processor - DEBUG - Filtered from 8 columns to 7 columns
+2025-08-29 13:34:34,908 - audit_processor - DEBUG - Created sheet for division: IL
+2025-08-29 13:34:34,909 - audit_processor - DEBUG - Added 11 rows to sheet IL
+2025-08-29 13:34:34,910 - audit_processor - DEBUG - Found 4 unique FleetStatus values for IL
+2025-08-29 13:34:34,910 - audit_processor - DEBUG - Found 4 unique Provider values for IL
+2025-08-29 13:34:34,910 - audit_processor - INFO - Added sheet for IL with 10 rows
+2025-08-29 13:34:34,910 - audit_processor - DEBUG - Processing vehicle file for division: MI
+2025-08-29 13:34:34,920 - audit_processor - DEBUG - Read 30 rows from C:\Users\PC\Desktop\Projects\operator_dashboard_standalone\downloads\vehicle\MI.xlsx
+2025-08-29 13:34:34,920 - audit_processor - DEBUG - Found additional columns: Vehicle_Lease_Inspection_
+2025-08-29 13:34:34,921 - audit_processor - DEBUG - Filtered from 7 columns to 6 columns
+2025-08-29 13:34:34,921 - audit_processor - DEBUG - Created sheet for division: MI
+2025-08-29 13:34:34,922 - audit_processor - DEBUG - Added 31 rows to sheet MI
+2025-08-29 13:34:34,923 - audit_processor - DEBUG - Found 5 unique FleetStatus values for MI
+2025-08-29 13:34:34,923 - audit_processor - DEBUG - Found 12 unique Provider values for MI
+2025-08-29 13:34:34,923 - audit_processor - INFO - Added sheet for MI with 30 rows
+2025-08-29 13:34:34,924 - audit_processor - DEBUG - Processing vehicle file for division: OH
+2025-08-29 13:34:34,931 - audit_processor - DEBUG - Read 31 rows from C:\Users\PC\Desktop\Projects\operator_dashboard_standalone\downloads\vehicle\OH.xlsx
+2025-08-29 13:34:34,932 - audit_processor - DEBUG - Filtered from 7 columns to 5 columns
+2025-08-29 13:34:34,932 - audit_processor - DEBUG - Created sheet for division: OH
+2025-08-29 13:34:34,933 - audit_processor - DEBUG - Added 32 rows to sheet OH
+2025-08-29 13:34:34,934 - audit_processor - DEBUG - Found 4 unique FleetStatus values for OH
+2025-08-29 13:34:34,934 - audit_processor - DEBUG - Found 21 unique Provider values for OH
+2025-08-29 13:34:34,934 - audit_processor - INFO - Added sheet for OH with 31 rows
+2025-08-29 13:34:34,934 - audit_processor - DEBUG - Processing vehicle file for division: OR
+2025-08-29 13:34:34,945 - audit_processor - DEBUG - Read 18 rows from C:\Users\PC\Desktop\Projects\operator_dashboard_standalone\downloads\vehicle\OR.xlsx
+2025-08-29 13:34:34,946 - audit_processor - DEBUG - Found additional columns: Vehicle_Lease_Inspection
+2025-08-29 13:34:34,946 - audit_processor - DEBUG - Filtered from 7 columns to 6 columns
+2025-08-29 13:34:34,946 - audit_processor - DEBUG - Created sheet for division: OR
+2025-08-29 13:34:34,947 - audit_processor - DEBUG - Added 19 rows to sheet OR
+2025-08-29 13:34:34,948 - audit_processor - DEBUG - Found 4 unique FleetStatus values for OR
+2025-08-29 13:34:34,948 - audit_processor - DEBUG - Found 15 unique Provider values for OR
+2025-08-29 13:34:34,948 - audit_processor - INFO - Added sheet for OR with 18 rows
+2025-08-29 13:34:34,948 - audit_processor - DEBUG - Processing vehicle file for division: PA
+2025-08-29 13:34:34,957 - audit_processor - DEBUG - Read 45 rows from C:\Users\PC\Desktop\Projects\operator_dashboard_standalone\downloads\vehicle\PA.xlsx
+2025-08-29 13:34:34,957 - audit_processor - DEBUG - Found additional columns: Vehicle_Lease_Inspection, WAV_Vehicle_Modification_Quality_Assurance
+2025-08-29 13:34:34,958 - audit_processor - DEBUG - Filtered from 8 columns to 7 columns
+2025-08-29 13:34:34,958 - audit_processor - DEBUG - Created sheet for division: PA
+2025-08-29 13:34:34,959 - audit_processor - DEBUG - Added 46 rows to sheet PA
+2025-08-29 13:34:34,960 - audit_processor - DEBUG - Found 3 unique FleetStatus values for PA
+2025-08-29 13:34:34,960 - audit_processor - DEBUG - Found 16 unique Provider values for PA
+2025-08-29 13:34:34,960 - audit_processor - INFO - Added sheet for PA with 45 rows
+2025-08-29 13:34:34,960 - audit_processor - DEBUG - Processing vehicle file for division: TX
+2025-08-29 13:34:34,970 - audit_processor - DEBUG - Read 78 rows from C:\Users\PC\Desktop\Projects\operator_dashboard_standalone\downloads\vehicle\TX.xlsx
+2025-08-29 13:34:34,970 - audit_processor - DEBUG - Found additional columns: Vehicle_Lease_Inspection, Vehicle_State_Safety_Inspection
+2025-08-29 13:34:34,971 - audit_processor - DEBUG - Filtered from 8 columns to 7 columns
+2025-08-29 13:34:34,971 - audit_processor - DEBUG - Created sheet for division: TX
+2025-08-29 13:34:34,972 - audit_processor - DEBUG - Added 79 rows to sheet TX
+2025-08-29 13:34:34,973 - audit_processor - DEBUG - Found 4 unique FleetStatus values for TX
+2025-08-29 13:34:34,973 - audit_processor - DEBUG - Found 29 unique Provider values for TX
+2025-08-29 13:34:34,973 - audit_processor - INFO - Added sheet for TX with 78 rows
+2025-08-29 13:34:34,973 - audit_processor - INFO - Creating summary sheet...
+2025-08-29 13:34:35,176 - audit_processor - INFO - Saved workbook to C:\Users\PC\Desktop\Projects\operator_dashboard_standalone\Files\DailyAudits\VehicleDailyAudits\VehicleCertifications_20250829.xlsx with 9 division sheets
+2025-08-29 13:34:35,176 - audit_processor - INFO - Converting .xlsm files to .xlsx...
+2025-08-29 13:34:35,177 - audit_processor - INFO - Converted 0 operator and 0 vehicle XLSM files to XLSX
+2025-08-29 13:34:35,177 - audit_processor - INFO - STEP 3: Create CSV files
+2025-08-29 13:34:35,177 - audit_processor - INFO - Creating operator CSV file...
+2025-08-29 13:34:35,181 - audit_processor - DEBUG - Read 0 rows from C:\Users\PC\Desktop\Projects\operator_dashboard_standalone\downloads\operator\AutoSync-CHI.xlsx
+2025-08-29 13:34:35,182 - audit_processor - DEBUG - Added 0 operator rows for division AutoSync-CHI
+2025-08-29 13:34:35,195 - audit_processor - DEBUG - Read 46 rows from C:\Users\PC\Desktop\Projects\operator_dashboard_standalone\downloads\operator\CA.xlsx
+2025-08-29 13:34:35,199 - audit_processor - DEBUG - Added 46 operator rows for division CA
+2025-08-29 13:34:35,224 - audit_processor - DEBUG - Read 103 rows from C:\Users\PC\Desktop\Projects\operator_dashboard_standalone\downloads\operator\FL.xlsx
+2025-08-29 13:34:35,225 - audit_processor - DEBUG - Added 103 operator rows for division FL
+2025-08-29 13:34:35,260 - audit_processor - DEBUG - Read 113 rows from C:\Users\PC\Desktop\Projects\operator_dashboard_standalone\downloads\operator\GA.xlsx
+2025-08-29 13:34:35,261 - audit_processor - DEBUG - Added 113 operator rows for division GA
+2025-08-29 13:34:35,273 - audit_processor - DEBUG - Read 35 rows from C:\Users\PC\Desktop\Projects\operator_dashboard_standalone\downloads\operator\IL.xlsx
+2025-08-29 13:34:35,274 - audit_processor - DEBUG - Added 35 operator rows for division IL
+2025-08-29 13:34:35,301 - audit_processor - DEBUG - Read 118 rows from C:\Users\PC\Desktop\Projects\operator_dashboard_standalone\downloads\operator\MI.xlsx
+2025-08-29 13:34:35,302 - audit_processor - DEBUG - Added 118 operator rows for division MI
+2025-08-29 13:34:35,318 - audit_processor - DEBUG - Read 41 rows from C:\Users\PC\Desktop\Projects\operator_dashboard_standalone\downloads\operator\OH.xlsx
+2025-08-29 13:34:35,319 - audit_processor - DEBUG - Added 41 operator rows for division OH
+2025-08-29 13:34:35,336 - audit_processor - DEBUG - Read 58 rows from C:\Users\PC\Desktop\Projects\operator_dashboard_standalone\downloads\operator\OR.xlsx
+2025-08-29 13:34:35,337 - audit_processor - DEBUG - Added 58 operator rows for division OR
+2025-08-29 13:34:35,368 - audit_processor - DEBUG - Read 162 rows from C:\Users\PC\Desktop\Projects\operator_dashboard_standalone\downloads\operator\PA.xlsx
+2025-08-29 13:34:35,368 - audit_processor - DEBUG - Added 162 operator rows for division PA
+2025-08-29 13:34:35,429 - audit_processor - DEBUG - Read 363 rows from C:\Users\PC\Desktop\Projects\operator_dashboard_standalone\downloads\operator\TX.xlsx
+2025-08-29 13:34:35,430 - audit_processor - DEBUG - Added 363 operator rows for division TX
+2025-08-29 13:34:35,439 - audit_processor - INFO - Saved operator CSV to C:\Users\PC\Desktop\Projects\operator_dashboard_standalone\Files\processed\operators\20250829_operators.csv with 1039 total rows
+2025-08-29 13:34:35,439 - audit_processor - INFO - Operator division breakdown: {'AutoSync-CHI': 0, 'CA': 46, 'FL': 103, 'GA': 113, 'IL': 35, 'MI': 118, 'OH': 41, 'OR': 58, 'PA': 162, 'TX': 363}
+2025-08-29 13:34:35,439 - audit_processor - INFO - Creating vehicle CSV file...
+2025-08-29 13:34:35,442 - audit_processor - DEBUG - Read 0 rows from C:\Users\PC\Desktop\Projects\operator_dashboard_standalone\downloads\vehicle\AutoSync-CHI.xlsx
+2025-08-29 13:34:35,443 - audit_processor - DEBUG - Added 0 vehicle rows for division AutoSync-CHI
+2025-08-29 13:34:35,449 - audit_processor - DEBUG - Read 37 rows from C:\Users\PC\Desktop\Projects\operator_dashboard_standalone\downloads\vehicle\CA.xlsx
+2025-08-29 13:34:35,450 - audit_processor - DEBUG - Added 37 vehicle rows for division CA
+2025-08-29 13:34:35,456 - audit_processor - DEBUG - Read 38 rows from C:\Users\PC\Desktop\Projects\operator_dashboard_standalone\downloads\vehicle\FL.xlsx
+2025-08-29 13:34:35,457 - audit_processor - DEBUG - Added 38 vehicle rows for division FL
+2025-08-29 13:34:35,463 - audit_processor - DEBUG - Read 42 rows from C:\Users\PC\Desktop\Projects\operator_dashboard_standalone\downloads\vehicle\GA.xlsx
+2025-08-29 13:34:35,463 - audit_processor - DEBUG - Added 42 vehicle rows for division GA
+2025-08-29 13:34:35,467 - audit_processor - DEBUG - Read 10 rows from C:\Users\PC\Desktop\Projects\operator_dashboard_standalone\downloads\vehicle\IL.xlsx
+2025-08-29 13:34:35,468 - audit_processor - DEBUG - Added 10 vehicle rows for division IL
+2025-08-29 13:34:35,473 - audit_processor - DEBUG - Read 30 rows from C:\Users\PC\Desktop\Projects\operator_dashboard_standalone\downloads\vehicle\MI.xlsx
+2025-08-29 13:34:35,474 - audit_processor - DEBUG - Added 30 vehicle rows for division MI
+2025-08-29 13:34:35,479 - audit_processor - DEBUG - Read 31 rows from C:\Users\PC\Desktop\Projects\operator_dashboard_standalone\downloads\vehicle\OH.xlsx
+2025-08-29 13:34:35,479 - audit_processor - DEBUG - Added 31 vehicle rows for division OH
+2025-08-29 13:34:35,484 - audit_processor - DEBUG - Read 18 rows from C:\Users\PC\Desktop\Projects\operator_dashboard_standalone\downloads\vehicle\OR.xlsx
+2025-08-29 13:34:35,485 - audit_processor - DEBUG - Added 18 vehicle rows for division OR
+2025-08-29 13:34:35,491 - audit_processor - DEBUG - Read 45 rows from C:\Users\PC\Desktop\Projects\operator_dashboard_standalone\downloads\vehicle\PA.xlsx
+2025-08-29 13:34:35,492 - audit_processor - DEBUG - Added 45 vehicle rows for division PA
+2025-08-29 13:34:35,500 - audit_processor - DEBUG - Read 78 rows from C:\Users\PC\Desktop\Projects\operator_dashboard_standalone\downloads\vehicle\TX.xlsx
+2025-08-29 13:34:35,501 - audit_processor - DEBUG - Added 78 vehicle rows for division TX
+2025-08-29 13:34:35,503 - audit_processor - INFO - Saved vehicle CSV to C:\Users\PC\Desktop\Projects\operator_dashboard_standalone\Files\processed\vehicles\20250829_vehicles.csv with 329 total rows
+2025-08-29 13:34:35,503 - audit_processor - INFO - Vehicle division breakdown: {'AutoSync-CHI': 0, 'CA': 37, 'FL': 38, 'GA': 42, 'IL': 10, 'MI': 30, 'OH': 31, 'OR': 18, 'PA': 45, 'TX': 78}
+2025-08-29 13:34:35,504 - audit_processor - INFO - STEP 4: Create JSON data for dashboard
+2025-08-29 13:34:35,508 - audit_processor - INFO - Using vehicle file: C:\Users\PC\Desktop\Projects\operator_dashboard_standalone\Files\processed\vehicles\20250829_vehicles.csv
+2025-08-29 13:34:35,508 - audit_processor - INFO - Using operator file: C:\Users\PC\Desktop\Projects\operator_dashboard_standalone\Files\processed\operators\20250829_operators.csv
+2025-08-29 13:34:35,543 - audit_processor - DEBUG - Read 329 vehicle records and 1039 operator records
+2025-08-29 13:34:35,543 - audit_processor - DEBUG - Vehicle columns: ['FleetName', 'FleetStatus', 'Provider', 'Annual_Insurance_Card', 'Vehicle_Registration', 'Division']
+2025-08-29 13:34:35,555 - audit_processor - DEBUG - First 3 vehicle records:
+                         FleetName FleetStatus  ... Vehicle_Registration Division
+0       Fleet: 4280  CARAVAN/DODGE   SCRAPPED   ...           2025-12-20       CA
+1  Fleet: 4309 Spare CARAVAN/DODGE   SCRAPPED   ...           2025-06-14       CA
+2        Fleet: 4311 CARAVAN/DODGE  IN-SERVICE  ...           2026-02-02       CA
+
+[3 rows x 6 columns]
+2025-08-29 13:34:35,556 - audit_processor - DEBUG - Found 9 unique divisions and 196 unique providers
+2025-08-29 13:34:35,557 - audit_processor - INFO - Loading existing consolidated data from C:\Users\PC\Desktop\Projects\operator_dashboard_standalone\reports\consolidated_dashboard_data.json
+2025-08-29 13:34:36,191 - audit_processor - INFO - Saved consolidated dashboard data to C:\Users\PC\Desktop\Projects\operator_dashboard_standalone\reports\consolidated_dashboard_data.json
+2025-08-29 13:34:36,191 - audit_processor - INFO - Creating legacy dashboard files for backwards compatibility
+2025-08-29 13:34:36,192 - audit_processor - INFO - Saved legacy operator data to C:\Users\PC\Desktop\Projects\operator_dashboard_standalone\reports\operator_data.json
+2025-08-29 13:34:36,194 - audit_processor - INFO - Saved legacy vehicle data to C:\Users\PC\Desktop\Projects\operator_dashboard_standalone\reports\vehicle_data.json
+2025-08-29 13:34:36,196 - audit_processor - INFO - Saved legacy dashboard data to C:\Users\PC\Desktop\Projects\operator_dashboard_standalone\reports\dashboard_data.json
+2025-08-29 13:34:36,200 - audit_processor - INFO - Copying logo to reports directory
+2025-08-29 13:34:36,203 - audit_processor - INFO - Copied orion-logo.svg to reports directory
+2025-08-29 13:34:36,205 - audit_processor - INFO - Copied pdf_client_only.js to reports directory
+2025-08-29 13:34:36,206 - audit_processor - INFO - Copied pdf_client_only.js to reports directory
+2025-08-29 13:34:36,206 - audit_processor - INFO - STEP 5: Consolidated JSON data has been created
+2025-08-29 13:34:36,206 - audit_processor - INFO - Historical data is now maintained directly in the consolidated_dashboard_data.json file
+2025-08-29 13:34:36,206 - audit_processor - INFO - STEP 6: Generating standalone dashboard
+2025-08-29 13:34:36,207 - audit_processor - WARNING - generate_standalone_dashboard.py not found, skipping standalone dashboard generation
+2025-08-29 13:34:36,207 - audit_processor - INFO - STEP 7: Skipping dashboard server start (handled separately)
+2025-08-29 13:34:36,207 - audit_processor - INFO - Dashboard is available at reports/index.html (open in your browser)
+2025-08-29 13:34:36,207 - audit_processor - INFO - Standalone dashboard is available at standalone_dashboard.html (open directly in browser, no server needed)
+2025-08-29 13:34:36,207 - audit_processor - INFO - The dashboard data files in reports/ directory:
+2025-08-29 13:34:36,207 - audit_processor - INFO -  - consolidated_dashboard_data.json: 8394264 bytes
+2025-08-29 13:34:36,207 - audit_processor - INFO -  - dashboard_data.json: 38124 bytes
+2025-08-29 13:34:36,207 - audit_processor - INFO -  - detailed_records.json: 45369425 bytes
+2025-08-29 13:34:36,207 - audit_processor - INFO -  - latest_operators.json: 160887 bytes
+2025-08-29 13:34:36,207 - audit_processor - INFO -  - latest_vehicles.json: 85536 bytes
+2025-08-29 13:34:36,207 - audit_processor - INFO -  - operator_data.json: 6946 bytes
+2025-08-29 13:34:36,208 - audit_processor - INFO -  - vehicle_data.json: 5699 bytes
+2025-08-29 13:34:36,208 - audit_processor - INFO - Audit processing workflow completed successfully!
+2025-08-29 13:34:36,208 - audit_processor - INFO - Dashboard files are ready in the reports/ directory
+2025-08-29 13:34:36,208 - audit_processor - INFO - To view the dashboard, open reports/index.html in your browser
+2025-08-29 13:34:36,208 - audit_processor - INFO - Full log saved to: C:\Users\PC\Desktop\Projects\operator_dashboard_standalone\logs\audit_processor_20250829_133433.log

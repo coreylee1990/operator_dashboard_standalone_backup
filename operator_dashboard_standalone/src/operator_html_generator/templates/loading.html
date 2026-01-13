@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generating Dashboard - Orion Tech</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --orion-purple: #7030A0;
+        }
+        
+        body, html {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+        }
+
+        .loading-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #ffffff;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .logo-container {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .orion-logo {
+            width: 200px;
+            height: auto;
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.1));
+            animation: pulse 2s infinite ease-in-out;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .loading-text {
+            color: #333333;
+            font-size: 1.8rem;
+            font-weight: 500;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+        
+        .progress-container {
+            width: 80%;
+            max-width: 500px;
+            background: #f0f0f0;
+            border-radius: 12px;
+            padding: 4px;
+            margin-bottom: 1rem;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .progress-bar-custom {
+            height: 28px;
+            width: 0%;
+            background: linear-gradient(90deg, var(--orion-purple), #8a4fb8);
+            border-radius: 10px;
+            transition: width 0.4s ease-in-out;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .progress-text {
+            color: white;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+            z-index: 1;
+        }
+        
+        .progress-bar-custom::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            animation: shimmer 2s infinite;
+        }
+        
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        
+        .status-message {
+            color: #555555;
+            font-size: 1.1rem;
+            text-align: center;
+            min-height: 1.5rem;
+            width: 80%;
+            font-weight: 400;
+        }
+
+        .error-message {
+            display: none;
+            color: #d32f2f;
+            background: #ffebee;
+            border: 2px solid #ffcdd2;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-top: 1rem;
+            width: 80%;
+            max-width: 500px;
+            text-align: center;
+        }
+
+        .sub-step {
+            color: #777777;
+            font-size: 0.9rem;
+            font-style: italic;
+            margin-top: 0.5rem;
+        }
+
+    </style>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loadingScreen" class="loading-container">
+        <div class="logo-container">
+            <img src="/logo" alt="Orion Tech Logo" class="orion-logo">
+        </div>
+        <div class="loading-text">Orion Tech Operator Dashboard</div>
+        <div class="progress-container">
+            <div id="progressBar" class="progress-bar-custom" style="width: 0%">
+                <span id="progressText" class="progress-text">0%</span>
+            </div>
+        </div>
+        <div id="statusMessage" class="status-message">Initializing...</div>
+        <div id="subStepMessage" class="sub-step"></div>
+        <div id="errorMessage" class="error-message"></div>
+    </div>
+
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <script>
+        let statusCheckInterval;
+        
+        $(document).ready(function() {
+            startGeneration();
+        });
+        
+        function startGeneration() {
+            // This POST request kicks off the generation on the backend.
+            $.post('/api/generate')
+                .done(function(data) {
+                    console.log('Generation started:', data.message);
+                    // Once generation is confirmed to have started, begin polling for status.
+                    startStatusPolling();
+                })
+                .fail(function(xhr) {
+                    const error = xhr.responseJSON?.error || 'Unknown error starting generation.';
+                    console.error('Failed to start generation:', error);
+                    if (error.includes("Generation already in progress")) {
+                        // If another tab is already generating, just start polling.
+                        startStatusPolling();
+                    } else {
+                        showError('Failed to start dashboard generation. ' + error);
+                    }
+                });
+        }
+        
+        function startStatusPolling() {
+            if (statusCheckInterval) {
+                clearInterval(statusCheckInterval);
+            }
+            
+            // Poll the backend every second to get the latest status.
+            statusCheckInterval = setInterval(function() {
+                $.get('/api/status')
+                    .done(updateStatusDisplay)
+                    .fail(function() {
+                        console.error('Failed to get status.');
+                        showError('Lost connection to the server.');
+                        clearInterval(statusCheckInterval);
+                    });
+            }, 1000);
+        }
+        
+        function updateStatusDisplay(data) {
+            // Update progress bar and status message
+            const progressPercent = Math.round(data.progress || 0);
+            $('#progressBar').css('width', progressPercent + '%');
+            $('#progressText').text(progressPercent + '%');
+            $('#statusMessage').text(data.message || 'Processing...');
+            
+            // Update sub-step message if available
+            if (data.sub_step) {
+                $('#subStepMessage').text(data.sub_step).show();
+            } else {
+                $('#subStepMessage').hide();
+            }
+            
+            if (data.error) {
+                // If the backend reports an error, stop polling and show it.
+                showError(data.error);
+                clearInterval(statusCheckInterval);
+                return;
+            }
+
+            // Check for completion condition
+            if (!data.is_running && data.html_path) {
+                // Generation is finished and successful. Redirect to the dashboard.
+                $('#statusMessage').text('Redirecting to dashboard...');
+                $('#subStepMessage').text('Opening your analytics dashboard');
+                clearInterval(statusCheckInterval);
+                setTimeout(() => {
+                    window.location.href = '/dashboard';
+                }, 1000);
+            }
+        }
+
+        function showError(message) {
+            $('#statusMessage').text('An error occurred.');
+            const errorDiv = $('#errorMessage');
+            errorDiv.text(message);
+            errorDiv.show();
+        }
+    </script>
+</body>
+</html> 

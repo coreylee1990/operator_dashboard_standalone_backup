@@ -1,0 +1,765 @@
+/**
+ * Analytics Dashboard CSS Styles
+ * Enhanced styling for D3.js visualizations and dashboard components
+ */
+
+/* Global Analytics Dashboard Styles */
+.analytics-dashboard {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* KPI Cards Styling */
+.bg-gradient-primary {
+    background: linear-gradient(135deg, #007bff 0%, #0056b3 100%) !important;
+}
+
+.bg-gradient-success {
+    background: linear-gradient(135deg, #28a745 0%, #1e7e34 100%) !important;
+}
+
+.bg-gradient-warning {
+    background: linear-gradient(135deg, #ffc107 0%, #e0a800 100%) !important;
+}
+
+.bg-gradient-info {
+    background: linear-gradient(135deg, #17a2b8 0%, #138496 100%) !important;
+}
+
+.bg-gradient-danger {
+    background: linear-gradient(135deg, #dc3545 0%, #c82333 100%) !important;
+}
+
+/* Card Enhancements */
+.card {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.15);
+}
+
+.card-header {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    border-bottom: 2px solid #007bff;
+    border-radius: 12px 12px 0 0 !important;
+    padding: 1rem 1.5rem;
+}
+
+.card-header h6 {
+    margin: 0;
+    font-weight: 600;
+    color: #495057;
+}
+
+/* Filter Section Styling */
+.analytics-filters {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    border: 1px solid #dee2e6;
+}
+
+.analytics-filters .form-label {
+    font-weight: 600;
+    color: #495057;
+    margin-bottom: 0.5rem;
+}
+
+.analytics-filters .form-select,
+.analytics-filters .form-control {
+    border-radius: 8px;
+    border: 2px solid #e9ecef;
+    transition: all 0.3s ease;
+}
+
+.analytics-filters .form-select:focus,
+.analytics-filters .form-control:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+}
+
+/* Navigation Pills Styling */
+.nav-pills .nav-link {
+    border-radius: 25px;
+    padding: 0.75rem 1.5rem;
+    margin-right: 0.5rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.nav-pills .nav-link:hover {
+    background-color: rgba(0, 123, 255, 0.1);
+    border-color: #007bff;
+    color: #007bff;
+}
+
+.nav-pills .nav-link.active {
+    background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+    border-color: #007bff;
+    color: white;
+}
+
+/* Compact Navigation Pills for Analytics */
+.nav-pills-sm .nav-link {
+    padding: 0.5rem 1rem;
+    margin-right: 0.25rem;
+    font-size: 0.875rem;
+    border-radius: 20px;
+}
+
+.nav-pills-sm .nav-link i {
+    font-size: 0.8rem;
+}
+
+/* KPI Cards with proper text colors for light/dark mode */
+.kpi-card {
+    border: 2px solid;
+    transition: all 0.3s ease;
+}
+
+.kpi-card-primary {
+    background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+    border-color: #007bff;
+    color: #000 !important;
+}
+
+.kpi-card-primary .card-title,
+.kpi-card-primary h4,
+.kpi-card-primary h6 {
+    color: #000 !important;
+}
+
+.kpi-card-success {
+    background: linear-gradient(135deg, #28a745 0%, #1e7e34 100%);
+    border-color: #28a745;
+    color: #000 !important;
+}
+
+.kpi-card-success .card-title,
+.kpi-card-success h4,
+.kpi-card-success h6 {
+    color: #000 !important;
+}
+
+.kpi-card-warning {
+    background: linear-gradient(135deg, #ffc107 0%, #e0a800 100%);
+    border-color: #ffc107;
+    color: #000 !important;
+}
+
+.kpi-card-warning .card-title,
+.kpi-card-warning h4,
+.kpi-card-warning h6 {
+    color: #000 !important;
+}
+
+.kpi-card-info {
+    background: linear-gradient(135deg, #17a2b8 0%, #138496 100%);
+    border-color: #17a2b8;
+    color: #000 !important;
+}
+
+.kpi-card-info .card-title,
+.kpi-card-info h4,
+.kpi-card-info h6 {
+    color: #000 !important;
+}
+
+/* Dark mode adjustments for KPI cards - ALL WHITE TEXT */
+[data-bs-theme="dark"] .kpi-card-primary,
+[data-bs-theme="dark"] .kpi-card-success,
+[data-bs-theme="dark"] .kpi-card-warning,
+[data-bs-theme="dark"] .kpi-card-info {
+    color: white !important;
+}
+
+[data-bs-theme="dark"] .kpi-card-primary .card-title,
+[data-bs-theme="dark"] .kpi-card-primary h4,
+[data-bs-theme="dark"] .kpi-card-primary h6,
+[data-bs-theme="dark"] .kpi-card-success .card-title,
+[data-bs-theme="dark"] .kpi-card-success h4,
+[data-bs-theme="dark"] .kpi-card-success h6,
+[data-bs-theme="dark"] .kpi-card-warning .card-title,
+[data-bs-theme="dark"] .kpi-card-warning h4,
+[data-bs-theme="dark"] .kpi-card-warning h6,
+[data-bs-theme="dark"] .kpi-card-info .card-title,
+[data-bs-theme="dark"] .kpi-card-info h4,
+[data-bs-theme="dark"] .kpi-card-info h6 {
+    color: white !important;
+}
+
+/* Chart Container Styling */
+.chart-container {
+    position: relative;
+    background: white;
+    border-radius: 8px;
+    padding: 1rem;
+}
+
+/* Unified Status Container Styling */
+.unified-status-container {
+    background: rgba(255, 255, 255, 0.05) !important;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    border-radius: 12px !important;
+    padding: 15px !important;
+    margin-bottom: 15px !important;
+    transition: all 0.3s ease;
+}
+
+.unified-status-container:hover {
+    background: rgba(255, 255, 255, 0.08) !important;
+    border-color: rgba(255, 255, 255, 0.15) !important;
+}
+
+.status-legend-container {
+    min-width: 160px;
+    max-height: 400px;
+    overflow-y: auto;
+    flex-shrink: 0;
+    padding: 10px;
+    background: rgba(0, 0, 0, 0.05);
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.status-charts-container {
+    flex: 1;
+    display: flex;
+    flex-direction: row;
+    gap: 15px;
+}
+
+.status-charts-container .chart-container {
+    background: rgba(0, 0, 0, 0.1) !important;
+    border-radius: 8px !important;
+    padding: 12px !important;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Legend Items Styling */
+.legend-items .legend-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 4px;
+    padding: 4px 6px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: 1px solid transparent;
+}
+
+.legend-items .legend-item:hover {
+    background: rgba(255, 255, 255, 0.1) !important;
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.legend-items .legend-item .color-indicator {
+    width: 12px;
+    height: 12px;
+    border-radius: 2px;
+    margin-right: 8px;
+    flex-shrink: 0;
+    transition: all 0.2s ease;
+}
+
+.legend-items .legend-item .legend-text {
+    flex: 1;
+    font-size: 11px;
+    transition: all 0.2s ease;
+}
+
+.legend-items .legend-item .legend-text > div:first-child {
+    font-weight: bold;
+    margin-bottom: 2px;
+}
+
+.legend-items .legend-item .legend-text > div:last-child {
+    font-size: 10px;
+    opacity: 0.7;
+}
+
+.chart-loading {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+}
+
+.chart-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 200px;
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    border-radius: 8px;
+    border: 2px dashed #dee2e6;
+    color: #6c757d;
+    text-align: center;
+}
+
+.chart-placeholder i {
+    margin-bottom: 1rem;
+    opacity: 0.7;
+}
+
+/* D3.js Chart Styling */
+.d3-chart {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.d3-chart .axis {
+    font-size: 12px;
+    color: #495057;
+}
+
+.d3-chart .axis-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #343a40;
+}
+
+.d3-chart .chart-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #212529;
+    text-anchor: middle;
+}
+
+/* Tooltip Styling */
+.d3-tooltip {
+    position: absolute;
+    background: rgba(0, 0, 0, 0.9);
+    color: white;
+    padding: 10px 15px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 500;
+    pointer-events: none;
+    z-index: 1000;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    max-width: 250px;
+    line-height: 1.4;
+}
+
+.d3-tooltip::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    margin-left: -5px;
+    border-width: 5px;
+    border-style: solid;
+    border-color: rgba(0, 0, 0, 0.9) transparent transparent transparent;
+}
+
+/* Histogram Styling */
+.histogram-bar {
+    fill: #007bff;
+    stroke: white;
+    stroke-width: 1;
+    transition: all 0.3s ease;
+}
+
+.histogram-bar:hover {
+    fill: #0056b3;
+    stroke: #007bff;
+    stroke-width: 2;
+}
+
+/* Box Plot Styling */
+.boxplot-box {
+    fill: #007bff;
+    fill-opacity: 0.7;
+    stroke: #343a40;
+    stroke-width: 2;
+}
+
+.boxplot-median {
+    stroke: #343a40;
+    stroke-width: 3;
+}
+
+.boxplot-whisker {
+    stroke: #343a40;
+    stroke-width: 2;
+}
+
+.boxplot-outlier {
+    fill: #dc3545;
+    fill-opacity: 0.8;
+    stroke: #c82333;
+    stroke-width: 1;
+}
+
+/* Donut Chart Styling */
+.donut-arc {
+    stroke: transparent;
+    stroke-width: 0;
+    transition: all 0.3s ease;
+}
+
+.donut-arc:hover {
+    stroke-width: 0;
+    filter: brightness(1.1);
+}
+
+.donut-label {
+    font-size: 12px;
+    font-weight: 600;
+    fill: white;
+    text-anchor: middle;
+}
+
+/* Legend Styling */
+.chart-legend {
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.legend-item {
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.legend-item:hover {
+    opacity: 0.8;
+}
+
+.legend-item.disabled {
+    opacity: 0.3;
+}
+
+/* Sparkline Styling */
+.sparkline-svg {
+    width: 100%;
+    height: 100%;
+}
+
+.sparkline-line {
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+}
+
+/* Statistical Summary Table */
+.stats-table {
+    font-size: 0.875rem;
+}
+
+.stats-table th {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    font-weight: 600;
+    color: #495057;
+    border-bottom: 2px solid #dee2e6;
+}
+
+.stats-table td {
+    vertical-align: middle;
+    border-bottom: 1px solid #dee2e6;
+}
+
+.stats-table tbody tr:hover {
+    background-color: rgba(0, 123, 255, 0.05);
+}
+
+/* Performance Indicators */
+.performance-excellent {
+    color: #28a745;
+    font-weight: 600;
+}
+
+.performance-good {
+    color: #17a2b8;
+    font-weight: 600;
+}
+
+.performance-average {
+    color: #ffc107;
+    font-weight: 600;
+}
+
+.performance-below-average {
+    color: #fd7e14;
+    font-weight: 600;
+}
+
+.performance-poor {
+    color: #dc3545;
+    font-weight: 600;
+}
+
+/* Risk Level Indicators */
+.risk-very-low {
+    color: #28a745;
+    background-color: rgba(40, 167, 69, 0.1);
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.risk-low {
+    color: #17a2b8;
+    background-color: rgba(23, 162, 184, 0.1);
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.risk-medium {
+    color: #ffc107;
+    background-color: rgba(255, 193, 7, 0.1);
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.risk-high {
+    color: #dc3545;
+    background-color: rgba(220, 53, 69, 0.1);
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+/* Loading Animations */
+.loading-spinner {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 3px solid rgba(0, 123, 255, 0.3);
+    border-radius: 50%;
+    border-top-color: #007bff;
+    animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.loading-dots::after {
+    content: '';
+    animation: dots 1.5s steps(5, end) infinite;
+}
+
+@keyframes dots {
+    0%, 20% { content: '.'; }
+    40% { content: '..'; }
+    60% { content: '...'; }
+    80%, 100% { content: ''; }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .analytics-filters .row > div {
+        margin-bottom: 1rem;
+    }
+    
+    .nav-pills .nav-link {
+        margin-bottom: 0.5rem;
+        margin-right: 0;
+    }
+    
+    .card-body {
+        padding: 1rem;
+    }
+    
+    .d3-tooltip {
+        font-size: 11px;
+        padding: 8px 12px;
+    }
+    
+    /* Responsive Unified Status Container */
+    .unified-status-container .main-layout {
+        flex-direction: column !important;
+        gap: 12px !important;
+    }
+    
+    .status-legend-container {
+        min-width: auto !important;
+        max-height: none !important;
+        width: 100%;
+        order: 2;
+        padding: 8px !important;
+    }
+    
+    .status-charts-container {
+        order: 1;
+        flex-direction: column !important;
+        gap: 12px !important;
+    }
+    
+    .legend-items {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+    
+    .legend-items .legend-item {
+        flex: 0 0 calc(50% - 4px);
+        margin-bottom: 4px;
+        font-size: 11px;
+    }
+}
+
+@media (max-width: 576px) {
+    .analytics-filters {
+        padding: 1rem;
+    }
+    
+    .card-header {
+        padding: 0.75rem 1rem;
+    }
+    
+    .nav-pills .nav-link {
+        padding: 0.5rem 1rem;
+        font-size: 0.875rem;
+    }
+}
+
+/* Dark Theme Support */
+[data-bs-theme="dark"] .analytics-dashboard {
+    color: #e9ecef;
+}
+
+[data-bs-theme="dark"] .card {
+    background-color: #343a40;
+    border-color: #495057;
+}
+
+[data-bs-theme="dark"] .card-header {
+    background: linear-gradient(135deg, #495057 0%, #343a40 100%);
+    border-bottom-color: #007bff;
+    color: #e9ecef;
+}
+
+[data-bs-theme="dark"] .analytics-filters {
+    background: linear-gradient(135deg, #495057 0%, #343a40 100%);
+    border-color: #495057;
+}
+
+[data-bs-theme="dark"] .chart-placeholder {
+    background: linear-gradient(135deg, #495057 0%, #343a40 100%);
+    border-color: #6c757d;
+    color: #adb5bd;
+}
+
+[data-bs-theme="dark"] .d3-chart .axis {
+    color: #adb5bd;
+}
+
+[data-bs-theme="dark"] .d3-chart .axis-label,
+[data-bs-theme="dark"] .d3-chart .chart-title {
+    color: #e9ecef;
+}
+
+[data-bs-theme="dark"] .stats-table th {
+    background: linear-gradient(135deg, #495057 0%, #343a40 100%);
+    color: #e9ecef;
+    border-bottom-color: #6c757d;
+}
+
+[data-bs-theme="dark"] .stats-table td {
+    border-bottom-color: #495057;
+    color: #e9ecef;
+}
+
+[data-bs-theme="dark"] .stats-table tbody tr:hover {
+    background-color: rgba(0, 123, 255, 0.15);
+}
+
+/* Dark Mode - Unified Status Container */
+[data-bs-theme="dark"] .unified-status-container {
+    background: rgba(0, 0, 0, 0.3) !important;
+    border-color: rgba(255, 255, 255, 0.15) !important;
+}
+
+[data-bs-theme="dark"] .unified-status-container:hover {
+    background: rgba(0, 0, 0, 0.4) !important;
+    border-color: rgba(255, 255, 255, 0.25) !important;
+}
+
+[data-bs-theme="dark"] .status-legend-container {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.15);
+}
+
+[data-bs-theme="dark"] .status-charts-container .chart-container {
+    background: rgba(255, 255, 255, 0.05) !important;
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+[data-bs-theme="dark"] .legend-items .legend-item:hover {
+    background: rgba(255, 255, 255, 0.15) !important;
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+/* Animation Classes */
+.fade-in {
+    animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.slide-in-left {
+    animation: slideInLeft 0.5s ease-out;
+}
+
+@keyframes slideInLeft {
+    from { opacity: 0; transform: translateX(-30px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+.slide-in-right {
+    animation: slideInRight 0.5s ease-out;
+}
+
+@keyframes slideInRight {
+    from { opacity: 0; transform: translateX(30px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+/* Utility Classes */
+.text-gradient {
+    background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 700;
+}
+
+.border-gradient {
+    border: 2px solid;
+    border-image: linear-gradient(135deg, #007bff 0%, #0056b3 100%) 1;
+}
+
+.shadow-custom {
+    box-shadow: 0 8px 25px rgba(0, 123, 255, 0.15);
+}
+
+.opacity-75 {
+    opacity: 0.75;
+}
+
+.opacity-50 {
+    opacity: 0.5;
+}
+
+.opacity-25 {
+    opacity: 0.25;
+} 

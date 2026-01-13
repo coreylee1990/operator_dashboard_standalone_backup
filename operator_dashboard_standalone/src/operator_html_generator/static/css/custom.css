@@ -1,0 +1,976 @@
+/* Custom styles for Operator Dashboard - Modern Dark Theme */
+
+/* CSS Variables for Theme Management */
+:root {
+    /* Light theme colors - Enhanced for better appearance */
+    --bg-primary: #f8fafc;
+    --bg-secondary: #f1f5f9;
+    --bg-card: #ffffff;
+    --bg-card-header: #ffffff;
+    --text-primary: #1e293b;
+    --text-secondary: #64748b;
+    --text-muted: #94a3b8;
+    --border-color: #e2e8f0;
+    --border-card: #e2e8f0;
+    --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.1), 0 1px 2px rgba(0, 0, 0, 0.06);
+    --shadow-card-hover: 0 4px 6px rgba(0, 0, 0, 0.07), 0 2px 4px rgba(0, 0, 0, 0.06);
+    
+    /* Accent colors for cards */
+    --accent-blue: #3b82f6;
+    --accent-green: #10b981;
+    --accent-yellow: #f59e0b;
+    --accent-red: #ef4444;
+    --accent-purple: #7c3aed;
+    
+    /* Table colors */
+    --table-bg: #ffffff;
+    --table-border-color: #e2e8f0;
+    --table-header-bg: #f8fafc;
+    --table-header-color: #374151;
+    --table-row-hover-bg: #f8fafc;
+    --table-striped-bg: #f9fafb;
+}
+
+[data-bs-theme="dark"] {
+    /* Dark theme colors */
+    --bg-primary: #0f172a;
+    --bg-secondary: #1e293b;
+    --bg-card: #1e293b;
+    --bg-card-header: #334155;
+    --text-primary: #f1f5f9;
+    --text-secondary: #cbd5e1;
+    --text-muted: #94a3b8;
+    --border-color: #334155;
+    --border-card: #475569;
+    --shadow-card: 0 2px 4px rgba(0, 0, 0, 0.3);
+    --shadow-card-hover: 0 4px 8px rgba(0, 0, 0, 0.4);
+    
+    /* Accent colors for dark theme */
+    --accent-blue: #60a5fa;
+    --accent-green: #34d399;
+    --accent-yellow: #fbbf24;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    --accent-red: #f87171;
+    --accent-purple: #a78bfa;
+    
+    /* Table colors for dark theme */
+    --table-bg: #1e293b;
+    --table-border-color: #475569;
+    --table-header-bg: #334155;
+    --table-header-color: #f1f5f9;
+    --table-row-hover-bg: #334155;
+    --table-striped-bg: #334155;
+}
+
+/* Base styling */
+body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    transition: background-color 0.3s ease, color 0.3s ease;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Container styling - Only for main content, not navbar */
+.main-content.container-fluid {
+    background-color: var(--bg-primary);
+    min-height: calc(100vh - 80px); /* Subtract approximate navbar height */
+    padding: 1.5rem;
+}
+
+/* Modern Card Styling */
+.card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-card);
+    border-radius: 16px;
+    box-shadow: var(--shadow-card);
+    transition: all 0.3s ease;
+    overflow: hidden;
+    backdrop-filter: blur(10px);
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-card-hover);
+}
+
+/* Modern Summary Cards - Clean flat design like the reference image */
+.card.bg-primary:not(.text-white) {
+    background: var(--card-bg) !important;
+    border: 1px solid var(--border-color) !important;
+    position: relative;
+    overflow: hidden;
+}
+
+.card.bg-success:not(.text-white) {
+    background: var(--card-bg) !important;
+    border: 1px solid var(--border-color) !important;
+    position: relative;
+    overflow: hidden;
+}
+
+.card.bg-warning:not(.text-white) {
+    background: var(--card-bg) !important;
+    border: 1px solid var(--border-color) !important;
+    position: relative;
+    overflow: hidden;
+}
+
+.card.bg-danger:not(.text-white) {
+    background: var(--card-bg) !important;
+    border: 1px solid var(--border-color) !important;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Ensure colored cards (with text-white) keep their proper Bootstrap colors */
+.card.text-white.bg-primary {
+    background-color: #0d6efd !important; /* Bootstrap primary blue */
+    border-color: #0d6efd !important;
+}
+
+.card.text-white.bg-success {
+    background-color: #198754 !important; /* Bootstrap success green */
+    border-color: #198754 !important;
+}
+
+.card.text-white.bg-warning {
+    background-color: #ffc107 !important; /* Bootstrap warning orange */
+    border-color: #ffc107 !important;
+}
+
+.card.text-white.bg-danger {
+    background-color: #dc3545 !important; /* Bootstrap danger red */
+    border-color: #dc3545 !important;
+}
+
+/* Colored indicator dots in top right corner */
+.card.bg-primary::after {
+    content: '';
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 12px;
+    height: 12px;
+    background: #3b82f6;
+    border-radius: 50%;
+    box-shadow: 0 0 10px rgba(59, 130, 246, 0.5);
+    z-index: 3;
+}
+
+.card.bg-success::after {
+    content: '';
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 12px;
+    height: 12px;
+    background: #10b981;
+    border-radius: 50%;
+    box-shadow: 0 0 10px rgba(16, 185, 129, 0.5);
+    z-index: 3;
+}
+
+.card.bg-warning::after {
+    content: '';
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 12px;
+    height: 12px;
+    background: #f59e0b;
+    border-radius: 50%;
+    box-shadow: 0 0 10px rgba(245, 158, 11, 0.5);
+    z-index: 3;
+}
+
+.card.bg-danger::after {
+    content: '';
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 12px;
+    height: 12px;
+    background: #ef4444;
+    border-radius: 50%;
+    box-shadow: 0 0 10px rgba(239, 68, 68, 0.5);
+    z-index: 3;
+}
+
+/* Change indicators with colored text */
+.card.bg-primary .text-success,
+.card.bg-primary .text-danger {
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.card.bg-success .text-success,
+.card.bg-success .text-danger {
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.card.bg-warning .text-success,
+.card.bg-warning .text-danger {
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.card.bg-danger .text-success,
+.card.bg-danger .text-danger {
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+/* D3.js Sparkline Charts */
+.sparkline-container {
+    height: 40px;
+    margin-top: 16px;
+    position: relative;
+}
+
+.sparkline-svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+.sparkline-path {
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.card.bg-primary .sparkline-path {
+    stroke: var(--accent-purple);
+}
+
+.card.bg-success .sparkline-path {
+    stroke: #10b981;
+}
+
+.card.bg-warning .sparkline-path {
+    stroke: #f59e0b;
+}
+
+.card.bg-danger .sparkline-path {
+    stroke: #ef4444;
+}
+
+.sparkline-dot {
+    fill: currentColor;
+    r: 2;
+}
+
+.sparkline-area {
+    stroke: none;
+    opacity: 0.1;
+}
+
+.card.bg-primary .sparkline-area {
+    fill: var(--accent-purple);
+}
+
+.card.bg-success .sparkline-area {
+    fill: #10b981;
+}
+
+.card.bg-warning .sparkline-area {
+    fill: #f59e0b;
+}
+
+.card.bg-danger .sparkline-area {
+    fill: #ef4444;
+}
+
+/* Icon styling */
+.card .fas {
+    opacity: 0.7;
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.1));
+}
+
+/* Enhanced Card Headers */
+.card-header {
+    background: linear-gradient(135deg, var(--accent-purple), #8b5cf6) !important;
+    border-bottom: none !important;
+    border-radius: 16px 16px 0 0 !important;
+    padding: 1.25rem 1.5rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.card-header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url("data:image/svg+xml,%3Csvg width='20' height='20' viewBox='0 0 20 20' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3Cpattern id='grid' width='20' height='20' patternUnits='userSpaceOnUse'%3E%3Cpath d='M 20 0 L 0 0 0 20' fill='none' stroke='%23ffffff' stroke-width='0.5' stroke-opacity='0.05'/%3E%3C/pattern%3E%3C/defs%3E%3Crect width='100%25' height='100%25' fill='url(%23grid)'/%3E%3C/svg%3E");
+    z-index: 1;
+}
+
+/* Generic card headers */
+.card-header h4,
+.card-header h5 {
+    color: white !important;
+    font-weight: 700 !important;
+    font-size: 1.25rem !important;
+    margin: 0 !important;
+    position: relative;
+    z-index: 2;
+    text-transform: uppercase;
+    letter-spacing: 0.025em;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+/* Generic card header icons */
+.card-header .fas {
+    color: white !important;
+    margin-right: 0.75rem;
+    font-size: 1.125rem;
+    position: relative;
+    z-index: 2;
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.2));
+}
+
+/* Enhanced Export Buttons */
+.dt-buttons {
+    margin-bottom: 1rem;
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.dt-buttons .btn {
+    background: linear-gradient(135deg, var(--bg-card), var(--bg-secondary)) !important;
+    border: 2px solid var(--accent-purple) !important;
+    color: var(--accent-purple) !important;
+    font-weight: 600 !important;
+    font-size: 0.875rem !important;
+    padding: 0.625rem 1.25rem !important;
+    border-radius: 25px !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.025em !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    position: relative !important;
+    overflow: hidden !important;
+    margin: 0 !important;
+    box-shadow: 0 2px 4px rgba(124, 58, 237, 0.1) !important;
+}
+
+.dt-buttons .btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s;
+    z-index: 1;
+}
+
+.dt-buttons .btn:hover::before {
+    left: 100%;
+}
+
+.dt-buttons .btn:hover {
+    background: linear-gradient(135deg, var(--accent-purple), #8b5cf6) !important;
+    color: white !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 6px 20px rgba(124, 58, 237, 0.3) !important;
+    border-color: var(--accent-purple) !important;
+}
+
+.dt-buttons .btn:active {
+    transform: translateY(0) !important;
+    box-shadow: 0 2px 8px rgba(124, 58, 237, 0.4) !important;
+}
+
+/* Individual button icons */
+.dt-buttons .btn[aria-controls*="copy"]::before {
+    content: "📋 ";
+    font-size: 1rem;
+    margin-right: 0.5rem;
+}
+
+.dt-buttons .btn[aria-controls*="csv"]::before {
+    content: "📊 ";
+    font-size: 1rem;
+    margin-right: 0.5rem;
+}
+
+.dt-buttons .btn[aria-controls*="excel"]::before {
+    content: "📈 ";
+    font-size: 1rem;
+    margin-right: 0.5rem;
+}
+
+.dt-buttons .btn[aria-controls*="pdf"]::before {
+    content: "📄 ";
+    font-size: 1rem;
+    margin-right: 0.5rem;
+}
+
+.dt-buttons .btn[aria-controls*="print"]::before {
+    content: "🖨️ ";
+    font-size: 1rem;
+    margin-right: 0.5rem;
+}
+
+/* Button text positioning */
+.dt-buttons .btn * {
+    position: relative;
+    z-index: 2;
+}
+
+/* Navbar styling */
+.navbar {
+    background-color: var(--bg-card) !important;
+    border-bottom: 1px solid var(--border-card);
+    backdrop-filter: blur(10px);
+    box-shadow: var(--shadow-card);
+}
+
+.navbar-brand {
+    font-weight: 700;
+    color: var(--accent-purple) !important;
+    font-size: 1.25rem;
+}
+
+.navbar-text {
+    color: var(--text-secondary) !important;
+    font-weight: 500;
+}
+
+/* Modern Navigation Tabs - Sophisticated Gradient Design */
+.nav-tabs {
+    border: none;
+    background: var(--bg-secondary);
+    justify-content: center;
+    padding: 2rem 0 1rem;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    border-radius: 16px;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+/* Inactive tabs - muted colors */
+.nav-tabs .nav-link {
+    border: none;
+    background: linear-gradient(135deg, #64748b, #94a3b8, #cbd5e1);
+    color: #475569;
+    font-weight: 600;
+    font-size: 0.875rem;
+    padding: 0.875rem 1.75rem;
+    margin: 0;
+    border-radius: 12px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    text-transform: none;
+    letter-spacing: 0.025em;
+    position: relative;
+    overflow: hidden;
+    min-width: 140px;
+    text-align: center;
+    opacity: 0.7;
+}
+
+/* Tab icon styling */
+.nav-tabs .nav-link i {
+    margin-right: 0.5rem;
+    font-size: 0.875rem;
+}
+
+/* Hover state - more vibrant */
+.nav-tabs .nav-link:hover {
+    background: linear-gradient(135deg, #5b21b6, #8b5cf6, #c084fc);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(124, 58, 237, 0.4);
+    opacity: 1;
+}
+
+/* Dark mode adjustments */
+[data-bs-theme="dark"] .nav-tabs .nav-link {
+    background: linear-gradient(135deg, #374151, #4b5563, #6b7280);
+    color: #9ca3af;
+}
+
+[data-bs-theme="dark"] .nav-tabs .nav-link:hover {
+    box-shadow: 0 8px 25px rgba(124, 58, 237, 0.5);
+}
+
+/* Active state - most vibrant */
+.nav-tabs .nav-link.active {
+    background: linear-gradient(135deg, #4f46e5, #7c3aed, #a855f7);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(124, 58, 237, 0.5);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    opacity: 1;
+}
+
+/* Add a subtle shine effect to active tab */
+.nav-tabs .nav-link.active::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.1));
+    border-radius: 12px;
+    z-index: 1;
+}
+
+.nav-tabs .nav-link.active * {
+    position: relative;
+    z-index: 2;
+}
+
+/* Tab content */
+.tab-content {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    margin-top: 1rem;
+}
+
+/* Tab wrapper for better spacing */
+.nav-tabs-wrapper {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.card-body {
+    padding: 0;
+    background-color: var(--bg-card);
+    border-radius: 0 0 16px 16px;
+}
+
+/* Table styling */
+.table {
+    background-color: var(--table-bg);
+    border-color: var(--table-border-color);
+    color: var(--text-primary);
+    margin: 0;
+}
+
+.table thead th {
+    background-color: var(--table-header-bg);
+    color: var(--table-header-color);
+    border-color: var(--table-border-color);
+    font-weight: 600;
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.025em;
+    padding: 1rem 0.75rem;
+}
+
+.table tbody tr:hover {
+    background-color: var(--table-row-hover-bg);
+}
+
+.table-striped > tbody > tr:nth-of-type(odd) > * {
+    background-color: var(--table-striped-bg);
+}
+
+.table-bordered,
+.table-bordered th,
+.table-bordered td {
+    border-color: var(--table-border-color);
+}
+
+/* DataTables customizations */
+.dataTables_wrapper {
+    font-size: 0.875rem;
+    padding: 0;
+    border-radius: 0 0 16px 16px;
+}
+
+.dataTables_wrapper .dataTables_length,
+.dataTables_wrapper .dataTables_filter,
+.dataTables_wrapper .dataTables_info,
+.dataTables_wrapper .dataTables_paginate {
+    color: var(--text-secondary);
+    margin: 1rem 0;
+}
+
+.dataTables_wrapper .dataTables_paginate .paginate_button {
+    border-radius: 8px !important;
+    margin: 0 2px;
+    padding: 0.375rem 0.75rem;
+    border: none !important;
+    background: var(--bg-card) !important;
+    color: var(--text-secondary) !important;
+}
+
+.dataTables_wrapper .dataTables_paginate .paginate_button:hover {
+    background: var(--bg-secondary) !important;
+    color: var(--text-primary) !important;
+}
+
+.dataTables_wrapper .dataTables_paginate .paginate_button.current {
+    background: var(--accent-purple) !important;
+    border-color: var(--accent-purple) !important;
+    color: white !important;
+    box-shadow: 0 2px 4px rgba(124, 58, 237, 0.2);
+}
+
+/* Progress bars */
+.progress {
+    background-color: var(--bg-secondary);
+    border-radius: 8px;
+    height: 8px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    background: linear-gradient(90deg, var(--accent-purple), #8b5cf6);
+    border-radius: 8px;
+    transition: width 0.6s ease;
+}
+
+/* Badges */
+.badge {
+    font-weight: 600;
+    font-size: 0.75rem;
+    padding: 0.375rem 0.75rem;
+    border-radius: 6px;
+    text-shadow: none;
+}
+
+.badge.bg-primary { background-color: var(--accent-purple) !important; }
+.badge.bg-success { background-color: var(--accent-green) !important; }
+.badge.bg-warning { background-color: var(--accent-yellow) !important; }
+.badge.bg-danger { background-color: var(--accent-red) !important; }
+
+/* Buttons */
+.btn {
+    border-radius: 8px;
+    font-weight: 500;
+    padding: 0.5rem 1rem;
+    transition: all 0.2s ease;
+    border: none;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--accent-purple), #8b5cf6);
+    box-shadow: 0 2px 4px rgba(124, 58, 237, 0.2);
+}
+
+.btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(124, 58, 237, 0.3);
+}
+
+/* Chart container */
+.chart-container {
+    position: relative;
+    height: 300px;
+    width: 100%;
+    background-color: var(--bg-card);
+    border-radius: 8px;
+    padding: 1rem;
+}
+
+/* Loading animation */
+.loading {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 3px solid var(--border-card);
+    border-radius: 50%;
+    border-top-color: var(--accent-purple);
+    animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Sticky table headers */
+.sticky-left {
+    position: -webkit-sticky;
+    position: sticky;
+    left: 0;
+    z-index: 2;
+    background-color: var(--table-bg) !important;
+    color: var(--text-primary) !important;
+}
+
+.table-responsive {
+    border-radius: 0 0 16px 16px;
+    box-shadow: none;
+    border: none;
+    background-color: var(--table-bg);
+    margin: 0;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .container-fluid {
+        padding: 1rem;
+    }
+    
+    .card {
+        margin-bottom: 1rem;
+    }
+    
+    .card.text-white h2 {
+        font-size: 1.75rem;
+    }
+    
+    .table-responsive {
+        font-size: 0.825rem;
+    }
+    
+    .dataTables_wrapper {
+        padding: 1rem;
+    }
+    
+    .btn-group .btn {
+        padding: 0.375rem 0.5rem;
+        font-size: 0.875rem;
+    }
+    
+    /* Mobile tab adjustments */
+    .nav-tabs {
+        padding: 1rem 0;
+        gap: 0.25rem;
+    }
+    
+    .nav-tabs .nav-link {
+        padding: 0.75rem 1rem;
+        font-size: 0.8rem;
+        min-width: auto;
+    }
+    
+    /* Mobile export buttons */
+    .dt-buttons .btn {
+        padding: 0.5rem 1rem !important;
+        font-size: 0.8rem !important;
+    }
+    
+    .card-header h4,
+    .card-header h5 {
+        font-size: 1.1rem !important;
+    }
+}
+
+/* Print styles */
+@media print {
+    .navbar, .nav-tabs, .btn-group, .dataTables_wrapper .dataTables_paginate,
+    .dataTables_wrapper .dataTables_length, .dataTables_wrapper .dataTables_filter {
+        display: none !important;
+    }
+    
+    .tab-content .tab-pane {
+        display: block !important;
+        opacity: 1 !important;
+    }
+    
+    .card {
+        break-inside: avoid;
+        margin-bottom: 1rem;
+        box-shadow: none;
+        border: 1px solid #ccc;
+    }
+    
+    body {
+        background: white;
+        color: black;
+    }
+}
+
+/* Additional modern touches */
+.card::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent-purple), var(--accent-blue));
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    border-radius: 16px 16px 0 0;
+}
+
+.card:hover::after {
+    opacity: 1;
+}
+
+/* Focus styles for accessibility */
+.nav-link:focus,
+.btn:focus,
+.paginate_button:focus {
+    outline: 2px solid var(--accent-purple);
+    outline-offset: 2px;
+}
+
+/* Enhanced Card Headers - Make them more exciting */
+.card-header {
+    background: linear-gradient(135deg, var(--accent-purple), #8b5cf6) !important;
+    border-bottom: none !important;
+    border-radius: 16px 16px 0 0 !important;
+    padding: 1.25rem 1.5rem !important;
+    position: relative !important;
+    overflow: hidden !important;
+}
+
+.card-header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url("data:image/svg+xml,%3Csvg width='20' height='20' viewBox='0 0 20 20' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3Cpattern id='grid' width='20' height='20' patternUnits='userSpaceOnUse'%3E%3Cpath d='M 20 0 L 0 0 0 20' fill='none' stroke='%23ffffff' stroke-width='0.5' stroke-opacity='0.05'/%3E%3C/pattern%3E%3C/defs%3E%3Crect width='100%25' height='100%25' fill='url(%23grid)'/%3E%3C/svg%3E");
+    z-index: 1;
+}
+
+.card-header h4,
+.card-header h5 {
+    color: white !important;
+    font-weight: 700 !important;
+    font-size: 1.25rem !important;
+    margin: 0 !important;
+    position: relative !important;
+    z-index: 2 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.025em !important;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2) !important;
+}
+
+.card-header .fas {
+    color: white !important;
+    margin-right: 0.75rem !important;
+    font-size: 1.125rem !important;
+    position: relative !important;
+    z-index: 2 !important;
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.2)) !important;
+}
+
+/* Enhanced Export Buttons - Make them cool */
+.dt-buttons {
+    margin-bottom: 1rem !important;
+    display: flex !important;
+    gap: 0.5rem !important;
+    flex-wrap: wrap !important;
+}
+
+.dt-buttons .btn {
+    background: linear-gradient(135deg, var(--bg-card), var(--bg-secondary)) !important;
+    border: 2px solid var(--accent-purple) !important;
+    color: var(--accent-purple) !important;
+    font-weight: 600 !important;
+    font-size: 0.875rem !important;
+    padding: 0.625rem 1.25rem !important;
+    border-radius: 25px !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.025em !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    position: relative !important;
+    overflow: hidden !important;
+    margin: 0 !important;
+    box-shadow: 0 2px 4px rgba(124, 58, 237, 0.1) !important;
+}
+
+.dt-buttons .btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s;
+    z-index: 1;
+}
+
+.dt-buttons .btn:hover::before {
+    left: 100%;
+}
+
+.dt-buttons .btn:hover {
+    background: linear-gradient(135deg, var(--accent-purple), #8b5cf6) !important;
+    color: white !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 6px 20px rgba(124, 58, 237, 0.3) !important;
+    border-color: var(--accent-purple) !important;
+}
+
+.dt-buttons .btn:active {
+    transform: translateY(0) !important;
+    box-shadow: 0 2px 8px rgba(124, 58, 237, 0.4) !important;
+}
+
+/* Button text positioning */
+.dt-buttons .btn * {
+    position: relative !important;
+    z-index: 2 !important;
+}
+
+/* Mobile responsive adjustments for new elements */
+@media (max-width: 768px) {
+    .dt-buttons .btn {
+        padding: 0.5rem 1rem !important;
+        font-size: 0.8rem !important;
+        border-radius: 20px !important;
+    }
+    
+    .card-header h4,
+    .card-header h5 {
+        font-size: 1.1rem !important;
+    }
+    
+    .card-header {
+        padding: 1rem 1.25rem !important;
+    }
+    
+    .dataTables_wrapper {
+        padding: 1rem !important;
+    }
+}
+
+/* Time Series Table - Basic styling only */
+.time-series-table th, .time-series-table td {
+    white-space: nowrap;
+    font-size: 0.8rem;
+}
+
+.sticky-left {
+    position: -webkit-sticky;
+    position: sticky;
+    left: 0;
+    z-index: 2;
+    background-color: var(--bs-table-bg);
+}
+
+/* Progress Bar Percentage Text Styling */
+.progress-percentage-text {
+    color: #000000 !important; /* Black text for light mode */
+}
+
+[data-bs-theme="dark"] .progress-percentage-text {
+    color: #ffffff !important; /* White text for dark mode */
+} 

@@ -1,0 +1,3089 @@
+<!-- Smart Table Component - Enhanced with histogram charts and division filters -->
+
+<!-- Custom DataTable Controls Header -->
+<div class="datatable-controls-header mb-3">
+    <div class="row align-items-center">
+        <div class="col-md-6">
+            <div class="d-flex align-items-center gap-3">
+                <!-- Show entries control will be moved here -->
+                <div id="{{ table_config.table_id }}_length_container" class="dataTables_length">
+                    <!-- DataTable will populate this -->
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="d-flex justify-content-end">
+                <!-- Search control will be moved here -->
+                <div id="{{ table_config.table_id }}_filter_container" class="dataTables_filter">
+                    <!-- DataTable will populate this -->
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Filter Accordion Interface -->
+<div id="{{ table_config.table_id }}_filter_accordion" class="filter-accordion">
+    <div class="accordion" id="accordion_{{ table_config.table_id }}">
+        <div class="accordion-item">
+            <h2 class="accordion-header" id="heading_{{ table_config.table_id }}">
+                <button class="accordion-button collapsed" type="button" 
+                        data-bs-toggle="collapse" data-bs-target="#collapse_{{ table_config.table_id }}" 
+                        aria-expanded="false" aria-controls="collapse_{{ table_config.table_id }}">
+                    <i class="fas fa-filter me-2"></i>
+                    Advanced Filters <span class="badge bg-primary ms-2" id="active_filters_{{ table_config.table_id }}">0</span>
+                </button>
+            </h2>
+            <div id="collapse_{{ table_config.table_id }}" class="accordion-collapse collapse" 
+                 aria-labelledby="heading_{{ table_config.table_id }}" data-bs-parent="#accordion_{{ table_config.table_id }}">
+                <div class="accordion-body">
+                    <div id="filter_controls_{{ table_config.table_id }}" class="row g-3">
+                        <!-- Filter controls will be dynamically generated here -->
+                    </div>
+                    <div class="row mt-3">
+                        <div class="col text-end">
+                            <button type="button" class="btn btn-outline-warning btn-sm me-2" id="clear_all_filters_{{ table_config.table_id }}">
+                                <i class="fas fa-times me-1"></i>Clear All Filters
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% if table_config.division_filter and table_config.division_filter.enabled %}
+<!-- Division Filter Section -->
+<div class="mb-3">
+    <div class="row align-items-center">
+        <div class="col-auto">
+            <label for="{{ table_config.table_id }}_division_filter" class="form-label mb-0">
+                <strong><i class="fas fa-filter me-1"></i>Filter by Division:</strong>
+            </label>
+        </div>
+        <div class="col-auto">
+            <select id="{{ table_config.table_id }}_division_filter" class="form-select" multiple style="min-width: 200px;">
+                {% for division in table_config.division_filter.divisions %}
+                <option value="{{ division }}" selected>{{ division }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-auto">
+            <button id="{{ table_config.table_id }}_reset_filter" class="btn btn-outline-secondary btn-sm">
+                <i class="fas fa-undo me-1"></i>Reset
+            </button>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+<div class="smart-table-container">
+    <div class="table-responsive">
+        <table id="{{ table_config.table_id }}" class="table table-striped table-hover table-bordered {{ table_config.table_classes | default('') }}">
+            <thead class="{{ table_config.header_classes | default('') }}">
+                <tr>
+                    {% for column in table_config.columns %}
+                    <th data-column-type="{{ column.data_type }}" 
+                        data-filter-type="{{ column.filter_type | default('auto') }}"
+                        {% if column.render_type == 'histogram' %}data-orderable="false"{% endif %}>
+                        {{ column.title }}
+                    </th>
+                    {% endfor %}
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in table_config.data %}
+                <tr>
+                    {% for column in table_config.columns %}
+                    <td 
+                        {% if column.render_type == 'status' %}
+                            style="background-color: #{{ row[column.field + '_color'] | default('6c757d') }}; color: white;"
+                        {% endif %}
+                    >
+                        {% if column.render_type == 'badge' %}
+                            <span class="badge" style="background-color: #{{ row[column.field + '_color'] | default('6c757d') }}; color: white; font-weight: 600;">
+                                {{ row[column.field] }}
+                            </span>
+                        {% elif column.render_type == 'status' %}
+                            <span style="color: white; font-weight: 600;">{{ row[column.field] }}</span>
+                        {% elif column.render_type == 'histogram' %}
+                            {% set histogram = row[column.field] %}
+                            {% if histogram and histogram.chart_data %}
+                            <div class="histogram-container" style="width: 100%; height: 50px; position: relative; padding: 1px;">
+                                <canvas class="histogram-chart" 
+                                        data-chart-data='{{ histogram.chart_data | tojson }}'
+                                        data-total-samples="{{ histogram.total_samples | default(0) }}"
+                                        data-status="{{ row.status }}"
+                                        data-status-color="{{ row.status_color | default('8b5cf6') }}"
+                                        width="140" height="50"
+                                        style="width: 100%; height: 100%; display: block;">
+                                </canvas>
+                                <div class="histogram-tooltip" style="position: absolute; top: 1px; right: 2px; font-size: 8px; color: #666; background: rgba(255,255,255,0.7); padding: 0px 2px; border-radius: 1px;">
+                                    n={{ histogram.total_samples | default(0) }}
+                                </div>
+                            </div>
+                            {% else %}
+                            <span class="text-muted">No data</span>
+                            {% endif %}
+                        {% elif column.render_type == 'progress' %}
+                            <div class="progress" style="height: 20px; position: relative;">
+                                <div class="progress-bar" role="progressbar" style="width: {{ row[column.field] }}%;"></div>
+                                <div class="progress-percentage-text" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-weight: 500; z-index: 10;">
+                                    {{ row[column.field] }}%
+                                </div>
+                            </div>
+                        {% elif column.render_type == 'currency' %}
+                            ${{ "%.2f"|format(row[column.field] | float) }}
+                        {% elif column.render_type == 'date' %}
+                            {{ row[column.field] | strftime('%Y-%m-%d') if row[column.field] else '-' }}
+                        {% elif column.render_type == 'boolean' %}
+                            <span class="badge {% if row[column.field] %}bg-success{% else %}bg-danger{% endif %}">
+                                {% if row[column.field] %}Yes{% else %}No{% endif %}
+                            </span>
+                        {% elif column.render_type == 'strong' %}
+                            <strong>{{ row[column.field] }}</strong>
+                        {% else %}
+                            {{ row[column.field] if row[column.field] is not none else '-' }}
+                        {% endif %}
+                    </td>
+                    {% endfor %}
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Pagination and Info will be moved to footer -->
+<div class="datatable-footer mt-3">
+    <div class="row align-items-center">
+        <div class="col-md-6">
+            <div id="{{ table_config.table_id }}_info_container" class="dataTables_info">
+                <!-- DataTable will populate this -->
+        </div>
+        </div>
+        <div class="col-md-6">
+            <div class="d-flex justify-content-end">
+                <div id="{{ table_config.table_id }}_paginate_container" class="dataTables_paginate">
+                    <!-- DataTable will populate this -->
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Styles for histogram charts -->
+<style>
+.histogram-container {
+    display: block;
+    width: 100%;
+    height: 50px;
+    background: transparent;
+    border: none;
+    border-radius: 2px;
+    padding: 1px;
+    position: relative;
+}
+
+/* Remove padding from histogram table cells to maximize chart area */
+.smart-table-container td:has(.histogram-container) {
+    padding: 0 !important;
+}
+
+/* Fallback for browsers that don't support :has() */
+.smart-table-container .histogram-cell {
+    padding: 0 !important;
+}
+
+.histogram-chart {
+    border-radius: 2px;
+    background: white;
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.05);
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+}
+
+.histogram-tooltip {
+    font-family: 'Segoe UI', sans-serif;
+    background: rgba(255,255,255,0.9);
+    color: #333;
+    padding: 1px 3px;
+    border-radius: 2px;
+    font-size: 9px;
+    font-weight: 500;
+    border: 1px solid rgba(0,0,0,0.1);
+    z-index: 5;
+}
+
+/* Division filter styling */
+#{{ table_config.table_id }}_division_filter {
+    max-height: 120px;
+    overflow-y: auto;
+}
+</style>
+
+<!-- Simplified inline filters - no dialog needed -->
+
+<style>
+/* General dialog styling */
+.filter-dialog {
+    background-color: var(--bs-body-bg);
+    border: 1px solid var(--bs-border-color);
+    border-radius: 0.375rem;
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+    width: 300px;
+    font-size: 0.9rem;
+}
+
+.filter-dialog-content {
+    display: flex;
+    flex-direction: column;
+}
+
+.filter-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--bs-border-color);
+    background-color: var(--bs-tertiary-bg);
+}
+
+.filter-body {
+    padding: 1rem;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.filter-footer {
+    padding: 0.75rem 1rem;
+    border-top: 1px solid var(--bs-border-color);
+    text-align: right;
+}
+
+/* Specific filter types */
+.filter-options {
+    max-height: 200px;
+    overflow-y: auto;
+    border: 1px solid var(--bs-border-color);
+    padding: 0.5rem;
+    border-radius: 0.25rem;
+}
+
+.filter-options .form-check {
+    margin-bottom: 0.25rem;
+}
+
+.range-filter .input-group {
+    margin-bottom: 0.5rem;
+}
+
+/* Date filter modal styling */
+.date-filter-modal {
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    background: rgba(0, 0, 0, 0.85) !important;
+}
+
+.flatpickr-calendar {
+    z-index: 9999999 !important;
+    position: fixed !important;
+    top: 50% !important;
+    left: 50% !important;
+    transform: translate(-50%, -50%) !important;
+}
+
+/* Old filter CSS removed - now using unified modal system */
+
+/* UNIFIED FILTER MODAL SYSTEM */
+.unified-filter-backdrop {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    background: rgba(0, 0, 0, 0.85) !important;
+    backdrop-filter: blur(8px) !important;
+    -webkit-backdrop-filter: blur(8px) !important;
+    z-index: 999999998 !important;
+    display: none;
+    margin: 0 !important;
+    padding: 0 !important;
+    transition: all 0.3s ease !important;
+    /* Ensure backdrop covers everything and isn't constrained by parent containers */
+    max-width: none !important;
+    max-height: none !important;
+    min-width: 100vw !important;
+    min-height: 100vh !important;
+    overflow: hidden !important;
+    /* Force the backdrop to be attached to the viewport */
+    box-sizing: border-box !important;
+    transform: none !important;
+    clip: auto !important;
+    contain: none !important;
+}
+
+.unified-filter-modal {
+    position: fixed !important;
+    top: 50% !important;
+    left: 50% !important;
+    right: auto !important;
+    bottom: auto !important;
+    transform: translate(-50%, -50%) !important;
+    z-index: 999999999 !important;
+    display: none;
+    max-width: 90vw !important;
+    max-height: 80vh !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.unified-filter-content {
+    background: white !important;
+    border-radius: 12px !important;
+    box-shadow: 0 25px 80px rgba(0, 0, 0, 0.6) !important;
+    overflow: hidden !important;
+    min-width: 400px !important;
+    max-width: 600px !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+}
+
+.unified-filter-header {
+    background: linear-gradient(135deg, #7c3aed, #8b5cf6) !important;
+    color: white !important;
+    padding: 1rem 1.5rem !important;
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+}
+
+.unified-filter-title {
+    margin: 0 !important;
+    font-size: 1.1rem !important;
+    font-weight: 600 !important;
+}
+
+.unified-filter-close {
+    background: none !important;
+    border: none !important;
+    color: white !important;
+    font-size: 1.2rem !important;
+    cursor: pointer !important;
+    padding: 0.25rem !important;
+    border-radius: 4px !important;
+    transition: background-color 0.2s ease !important;
+}
+
+.unified-filter-close:hover {
+    background: rgba(255, 255, 255, 0.2) !important;
+}
+
+.unified-filter-body {
+    padding: 1.5rem !important;
+    max-height: 50vh !important;
+    overflow-y: auto !important;
+}
+
+.unified-filter-footer {
+    background: #f8f9fa !important;
+    padding: 1rem 1.5rem !important;
+    border-top: 1px solid #dee2e6 !important;
+    display: flex !important;
+    justify-content: flex-end !important;
+    gap: 0.5rem !important;
+}
+
+/* Dark mode support for unified modals */
+[data-bs-theme="dark"] .unified-filter-content {
+    background: #374151 !important;
+    color: #e2e8f0 !important;
+}
+
+[data-bs-theme="dark"] .unified-filter-footer {
+    background: #4b5563 !important;
+    border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Filter Accordion Styles */
+.filter-accordion {
+    margin-bottom: 1rem;
+}
+
+.filter-accordion .accordion-button {
+    background: linear-gradient(135deg, #f8f9fa, #e9ecef) !important;
+    color: #495057 !important;
+    border: 1px solid #dee2e6 !important;
+    font-weight: 600 !important;
+}
+
+.filter-accordion .accordion-button:not(.collapsed) {
+    background: linear-gradient(135deg, #7c3aed, #8b5cf6) !important;
+    color: white !important;
+    box-shadow: none !important;
+}
+
+.filter-accordion .accordion-body {
+    background: #f8f9fa !important;
+    border: 1px solid #dee2e6 !important;
+    border-top: none !important;
+}
+
+[data-bs-theme="dark"] .filter-accordion .accordion-button {
+    background: linear-gradient(135deg, #374151, #4b5563) !important;
+    color: #e2e8f0 !important;
+    border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+[data-bs-theme="dark"] .filter-accordion .accordion-body {
+    background: #374151 !important;
+    border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .unified-filter-content {
+        min-width: 300px !important;
+        max-width: 95vw !important;
+    }
+    
+    .unified-filter-header {
+        padding: 0.75rem 1rem !important;
+    }
+    
+    .unified-filter-body {
+        padding: 1rem !important;
+    }
+    
+    .unified-filter-footer {
+        padding: 0.75rem 1rem !important;
+        flex-direction: column !important;
+    }
+}
+</style>
+
+<script>
+// Smart Table Initialization - Simplified and robust filtering system
+(function() {
+    'use strict';
+
+    var TABLE_ID = '{{ table_config.table_id }}';
+    
+    // Prevent multiple initializations
+    if (document.getElementById(TABLE_ID)?.dataset.initialized) {
+        return;
+    }
+    
+    // Mark as initialized
+    var tableElement = document.getElementById(TABLE_ID);
+    if (tableElement) {
+        tableElement.dataset.initialized = 'true';
+    }
+
+    // Function to move DataTable controls to custom containers
+    function moveDataTableControls(table, $) {
+        var tableId = table.table().node().id;
+        console.log('Moving DataTable controls for table:', tableId);
+        
+        // Create and move length control (Show entries dropdown)
+        var lengthHtml = '<label class="d-flex align-items-center gap-2">' +
+                        '<span class="text-muted">Show</span>' +
+                        '<select class="form-select form-select-sm" style="width: auto;">' +
+                        '<option value="10">10</option>' +
+                        '<option value="25">25</option>' +
+                        '<option value="50">50</option>' +
+                        '<option value="100">100</option>' +
+                        '<option value="-1">All</option>' +
+                        '</select>' +
+                        '<span class="text-muted">entries</span>' +
+                        '</label>';
+        
+        var $lengthContainer = $('#' + tableId + '_length_container');
+        $lengthContainer.html(lengthHtml);
+        
+        // Set current page length
+        var currentLength = table.page.len();
+        $lengthContainer.find('select').val(currentLength);
+        
+        // Bind change event
+        $lengthContainer.find('select').on('change', function() {
+            table.page.len($(this).val()).draw();
+        });
+        
+        // Create and move search control
+        var searchHtml = '<label class="d-flex align-items-center gap-2">' +
+                        '<span class="text-muted">Search:</span>' +
+                        '<input type="search" class="form-control form-control-sm" placeholder="Search..." style="width: 200px;">' +
+                        '</label>';
+        
+        var $filterContainer = $('#' + tableId + '_filter_container');
+        $filterContainer.html(searchHtml);
+        
+        // Bind search event
+        $filterContainer.find('input').on('keyup search', function() {
+            table.search($(this).val()).draw();
+        });
+        
+        // Create and move info display
+        function updateInfo() {
+            var info = table.page.info();
+            var infoText = 'Showing ' + (info.start + 1) + ' to ' + info.end + ' of ' + info.recordsTotal + ' entries';
+            if (info.recordsFiltered !== info.recordsTotal) {
+                infoText += ' (filtered from ' + info.recordsTotal + ' total entries)';
+            }
+            $('#' + tableId + '_info_container').html('<span class="text-muted">' + infoText + '</span>');
+        }
+        
+        // Create and move pagination
+        function updatePagination() {
+            var info = table.page.info();
+            var paginationHtml = '';
+            
+            if (info.pages > 1) {
+                paginationHtml = '<nav><ul class="pagination pagination-sm mb-0">';
+                
+                // Previous button
+                if (info.page > 0) {
+                    paginationHtml += '<li class="page-item"><a class="page-link" href="#" data-page="' + (info.page - 1) + '">Previous</a></li>';
+                } else {
+                    paginationHtml += '<li class="page-item disabled"><span class="page-link">Previous</span></li>';
+                }
+                
+                // Page numbers (simplified - show current and adjacent pages)
+                var startPage = Math.max(0, info.page - 2);
+                var endPage = Math.min(info.pages - 1, info.page + 2);
+                
+                for (var i = startPage; i <= endPage; i++) {
+                    if (i === info.page) {
+                        paginationHtml += '<li class="page-item active"><span class="page-link">' + (i + 1) + '</span></li>';
+                    } else {
+                        paginationHtml += '<li class="page-item"><a class="page-link" href="#" data-page="' + i + '">' + (i + 1) + '</a></li>';
+                    }
+                }
+                
+                // Next button
+                if (info.page < info.pages - 1) {
+                    paginationHtml += '<li class="page-item"><a class="page-link" href="#" data-page="' + (info.page + 1) + '">Next</a></li>';
+                } else {
+                    paginationHtml += '<li class="page-item disabled"><span class="page-link">Next</span></li>';
+                }
+                
+                paginationHtml += '</ul></nav>';
+            }
+            
+            var $paginateContainer = $('#' + tableId + '_paginate_container');
+            $paginateContainer.html(paginationHtml);
+            
+            // Bind pagination events
+            $paginateContainer.find('a[data-page]').on('click', function(e) {
+                e.preventDefault();
+                var page = parseInt($(this).data('page'));
+                table.page(page).draw('page');
+            });
+        }
+        
+        // Initial update
+        updateInfo();
+        updatePagination();
+        
+        // Update on table events
+        table.on('draw', function() {
+            updateInfo();
+            updatePagination();
+        });
+        
+        console.log('DataTable controls moved successfully');
+    }
+
+    // Advanced filtering system - Accordion-style filters
+    function initializeFilters(table, $) {
+        console.log('Smart Table: Advanced filter initialization');
+        
+        var tableId = table.table().node().id;
+        var filterContainer = $('#filter_controls_' + tableId);
+        var activeFilters = 0;
+        
+        // Clear existing filters
+        filterContainer.empty();
+        
+        table.columns().every(function (index) {
+            var column = this;
+            var header = $(column.header());
+            var title = header.text().trim();
+            var columnType = header.data('column-type') || 'string';
+            var filterType = header.data('filter-type') || 'auto';
+            
+            console.log('Smart Table: Column', index, ':', title, 'Type:', columnType, 'Filter:', filterType);
+            
+            if (filterType === 'none') {
+                return;
+            }
+            
+            // Determine filter type based on column data
+            var filterTypeToCreate = filterType;
+            if (filterType === 'auto') {
+                var uniqueValues = [];
+                column.data().unique().each(function(d) {
+                    var text = extractTextFromCell(d);
+                    if (text && uniqueValues.indexOf(text) === -1) {
+                        uniqueValues.push(text);
+                    }
+                });
+                
+                if (columnType === 'date' || title.toLowerCase().includes('date')) {
+                    filterTypeToCreate = 'date';
+                } else if (columnType === 'number' || columnType === 'integer' || columnType === 'float' || 
+                          title.toLowerCase().includes('count') || title.toLowerCase().includes('avg') || 
+                          title.toLowerCase().includes('min') || title.toLowerCase().includes('max') || 
+                          title.toLowerCase().includes('days') || title.toLowerCase().includes('%') ||
+                          isNumericColumn(uniqueValues)) {
+                    filterTypeToCreate = 'range';
+                } else if (uniqueValues.length <= 50) {
+                    filterTypeToCreate = 'checkbox';
+                } else {
+                    filterTypeToCreate = 'text';
+                }
+            }
+            
+            // Create accordion filter controls
+            createAccordionFilter(column, title, filterTypeToCreate, filterContainer, $);
+        });
+        
+        // Clear all filters button
+        $('#clear_all_filters_' + tableId).on('click', function() {
+            // Remove all custom search functions
+            $.fn.dataTable.ext.search = $.fn.dataTable.ext.search.filter(function(fn) {
+                return !fn.columnId || !fn.columnId.toString().includes(tableId);
+            });
+            
+            // Reset all filter controls
+            filterContainer.find('input, select').val('');
+            filterContainer.find('input[type="checkbox"]').prop('checked', false);
+            
+            // Reset button states
+            filterContainer.find('.btn-outline-danger').removeClass('btn-outline-danger').addClass('btn-outline-primary');
+            
+            // Update active filters count
+            updateActiveFiltersCount(tableId, 0);
+            
+            // Redraw table
+            table.draw();
+        });
+        
+        function updateActiveFiltersCount(tableId, count) {
+            $('#active_filters_' + tableId).text(count);
+            activeFilters = count;
+        }
+        
+        // Export update function for filter controls to use
+        window['updateActiveFiltersCount_' + tableId] = updateActiveFiltersCount;
+    }
+    
+    // Helper function to extract text from HTML cells
+    function extractTextFromCell(cellData) {
+        if (!cellData) return '';
+        return $('<div>').html(cellData).text().trim();
+    }
+    
+    // Helper function to check if column contains numeric data
+    function isNumericColumn(values) {
+        if (values.length === 0) return false;
+        
+        var numericCount = 0;
+        var totalChecked = Math.min(values.length, 20); // Check more samples
+        
+        for (var i = 0; i < totalChecked; i++) {
+            var value = values[i];
+            if (!value || value === '') continue;
+            
+            // Remove common non-numeric characters but preserve decimals and negatives
+            var cleaned = value.toString().replace(/[$,\s%]/g, '').trim();
+            
+            // Check if it's a valid number
+            if (!isNaN(parseFloat(cleaned)) && isFinite(cleaned)) {
+                numericCount++;
+            }
+        }
+        
+        // More lenient threshold - if 50% or more are numeric, treat as numeric column
+        return numericCount >= totalChecked * 0.5;
+    }
+    
+    // Excel-style checkbox filter
+    function createExcelStyleFilter(column, title, $) {
+        var headerCell = $(column.header());
+        var filterButton = $('<button type="button" class="btn btn-outline-primary btn-sm" style="font-size: 0.75rem;" title="Filter ' + title + '">')
+            .html('<i class="fas fa-filter"></i>');
+        
+        var filterContainer = $('<div class="excel-filter-container mt-2"></div>');
+        filterContainer.append(filterButton);
+        headerCell.append(filterContainer);
+        
+        var uniqueValues = [];
+        column.data().unique().each(function(d) {
+            var text = extractTextFromCell(d);
+            if (text && uniqueValues.indexOf(text) === -1) {
+                uniqueValues.push(text);
+            }
+        });
+        uniqueValues.sort();
+        
+        var selectedValues = [...uniqueValues];
+        
+        filterButton.on('click', function(e) {
+            e.preventDefault();
+                e.stopPropagation();
+            
+            // Create filter content
+            var filterContent = $('<div></div>');
+            
+            // Search box
+            var searchBox = $('<input type="text" class="form-control form-control-sm mb-3" placeholder="Search values...">');
+            filterContent.append(searchBox);
+            
+            // Select all checkbox
+            var selectAllContainer = $('<div class="form-check mb-2"></div>');
+            var selectAllCheckbox = $('<input class="form-check-input" type="checkbox" id="selectAll_' + Date.now() + '" checked>');
+            var selectAllLabel = $('<label class="form-check-label fw-bold"></label>');
+            selectAllLabel.attr('for', selectAllCheckbox.attr('id')).text('Select All (' + uniqueValues.length + ' items)');
+            selectAllContainer.append(selectAllCheckbox, selectAllLabel);
+            filterContent.append(selectAllContainer);
+            
+            // Values container
+            var valuesContainer = $('<div class="filter-values-container" style="max-height: 300px; overflow-y: auto; border: 1px solid #dee2e6; border-radius: 4px; padding: 0.5rem;"></div>');
+            
+            // Create checkboxes for each value
+            function createValueCheckboxes(valuesToShow) {
+                valuesContainer.empty();
+                valuesToShow.forEach(function(value) {
+                    var valueContainer = $('<div class="form-check"></div>');
+                    var checkbox = $('<input class="form-check-input value-checkbox" type="checkbox">');
+                    var label = $('<label class="form-check-label"></label>');
+                    
+                    checkbox.prop('checked', selectedValues.indexOf(value) !== -1);
+                    checkbox.data('value', value);
+                    label.text(value);
+                    
+                    valueContainer.append(checkbox, label);
+                    valuesContainer.append(valueContainer);
+                });
+            }
+            
+            createValueCheckboxes(uniqueValues);
+            filterContent.append(valuesContainer);
+            
+            // Create unified modal
+            var modal = createUnifiedFilterModal(
+                'Filter ' + title,
+                filterContent,
+                function() { // onApply
+                    // Get selected values
+                    selectedValues = [];
+                    valuesContainer.find('.value-checkbox:checked').each(function() {
+                        selectedValues.push($(this).data('value'));
+                    });
+
+            // Apply filter
+                    var columnId = 'column_' + column.index() + '_' + Date.now();
+                    
+                    // Remove existing search function for this column
+                    $.fn.dataTable.ext.search = $.fn.dataTable.ext.search.filter(function(fn) {
+                        return fn.columnId !== columnId;
+                    });
+                    
+                    if (selectedValues.length === 0 || selectedValues.length === uniqueValues.length) {
+                        // Show all or none selected, remove filter
+                        filterButton.removeClass('btn-outline-danger').addClass('btn-outline-primary');
+                    } else {
+                        // Apply filter
+                        var searchFunction = function(settings, data, dataIndex) {
+                            if (settings.nTable !== column.table().node()) return true;
+                            var cellData = extractTextFromCell(data[column.index()]);
+                            return selectedValues.indexOf(cellData) !== -1;
+                        };
+                        searchFunction.columnId = columnId;
+                        $.fn.dataTable.ext.search.push(searchFunction);
+                        
+                        // Update button appearance
+                        filterButton.removeClass('btn-outline-primary').addClass('btn-outline-danger');
+                    }
+                    
+                    column.table().draw();
+                },
+                function() { // onClear
+                    selectedValues = [...uniqueValues];
+                    valuesContainer.find('.value-checkbox').prop('checked', true);
+                    selectAllCheckbox.prop('checked', true);
+                    selectAllLabel.text('Select All (' + uniqueValues.length + ' items)');
+                }
+            );
+            
+            // Search functionality
+            searchBox.on('keyup', function() {
+                var searchTerm = $(this).val().toLowerCase();
+                var filteredValues = uniqueValues.filter(function(value) {
+                    return value.toLowerCase().indexOf(searchTerm) !== -1;
+                });
+                createValueCheckboxes(filteredValues);
+            });
+            
+            // Select all functionality
+            selectAllCheckbox.on('change', function() {
+                var isChecked = $(this).prop('checked');
+                valuesContainer.find('.value-checkbox').prop('checked', isChecked);
+            });
+            
+            // Update select all when individual checkboxes change
+            valuesContainer.on('change', '.value-checkbox', function() {
+                var totalCheckboxes = valuesContainer.find('.value-checkbox').length;
+                var checkedCheckboxes = valuesContainer.find('.value-checkbox:checked').length;
+                selectAllCheckbox.prop('checked', checkedCheckboxes === totalCheckboxes);
+                selectAllLabel.text('Select All (' + checkedCheckboxes + ' of ' + totalCheckboxes + ' items)');
+            });
+        });
+    }
+    
+    // Range filter for numeric columns
+    function createRangeFilter(column, title, $) {
+        var headerCell = $(column.header());
+        var filterContainer = $('<div class="range-filter-container mt-2"></div>');
+        var filterButton = $('<button type="button" class="btn btn-outline-primary btn-sm" style="font-size: 0.75rem;" title="Filter ' + title + ' by range">')
+            .html('<i class="fas fa-sort-numeric-up"></i>');
+        
+        filterContainer.append(filterButton);
+        headerCell.append(filterContainer);
+        
+        var selectedMin = null;
+        var selectedMax = null;
+        
+        filterButton.on('click', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            
+            // Create filter content
+            var filterContent = $('<div></div>');
+            
+            // Range inputs
+            var rangeContainer = $('<div class="row g-2 mb-3"></div>');
+            
+            var minGroup = $('<div class="col-6"></div>');
+            minGroup.append('<label class="form-label small">Minimum Value</label>');
+            var minInput = $('<input type="number" class="form-control form-control-sm" placeholder="Enter min value">');
+            if (selectedMin !== null) minInput.val(selectedMin);
+            minGroup.append(minInput);
+            
+            var maxGroup = $('<div class="col-6"></div>');
+            maxGroup.append('<label class="form-label small">Maximum Value</label>');
+            var maxInput = $('<input type="number" class="form-control form-control-sm" placeholder="Enter max value">');
+            if (selectedMax !== null) maxInput.val(selectedMax);
+            maxGroup.append(maxInput);
+            
+            rangeContainer.append(minGroup, maxGroup);
+            filterContent.append(rangeContainer);
+            
+            // Quick preset buttons (analyze data for presets)
+            var values = [];
+            column.data().each(function(d) {
+                var cellData = extractTextFromCell(d);
+                var value = parseFloat(cellData.replace(/[^0-9.-]/g, ''));
+                if (!isNaN(value)) values.push(value);
+            });
+            
+            if (values.length > 0) {
+                values.sort(function(a, b) { return a - b; });
+                var min = values[0];
+                var max = values[values.length - 1];
+                var q1 = values[Math.floor(values.length * 0.25)];
+                var q3 = values[Math.floor(values.length * 0.75)];
+                
+                var presetsContainer = $('<div class="mb-3"></div>');
+                presetsContainer.append('<label class="form-label small">Quick Presets</label>');
+                var presetsRow = $('<div class="d-flex flex-wrap gap-1"></div>');
+                
+                var presets = [
+                    { label: 'Bottom 25%', min: min, max: q1 },
+                    { label: 'Middle 50%', min: q1, max: q3 },
+                    { label: 'Top 25%', min: q3, max: max },
+                    { label: 'All Values', min: null, max: null }
+                ];
+                
+                presets.forEach(function(preset) {
+                    var btn = $('<button type="button" class="btn btn-outline-secondary btn-sm">' + preset.label + '</button>');
+                    btn.on('click', function() {
+                        minInput.val(preset.min || '');
+                        maxInput.val(preset.max || '');
+                        selectedMin = preset.min;
+                        selectedMax = preset.max;
+                    });
+                    presetsRow.append(btn);
+                });
+                
+                presetsContainer.append(presetsRow);
+                filterContent.append(presetsContainer);
+            }
+            
+            // Create unified modal
+            var modal = createUnifiedFilterModal(
+                'Filter ' + title + ' by Range',
+                filterContent,
+                function() { // onApply
+                    var minValue = minInput.val();
+                    var maxValue = maxInput.val();
+                    
+                    selectedMin = minValue ? parseFloat(minValue) : null;
+                    selectedMax = maxValue ? parseFloat(maxValue) : null;
+                    
+                    // Apply range filter
+                    var columnId = 'range_column_' + column.index() + '_' + Date.now();
+                    
+                    // Remove existing search function for this column
+                    $.fn.dataTable.ext.search = $.fn.dataTable.ext.search.filter(function(fn) {
+                        return fn.columnId !== columnId;
+                    });
+                    
+                    if (selectedMin !== null || selectedMax !== null) {
+                        var searchFunction = function(settings, data, dataIndex) {
+                            if (settings.nTable !== column.table().node()) return true;
+                            
+                            var cellData = extractTextFromCell(data[column.index()]);
+                            var value = parseFloat(cellData.replace(/[^0-9.-]/g, ''));
+                            
+                            if (isNaN(value)) return false;
+                            
+                            var min = selectedMin !== null ? selectedMin : -Infinity;
+                            var max = selectedMax !== null ? selectedMax : Infinity;
+                            
+                            return value >= min && value <= max;
+                        };
+                        searchFunction.columnId = columnId;
+                        $.fn.dataTable.ext.search.push(searchFunction);
+                        
+                        // Update button appearance
+                        filterButton.removeClass('btn-outline-primary').addClass('btn-outline-danger');
+                    } else {
+                        // Remove filter
+                        filterButton.removeClass('btn-outline-danger').addClass('btn-outline-primary');
+                    }
+                    
+                    column.table().draw();
+                },
+                function() { // onClear
+                    selectedMin = null;
+                    selectedMax = null;
+                    minInput.val('');
+                    maxInput.val('');
+                }
+            );
+        });
+    }
+    
+    // Date range filter
+    function createDateFilter(column, title, $) {
+        var headerCell = $(column.header());
+        var filterContainer = $('<div class="date-filter-container mt-2"></div>');
+        var filterButton = $('<button type="button" class="btn btn-outline-primary btn-sm" style="font-size: 0.75rem;" title="Filter ' + title + ' by date range">')
+            .html('<i class="fas fa-calendar-alt"></i>');
+        
+        filterContainer.append(filterButton);
+        headerCell.append(filterContainer);
+        
+        var selectedFromDate = null;
+        var selectedToDate = null;
+        
+        filterButton.on('click', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            
+            // Create filter content
+            var filterContent = $('<div></div>');
+            
+            // Date range inputs
+            var dateRangeContainer = $('<div class="row g-2 mb-3"></div>');
+            
+            var fromGroup = $('<div class="col-6"></div>');
+            fromGroup.append('<label class="form-label small">From Date</label>');
+            var fromInput = $('<input type="text" class="form-control form-control-sm" id="fromDate_' + Date.now() + '" placeholder="Select start date">');
+            fromGroup.append(fromInput);
+            
+            var toGroup = $('<div class="col-6"></div>');
+            toGroup.append('<label class="form-label small">To Date</label>');
+            var toInput = $('<input type="text" class="form-control form-control-sm" id="toDate_' + Date.now() + '" placeholder="Select end date">');
+            toGroup.append(toInput);
+            
+            dateRangeContainer.append(fromGroup, toGroup);
+            filterContent.append(dateRangeContainer);
+            
+            // Quick preset buttons
+            var presetsContainer = $('<div class="mb-3"></div>');
+            presetsContainer.append('<label class="form-label small">Quick Presets</label>');
+            var presetsRow = $('<div class="d-flex flex-wrap gap-1"></div>');
+            
+            var presets = [
+                { label: 'Today', days: 0 },
+                { label: 'Last 7 days', days: 7 },
+                { label: 'Last 30 days', days: 30 },
+                { label: 'Last 90 days', days: 90 }
+            ];
+            
+            presets.forEach(function(preset) {
+                var btn = $('<button type="button" class="btn btn-outline-secondary btn-sm">' + preset.label + '</button>');
+                btn.on('click', function() {
+                    var endDate = new Date();
+                    var startDate = new Date();
+                    startDate.setDate(endDate.getDate() - preset.days);
+                    
+                    fromInput.val(startDate.toISOString().split('T')[0]);
+                    toInput.val(endDate.toISOString().split('T')[0]);
+                    
+                    selectedFromDate = startDate;
+                    selectedToDate = endDate;
+                });
+                presetsRow.append(btn);
+            });
+            
+            presetsContainer.append(presetsRow);
+            filterContent.append(presetsContainer);
+            
+            // Create unified modal
+            var modal = createUnifiedFilterModal(
+                'Filter ' + title + ' by Date Range',
+                filterContent,
+                function() { // onApply
+                    var fromValue = fromInput.val();
+                    var toValue = toInput.val();
+                    
+                    if (fromValue) selectedFromDate = new Date(fromValue);
+                    if (toValue) selectedToDate = new Date(toValue);
+                    
+                    // Apply date filter
+                    var columnId = 'date_column_' + column.index() + '_' + Date.now();
+                    
+                    // Remove existing search function for this column
+                    $.fn.dataTable.ext.search = $.fn.dataTable.ext.search.filter(function(fn) {
+                        return fn.columnId !== columnId;
+                    });
+                    
+                    if (selectedFromDate || selectedToDate) {
+                        var searchFunction = function(settings, data, dataIndex) {
+                            if (settings.nTable !== column.table().node()) return true;
+                            
+                            var cellData = extractTextFromCell(data[column.index()]);
+                            var cellDate = parseDate(cellData);
+                            
+                            if (!cellDate) return false;
+                            
+                            if (selectedFromDate && cellDate < selectedFromDate) return false;
+                            if (selectedToDate && cellDate > selectedToDate) return false;
+                            
+                            return true;
+                        };
+                        searchFunction.columnId = columnId;
+                        $.fn.dataTable.ext.search.push(searchFunction);
+                        
+                        // Update button appearance
+                        filterButton.removeClass('btn-outline-primary').addClass('btn-outline-danger');
+                    } else {
+                        // Remove filter
+                        filterButton.removeClass('btn-outline-danger').addClass('btn-outline-primary');
+                    }
+                    
+                    column.table().draw();
+                },
+                function() { // onClear
+                    selectedFromDate = null;
+                    selectedToDate = null;
+                    fromInput.val('');
+                    toInput.val('');
+                }
+            );
+            
+            // Initialize flatpickr on the inputs after modal is shown
+            setTimeout(function() {
+                if (typeof flatpickr !== 'undefined') {
+                    flatpickr(fromInput[0], {
+                        dateFormat: 'Y-m-d',
+                        defaultDate: selectedFromDate,
+                        onChange: function(selectedDates) {
+                            if (selectedDates.length > 0) {
+                                selectedFromDate = selectedDates[0];
+                            }
+                        }
+                    });
+                    
+                    flatpickr(toInput[0], {
+                        dateFormat: 'Y-m-d',
+                        defaultDate: selectedToDate,
+                        onChange: function(selectedDates) {
+                            if (selectedDates.length > 0) {
+                                selectedToDate = selectedDates[0];
+                            }
+                        }
+                    });
+                }
+            }, 100);
+        });
+    }
+    
+    // Simple text filter
+    function createTextFilter(column, title, $) {
+        var headerCell = $(column.header());
+        var input = $('<input type="text" placeholder="Search..." class="form-control form-control-sm mt-2" title="Filter ' + title + '" />')
+            .on('keyup change', function() {
+                var val = $(this).val();
+                column.search(val, true, false).draw();
+            });
+        
+        input.on('click', function(e) {
+            e.stopPropagation();
+        });
+        
+        headerCell.append(input);
+    }
+
+    // Wait for jQuery and DataTables to be available
+    function waitForDependencies(callback) {
+        if (typeof window.jQuery !== 'undefined' && typeof window.jQuery.fn.DataTable !== 'undefined') {
+            callback();
+            } else {
+            setTimeout(function() {
+                waitForDependencies(callback);
+            }, 100);
+        }
+    }
+    
+    // Initialize when dependencies are ready
+    waitForDependencies(function() {
+        var $ = window.jQuery;
+        
+        console.log('Smart Table: Initializing table with ID:', TABLE_ID);
+        console.log('Smart Table: Table element found:', document.getElementById(TABLE_ID) ? 'Yes' : 'No');
+        
+        try {
+            // Initialize DataTable with configuration
+            var tableConfig = {{ table_config.options | tojson | safe }};
+            
+            // Add custom configuration for better filtering
+            tableConfig.orderCellsTop = true;
+            tableConfig.fixedHeader = false;
+            tableConfig.scrollX = false; // Disable horizontal scrolling to maintain full width
+            tableConfig.scrollCollapse = false; // Prevent collapsing
+            tableConfig.autoWidth = false; // Disable auto width calculation
+            
+            // CUSTOM DOM LAYOUT: Remove default positioning, we'll move controls manually
+            tableConfig.dom = 'rt'; // Only show table (r) and processing (t)
+            
+            // CONSOLIDATED RENDERING: Remove multiple setTimeout calls and coordinate all rendering
+            tableConfig.initComplete = function() {
+                var table = this.api();
+                console.log('Smart Table: DataTable initialization complete, starting coordinated rendering...');
+                
+                // Step 1: Move DataTable controls to custom containers
+                moveDataTableControls(table, $);
+                
+                // Step 2: Initialize filters immediately (no delay)
+                console.log('Smart Table: Initializing filters...');
+                initializeFilters(table, $);
+                
+                // Step 3: Initialize division filter if enabled
+                {% if table_config.division_filter and table_config.division_filter.enabled %}
+                initializeDivisionFilter(table);
+                {% endif %}
+                
+                // Step 4: Wait for DOM to settle, then render histograms once
+                // Use requestAnimationFrame for smooth rendering
+                requestAnimationFrame(function() {
+                    console.log('Smart Table: Rendering histograms...');
+                    renderHistogramCharts();
+                    
+                    // Step 5: Final table adjustment after all components are ready
+                    requestAnimationFrame(function() {
+                        table.columns.adjust();
+                        console.log('Smart Table: All rendering complete');
+                    });
+                });
+            };
+            
+            // Remove the separate drawCallback to avoid duplicate histogram rendering
+            tableConfig.drawCallback = function() {
+                // Only adjust columns on redraw, don't re-render histograms
+                var table = this.api();
+                table.columns.adjust();
+            };
+            
+            console.log('Smart Table: DataTable config:', tableConfig);
+            
+            // Initialize the table
+            var table = $('#' + TABLE_ID).DataTable(tableConfig);
+            
+            console.log('Smart Table: DataTable initialized successfully');
+            
+            // REMOVED: All setTimeout calls for histogram rendering and filter initialization
+            // These are now handled in the coordinated initComplete callback above
+            
+        } catch (error) {
+            console.error('Error initializing DataTable:', error);
+        }
+    });
+
+    // D3.js-powered histogram rendering with interactive features
+    function renderHistogramCharts() {
+        console.log('Rendering histograms with D3.js');
+        
+        // REMOVED: D3 availability check to prevent additional delays
+        // The D3 library should be loaded before this script runs
+        if (typeof d3 === 'undefined') {
+            console.error('D3.js not available - histograms will not render');
+            return;
+        }
+        
+        // Process each histogram container
+        d3.selectAll('.histogram-container').each(function() {
+            const container = d3.select(this);
+            const canvas = container.select('.histogram-chart').node();
+            
+            if (!canvas) return;
+            
+            try {
+                // Get data attributes
+                const chartDataAttr = canvas.getAttribute('data-chart-data');
+                let jsonStr = chartDataAttr || '[]';
+                // Replace common HTML entities that break JSON parsing
+                jsonStr = jsonStr.replace(/&quot;/g, '"').replace(/&#39;/g, "'");
+                let chartData = [];
+                try {
+                    chartData = JSON.parse(jsonStr);
+                } catch(parseErr) {
+                    console.warn('Failed to parse histogram data JSON, defaulting to empty array. Raw:', jsonStr, parseErr);
+                    chartData = [];
+                }
+                const totalSamples = parseInt(canvas.getAttribute('data-total-samples') || '0');
+                const status = canvas.getAttribute('data-status') || 'Unknown';
+                const statusColor = '#' + (canvas.getAttribute('data-status-color') || '8b5cf6');
+                
+                // Remove any existing SVG
+                container.select('svg').remove();
+                
+                // Get container dimensions - fill 100% width and height
+                const containerNode = container.node();
+                const containerRect = containerNode.getBoundingClientRect();
+                // Enforce a minimum width so DataTables doesn\'t shrink column too small after redraws
+                containerNode.style.minWidth = '200px';
+                if (containerNode.parentElement) {
+                    containerNode.parentElement.style.minWidth = '200px';
+                }
+                // Also inspect the parent <td> (or parent element) to get full available width after DataTable redraws
+                const parentRect = (containerNode.parentElement || {}).getBoundingClientRect ? containerNode.parentElement.getBoundingClientRect() : { width: 0, height: 0 };
+                const width = Math.max(120, parentRect.width || containerRect.width || 150);
+                const height = Math.max(40, parentRect.height || containerRect.height || 48);
+                
+                // Force container to fill the full width/height of its parent cell
+                container
+                    .style('width', '100%')
+                    .style('height', height + 'px')
+                    .style('display', 'block')
+                    .style('position', 'relative');
+                
+                if (chartData.length === 0) {
+                    // Create "No data" message
+                    const svg = container
+                        .append('svg')
+                        .attr('width', width)
+                        .attr('height', height)
+                        .style('position', 'absolute')
+                        .style('top', '0')
+                        .style('left', '0')
+                        .style('background', 'transparent')
+                        .style('fill', 'none');
+                    // Also ensure parent container is transparent
+                    container.style('background', 'transparent');
+                    if (containerNode.parentElement) {
+                        containerNode.parentElement.style.background = 'transparent';
+                    }
+                    
+                    svg.append('text')
+                        .attr('x', width / 2)
+                        .attr('y', height / 2)
+                        .attr('text-anchor', 'middle')
+                        .attr('dy', '0.35em')
+                        .style('font-size', '10px')
+                        .style('fill', '#999')
+                        .text('No data');
+                    
+                    return;
+                }
+                
+                // Adjusted margins - more space on left for Y-axis, less on right
+                const margin = { top: 2, right: 8, bottom: 8, left: 18 };
+                const chartWidth = width - margin.left - margin.right;
+                const chartHeight = height - margin.top - margin.bottom;
+                
+                // Create SVG
+                const svg = container
+                    .append('svg')
+                    .attr('width', '100%')
+                    .attr('height', height)
+                    .attr('viewBox', `0 0 ${width} ${height}`)
+                    .style('position', 'absolute')
+                    .style('top', '0')
+                    .style('left', '0');
+                
+                const g = svg.append('g')
+                    .attr('transform', `translate(${margin.left},${margin.top})`);
+                
+                // Set up scales
+                const xScale = d3.scaleBand()
+                    .domain(d3.range(chartData.length))
+                    .range([0, chartWidth])
+                    .padding(0.1);
+                
+                const yScale = d3.scaleLinear()
+                    .domain([0, d3.max(chartData, d => d.count)])
+                    .range([chartHeight, 0]);
+                
+                // Create gradient definition
+                const defs = svg.append('defs');
+                const gradientId = `histogram-gradient-${Math.random().toString(36).substr(2, 9)}`;
+                const gradient = defs.append('linearGradient')
+                    .attr('id', gradientId)
+                    .attr('x1', '0%')
+                    .attr('y1', '0%')
+                    .attr('x2', '0%')
+                    .attr('y2', '100%');
+                
+                gradient.append('stop')
+                    .attr('offset', '0%')
+                    .attr('stop-color', statusColor)
+                    .attr('stop-opacity', 1);
+                
+                gradient.append('stop')
+                    .attr('offset', '100%')
+                    .attr('stop-color', statusColor)
+                    .attr('stop-opacity', 0.7);
+                
+                // Draw axes
+                const xAxis = g.append('g')
+                    .attr('class', 'x-axis')
+                    .attr('transform', `translate(0,${chartHeight})`);
+                
+                xAxis.append('line')
+                    .attr('x1', 0)
+                    .attr('x2', chartWidth)
+                    .attr('y1', 0)
+                    .attr('y2', 0)
+                    .style('stroke', '#ddd')
+                    .style('stroke-width', 1);
+                
+                const yAxis = g.append('g')
+                    .attr('class', 'y-axis');
+                
+                yAxis.append('line')
+                    .attr('x1', 0)
+                    .attr('x2', 0)
+                    .attr('y1', 0)
+                    .attr('y2', chartHeight)
+                    .style('stroke', '#ddd')
+                    .style('stroke-width', 1);
+                
+                // Y-axis labels
+                const maxCount = d3.max(chartData, d => d.count);
+                yAxis.append('text')
+                    .attr('x', -2)
+                    .attr('y', 2)
+                    .attr('dy', '0.7em')
+                    .style('font-size', '7px')
+                    .style('fill', '#666')
+                    .style('text-anchor', 'end')
+                    .text(maxCount);
+                
+                yAxis.append('text')
+                    .attr('x', -2)
+                    .attr('y', chartHeight)
+                    .attr('dy', '0.35em')
+                    .style('font-size', '7px')
+                    .style('fill', '#666')
+                    .style('text-anchor', 'end')
+                    .text('0');
+                
+                // X-axis range labels
+                if (chartData.length > 0) {
+                    const firstRange = chartData[0].range.split('-')[0];
+                    const lastRange = chartData[chartData.length - 1].range.split('-')[1];
+                    
+                    xAxis.append('text')
+                        .attr('x', 0)
+                        .attr('y', 7)
+                        .style('font-size', '6px')
+                        .style('fill', '#666')
+                        .text(firstRange);
+                    
+                    xAxis.append('text')
+                        .attr('x', chartWidth)
+                        .attr('y', 7)
+                        .style('font-size', '6px')
+                        .style('fill', '#666')
+                        .style('text-anchor', 'end')
+                        .text(lastRange);
+                }
+                
+                // Create tooltip
+                const tooltip = d3.select('body').selectAll('.d3-histogram-tooltip')
+                    .data([null]);
+                
+                const tooltipEnter = tooltip.enter()
+                    .append('div')
+                    .attr('class', 'd3-histogram-tooltip')
+                    .style('position', 'absolute')
+                    .style('background', 'rgba(0,0,0,0.9)')
+                    .style('color', 'white')
+                    .style('padding', '6px 10px')
+                    .style('border-radius', '4px')
+                    .style('font-size', '11px')
+                    .style('pointer-events', 'none')
+                    .style('z-index', '10000')
+                    .style('box-shadow', '0 2px 8px rgba(0,0,0,0.3)')
+                    .style('opacity', 0);
+                
+                const tooltipMerged = tooltipEnter.merge(tooltip);
+                
+                // Draw bars with interactions
+                const bars = g.selectAll('.bar')
+                    .data(chartData)
+                    .enter().append('rect')
+                    .attr('class', 'bar')
+                    .attr('x', (d, i) => xScale(i))
+                    .attr('y', d => yScale(d.count))
+                    .attr('width', xScale.bandwidth())
+                    .attr('height', d => chartHeight - yScale(d.count))
+                    .attr('fill', `url(#${gradientId})`)
+                    .attr('stroke', statusColor)
+                    .attr('stroke-width', 0.5)
+                    .style('cursor', 'pointer')
+                    .on('mouseover', function(event, d) {
+                        // Highlight bar
+                        d3.select(this)
+                            .attr('stroke-width', 1.5)
+                            .style('filter', 'brightness(1.1)');
+                        
+                        // Show tooltip
+                        tooltipMerged
+                            .html(`
+                                <div style="font-weight: bold; margin-bottom: 2px;">${status}</div>
+                                <div>${d.range} days: <strong>${d.count}</strong> operators</div>
+                                <div style="font-size: 10px; color: #ccc;">
+                                    ${d.percentage}% of ${totalSamples} total
+                        </div>
+                            `)
+                            .style('left', (event.pageX + 10) + 'px')
+                            .style('top', (event.pageY - 15) + 'px')
+                            .transition()
+                            .duration(200)
+                            .style('opacity', 1);
+                    })
+                    .on('mousemove', function(event) {
+                        tooltipMerged
+                            .style('left', (event.pageX + 10) + 'px')
+                            .style('top', (event.pageY - 15) + 'px');
+                    })
+                    .on('mouseout', function() {
+                        // Reset bar
+                        d3.select(this)
+                            .attr('stroke-width', 0.5)
+                            .style('filter', 'none');
+                        
+                        // Hide tooltip
+                        tooltipMerged
+                            .transition()
+                            .duration(300)
+                            .style('opacity', 0);
+                    });
+                
+                // Hide the original canvas
+                d3.select(canvas).style('display', 'none');
+                
+                // console.log(`D3 histogram rendered: ${chartData.length} bars for ${status}`);
+                
+            } catch (error) {
+                console.error('Error rendering D3 histogram:', error);
+            }
+        });
+    }
+
+    {% if table_config.division_filter and table_config.division_filter.enabled %}
+    // Enhanced division filtering with histogram recalculation
+    function initializeDivisionFilter(dataTable) {
+        var filterSelect = document.getElementById(TABLE_ID + '_division_filter');
+        var resetButton = document.getElementById(TABLE_ID + '_reset_filter');
+        
+        if (!filterSelect || !resetButton) return;
+        
+        // Store original raw data for filtering
+        var originalRawData = {{ table_config.division_filter.raw_data | tojson | safe }};
+        var originalTableData = {{ table_config.data | tojson | safe }};
+        
+        console.log('Division filter initialized with', originalRawData.length, 'raw records');
+        
+        // Function to recalculate histograms based on filtered data
+        function recalculateHistograms(selectedDivisions) {
+            console.log('Recalculating histograms for divisions:', selectedDivisions);
+            
+            // Filter raw data by selected divisions
+            var filteredRawData = originalRawData;
+            if (selectedDivisions.length > 0) {
+                filteredRawData = originalRawData.filter(function(record) {
+                    return selectedDivisions.includes(record.division);
+                });
+            }
+            
+            console.log('Filtered raw data:', filteredRawData.length, 'records');
+            
+            // Recalculate status counts and histograms
+            var statusCounts = {};
+            var statusDaysData = {};
+            
+            filteredRawData.forEach(function(record) {
+                var status = record.current_status;
+                var days = record.days_in_current_status;
+                
+                if (!statusCounts[status]) {
+                    statusCounts[status] = 0;
+                    statusDaysData[status] = [];
+                }
+                statusCounts[status]++;
+                if (days !== null && days !== undefined && !isNaN(days)) {
+                    statusDaysData[status].push(days);
+                }
+            });
+            
+            // Update table data with new counts and histograms
+            var updatedTableData = originalTableData.map(function(row) {
+                var status = row.status;
+                var newCount = statusCounts[status] || 0;
+                var daysData = statusDaysData[status] || [];
+                
+                // Calculate new percentage
+                var totalCount = Object.values(statusCounts).reduce(function(sum, count) { return sum + count; }, 0);
+                var newPercentage = totalCount > 0 ? ((newCount / totalCount) * 100).toFixed(1) : '0.0';
+                
+                // Generate new histogram data
+                var newHistogramData = generateHistogramData(daysData);
+                
+                return {
+                    ...row,
+                    count: newCount,
+                    percentage: newPercentage + '%',
+                    histogram_data: newHistogramData
+                };
+            });
+            
+            // Update DataTable with new data
+            dataTable.clear();
+            dataTable.rows.add(updatedTableData.map(function(row) {
+                // Build status badge HTML
+                var statusColor = row.status_color ? ('#' + row.status_color) : '#6c757d';
+                var statusBadge = '<span class="badge" style="background-color:' + statusColor + ';">' + row.status + '</span>';
+                
+                // Build percent progress bar (simple badge if 0)
+                var pct = row.percentage;
+                var percentValue = typeof pct === 'string' ? parseFloat(pct.replace('%','')) : pct;
+                var percentBar = '<div class="progress" style="height: 18px; position: relative;">' +
+                                  '<div class="progress-bar bg-primary" role="progressbar" style="width:' + percentValue + '%;min-width:25px;"></div>' +
+                                  '<div class="progress-percentage-text" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-weight: 500; z-index: 10;">' + percentValue.toFixed(1) + '%</div>' +
+                                  '</div>';
+                
+                // Build histogram HTML container
+                var hist = row.histogram_data;
+                var canvasId = 'hist_' + row.status.replace(/\s+/g, '_');
+                var histogramHTML = '<div class="histogram-container" style="width: 100%; height: 50px; position: relative; padding: 1px;">' +
+                    '<canvas id="' + canvasId + '" class="histogram-chart" data-chart-data=\'' +
+                    JSON.stringify(hist.chart_data).replace(/&/g, '&amp;').replace(/'/g, '&#39;').replace(/"/g, '&quot;') + '\'' +
+                    ' data-total-samples="' + hist.total_samples + '" data-status="' + row.status + '" data-status-color="' + (row.status_color || '8b5cf6') + '"' +
+                    ' width="140" height="50" style="width:100%;height:100%;display:block;"></canvas>' +
+                    '<div class="histogram-tooltip" style="position:absolute;top:1px;right:2px;font-size:8px;color:#666;background:rgba(255,255,255,0.7);padding:0 2px;border-radius:1px;">n=' + hist.total_samples + '</div>' +
+                    '</div>';
+                
+                // Build row array matching 15-column structure
+                return [
+                    statusBadge,                   // 0 Status badge
+                    row.count,                     // 1 Count
+                    percentBar,                    // 2 Percentage with progress bar
+                    histogramHTML,                 // 3 Histogram
+                    row.avg || '',                 // 4 Avg Days
+                    row.min || '',                 // 5 Min
+                    row.max || '',                 // 6 Max
+                    row.median || '',              // 7 Median
+                    row.std_dev || '',             // 8 Std Dev
+                    row.cv || '',                  // 9 CV%
+                    row.q1 || '',                  //10 Q1
+                    row.q3 || '',                  //11 Q3
+                    row.iqr || '',                 //12 IQR
+                    row.skewness || '',            //13 Skewness
+                    row.kurtosis || ''             //14 Kurtosis
+                ];
+            }));
+            dataTable.draw();
+            
+            // Re-render histograms with new data
+            setTimeout(function() {
+                updateHistogramData(updatedTableData);
+                renderHistogramCharts();
+            }, 100);
+        }
+        
+        // Function to generate histogram data from days array
+        function generateHistogramData(daysArray) {
+            if (!daysArray || daysArray.length === 0) {
+                return { bins: [], counts: [], chart_data: [], total_samples: 0 };
+            }
+            
+            var min = Math.min.apply(Math, daysArray);
+            var max = Math.max.apply(Math, daysArray);
+            var numBins = Math.min(10, Math.max(3, Math.ceil(Math.sqrt(daysArray.length))));
+            
+            var binWidth = (max - min) / numBins;
+            var bins = [];
+            var counts = [];
+            
+            for (var i = 0; i < numBins; i++) {
+                var binStart = min + i * binWidth;
+                var binEnd = i === numBins - 1 ? max + 1 : min + (i + 1) * binWidth;
+                bins.push([binStart, binEnd]);
+                counts.push(0);
+            }
+            
+            daysArray.forEach(function(days) {
+                for (var i = 0; i < bins.length; i++) {
+                    if (days >= bins[i][0] && days < bins[i][1]) {
+                        counts[i]++;
+                        break;
+                    }
+                }
+            });
+            
+            var chartData = bins.map(function(bin, i) {
+                var range = Math.floor(bin[0]) + '-' + Math.floor(bin[1] - 1);
+                var percentage = daysArray.length > 0 ? ((counts[i] / daysArray.length) * 100).toFixed(1) : '0.0';
+                return {
+                    range: range,
+                    count: counts[i],
+                    percentage: percentage
+                };
+            });
+            
+            return {
+                bins: bins,
+                counts: counts,
+                chart_data: chartData,
+                total_samples: daysArray.length
+            };
+        }
+        
+        // Function to update histogram data attributes in DOM
+        function updateHistogramData(updatedTableData) {
+            updatedTableData.forEach(function(row) {
+                var selector = '.histogram-chart[data-status="' + row.status.replace(/"/g, '\\"') + '"]';
+                var canvas = document.querySelector(selector);
+                if (canvas) {
+                    var histogramData = row.histogram_data;
+                    canvas.setAttribute('data-chart-data', JSON.stringify(histogramData.chart_data).replace(/&/g, '&amp;').replace(/'/g, '&#39;').replace(/"/g, '&quot;'));
+                    canvas.setAttribute('data-total-samples', histogramData.total_samples.toString());
+                    var tooltip = canvas.parentElement.querySelector('.histogram-tooltip');
+                    if (tooltip) {
+                        tooltip.textContent = 'n=' + histogramData.total_samples;
+                    }
+                }
+            });
+        }
+        
+        // Handle filter changes
+        filterSelect.addEventListener('change', function() {
+            var selectedOptions = Array.from(filterSelect.selectedOptions);
+            var selectedDivisions = selectedOptions.map(function(option) { return option.value; });
+            console.log('Division filter changed:', selectedDivisions);
+            
+            recalculateHistograms(selectedDivisions);
+        });
+        
+        // Reset filter
+        resetButton.addEventListener('click', function() {
+            var allOptions = filterSelect.querySelectorAll('option');
+            allOptions.forEach(function(option) {
+                option.selected = true;
+            });
+            recalculateHistograms([]); // Empty array means show all
+        });
+    }
+    {% endif %}
+
+    // UNIFIED FILTER MODAL SYSTEM
+    function createUnifiedFilterModal(title, content, onApply, onClear) {
+        // Create backdrop overlay
+        var backdrop = $('<div class="unified-filter-backdrop"></div>');
+        
+        // Create modal container
+        var modal = $('<div class="unified-filter-modal"></div>');
+        
+        // Create modal content
+        var modalContent = $('<div class="unified-filter-content"></div>');
+        
+        // Create header
+        var header = $('<div class="unified-filter-header"></div>');
+        var titleElement = $('<h5 class="unified-filter-title"></h5>').html('<i class="fas fa-filter me-2"></i>' + title);
+        var closeButton = $('<button type="button" class="unified-filter-close" aria-label="Close"></button>');
+        closeButton.html('<i class="fas fa-times"></i>');
+        header.append(titleElement, closeButton);
+        
+        // Create body
+        var body = $('<div class="unified-filter-body"></div>');
+        body.append(content);
+        
+        // Create footer
+        var footer = $('<div class="unified-filter-footer"></div>');
+        var clearBtn = $('<button type="button" class="btn btn-outline-warning btn-sm me-2">Clear All</button>');
+        var cancelBtn = $('<button type="button" class="btn btn-outline-secondary btn-sm me-2">Cancel</button>');
+        var applyBtn = $('<button type="button" class="btn btn-primary btn-sm">Apply Filter</button>');
+        footer.append(clearBtn, cancelBtn, applyBtn);
+        
+        // Assemble modal
+        modalContent.append(header, body, footer);
+        modal.append(modalContent);
+        
+        // Add to document root to avoid container constraints
+        $(document.documentElement).append(backdrop);
+        $(document.documentElement).append(modal);
+        
+        // Force positioning to viewport (override any inherited positioning)
+        backdrop.css({
+            'position': 'fixed !important',
+            'top': '0 !important',
+            'left': '0 !important',
+            'right': '0 !important',
+            'bottom': '0 !important',
+            'width': '100vw !important',
+            'height': '100vh !important',
+            'z-index': '999999998 !important',
+            'margin': '0 !important',
+            'padding': '0 !important',
+            'background': 'rgba(0, 0, 0, 0.85) !important',
+            'backdrop-filter': 'blur(8px) !important',
+            '-webkit-backdrop-filter': 'blur(8px) !important',
+            'box-sizing': 'border-box !important',
+            'display': 'block !important'
+        });
+        
+        modal.css({
+            'position': 'fixed !important',
+            'top': '50% !important',
+            'left': '50% !important',
+            'right': 'auto !important',
+            'bottom': 'auto !important',
+            'transform': 'translate(-50%, -50%) !important',
+            'z-index': '999999999 !important',
+            'margin': '0 !important',
+            'padding': '0 !important'
+        });
+        
+        // Additional fix: Ensure backdrop covers everything by resetting any inherited constraints
+        setTimeout(function() {
+            backdrop.css({
+                'position': 'fixed !important',
+                'top': '0 !important',
+                'left': '0 !important',
+                'right': '0 !important',
+                'bottom': '0 !important',
+                'width': '100vw !important',
+                'height': '100vh !important'
+            });
+            
+            modal.css({
+                'position': 'fixed !important',
+                'top': '50% !important',
+                'left': '50% !important',
+                'transform': 'translate(-50%, -50%) !important'
+            });
+        }, 10);
+        
+        // Event handlers
+        var closeModal = function() {
+            backdrop.fadeOut(200, function() {
+                backdrop.remove();
+                modal.remove();
+            });
+        };
+        
+        closeButton.on('click', closeModal);
+        cancelBtn.on('click', closeModal);
+        backdrop.on('click', closeModal);
+        
+        clearBtn.on('click', function() {
+            if (onClear) onClear();
+        });
+        
+        applyBtn.on('click', function() {
+            if (onApply) onApply();
+            closeModal();
+        });
+        
+        // Show modal with animation
+        backdrop.fadeIn(200);
+        modal.fadeIn(200);
+        
+        // Return modal object for external control
+        return {
+            modal: modal,
+            backdrop: backdrop,
+            close: closeModal,
+            body: body,
+            footer: footer
+        };
+    }
+
+    // Create accordion-style filter control
+    function createAccordionFilter(column, title, filterType, container, $) {
+        var tableId = column.table().node().id;
+        var columnIndex = column.index();
+        
+        // Create column filter container
+        var filterCol = $('<div class="col-md-4 col-sm-6"></div>');
+        var filterCard = $('<div class="card shadow-sm h-100"></div>');
+        var cardBody = $('<div class="card-body p-3"></div>');
+        
+        // Filter title and type indicator
+        var filterHeader = $('<div class="d-flex justify-content-between align-items-center mb-2"></div>');
+        var filterTitle = $('<h6 class="card-title mb-0">' + title + '</h6>');
+        var filterTypeIcon = getFilterTypeIcon(filterType);
+        filterHeader.append(filterTitle, filterTypeIcon);
+        cardBody.append(filterHeader);
+        
+        // Create filter control based on type
+        switch (filterType) {
+            case 'checkbox':
+                createAccordionCheckboxFilter(column, title, cardBody, tableId, $);
+                break;
+            case 'range':
+                createAccordionRangeFilter(column, title, cardBody, tableId, $);
+                break;
+            case 'date':
+                createAccordionDateFilter(column, title, cardBody, tableId, $);
+                break;
+            default:
+                createAccordionTextFilter(column, title, cardBody, tableId, $);
+        }
+        
+        filterCard.append(cardBody);
+        filterCol.append(filterCard);
+        container.append(filterCol);
+    }
+    
+    // Get icon for filter type
+    function getFilterTypeIcon(filterType) {
+        var iconClass = '';
+        var iconColor = 'text-muted';
+        
+        switch (filterType) {
+            case 'checkbox':
+                iconClass = 'fas fa-list-ul';
+                break;
+            case 'range':
+                iconClass = 'fas fa-sort-numeric-up';
+                break;
+            case 'date':
+                iconClass = 'fas fa-calendar-alt';
+                break;
+            default:
+                iconClass = 'fas fa-search';
+        }
+        
+        return $('<i class="' + iconClass + ' ' + iconColor + '" title="' + filterType + ' filter"></i>');
+    }
+    
+    // Accordion checkbox filter
+    function createAccordionCheckboxFilter(column, title, container, tableId, $) {
+        var uniqueValues = [];
+        column.data().unique().each(function(d) {
+            var text = extractTextFromCell(d);
+            if (text && uniqueValues.indexOf(text) === -1) {
+                uniqueValues.push(text);
+            }
+        });
+        uniqueValues.sort();
+        
+        var filterButton = $('<button type="button" class="btn btn-outline-primary btn-sm w-100" title="Configure ' + title + ' filter">')
+            .html('<i class="fas fa-filter me-1"></i>Configure Filter (' + uniqueValues.length + ' options)');
+        
+        container.append(filterButton);
+        
+        var selectedValues = [...uniqueValues];
+        
+        filterButton.on('click', function(e) {
+            e.preventDefault();
+            
+            // Create filter content using unified modal system
+            var filterContent = $('<div></div>');
+            
+            // Search box
+            var searchBox = $('<input type="text" class="form-control form-control-sm mb-3" placeholder="Search values...">');
+            filterContent.append(searchBox);
+            
+            // Select all checkbox
+            var selectAllContainer = $('<div class="form-check mb-2"></div>');
+            var selectAllCheckbox = $('<input class="form-check-input" type="checkbox" id="selectAll_' + Date.now() + '" checked>');
+            var selectAllLabel = $('<label class="form-check-label fw-bold"></label>');
+            selectAllLabel.attr('for', selectAllCheckbox.attr('id')).text('Select All (' + uniqueValues.length + ' items)');
+            selectAllContainer.append(selectAllCheckbox, selectAllLabel);
+            filterContent.append(selectAllContainer);
+            
+            // Values container
+            var valuesContainer = $('<div class="filter-values-container" style="max-height: 300px; overflow-y: auto; border: 1px solid #dee2e6; border-radius: 4px; padding: 0.5rem;"></div>');
+            
+            // Create checkboxes for each value
+            function createValueCheckboxes(valuesToShow) {
+                valuesContainer.empty();
+                valuesToShow.forEach(function(value) {
+                    var valueContainer = $('<div class="form-check"></div>');
+                    var checkbox = $('<input class="form-check-input value-checkbox" type="checkbox">');
+                    var label = $('<label class="form-check-label"></label>');
+                    
+                    checkbox.prop('checked', selectedValues.indexOf(value) !== -1);
+                    checkbox.data('value', value);
+                    label.text(value);
+                    
+                    valueContainer.append(checkbox, label);
+                    valuesContainer.append(valueContainer);
+                });
+            }
+            
+            createValueCheckboxes(uniqueValues);
+            filterContent.append(valuesContainer);
+            
+            // Create unified modal
+            var modal = createUnifiedFilterModal(
+                'Filter ' + title,
+                filterContent,
+                function() { // onApply
+                    // Get selected values
+                    selectedValues = [];
+                    valuesContainer.find('.value-checkbox:checked').each(function() {
+                        selectedValues.push($(this).data('value'));
+                    });
+                    
+                    // Apply filter
+                    var columnId = 'accordion_column_' + column.index() + '_' + tableId;
+                    
+                    // Remove existing search function for this column
+                    $.fn.dataTable.ext.search = $.fn.dataTable.ext.search.filter(function(fn) {
+                        return fn.columnId !== columnId;
+                    });
+                    
+                    if (selectedValues.length === 0 || selectedValues.length === uniqueValues.length) {
+                        // Show all or none selected, remove filter
+                        filterButton.removeClass('btn-outline-danger').addClass('btn-outline-primary');
+                        filterButton.html('<i class="fas fa-filter me-1"></i>Configure Filter (' + uniqueValues.length + ' options)');
+                        } else {
+                        // Apply filter
+                        var searchFunction = function(settings, data, dataIndex) {
+                            if (settings.nTable !== column.table().node()) return true;
+                            var cellData = extractTextFromCell(data[column.index()]);
+                            return selectedValues.indexOf(cellData) !== -1;
+                        };
+                        searchFunction.columnId = columnId;
+                        $.fn.dataTable.ext.search.push(searchFunction);
+                        
+                        // Update button appearance
+                        filterButton.removeClass('btn-outline-primary').addClass('btn-outline-danger');
+                        filterButton.html('<i class="fas fa-filter me-1"></i>Active Filter (' + selectedValues.length + ' selected)');
+                    }
+                    
+                    column.table().draw();
+                    updateActiveFiltersCount();
+                },
+                function() { // onClear
+                    selectedValues = [...uniqueValues];
+                    valuesContainer.find('.value-checkbox').prop('checked', true);
+                    selectAllCheckbox.prop('checked', true);
+                    selectAllLabel.text('Select All (' + uniqueValues.length + ' items)');
+                }
+            );
+            
+            // Search functionality
+            searchBox.on('keyup', function() {
+                var searchTerm = $(this).val().toLowerCase();
+                var filteredValues = uniqueValues.filter(function(value) {
+                    return value.toLowerCase().indexOf(searchTerm) !== -1;
+                });
+                createValueCheckboxes(filteredValues);
+            });
+            
+            // Select all functionality
+            selectAllCheckbox.on('change', function() {
+                var isChecked = $(this).prop('checked');
+                valuesContainer.find('.value-checkbox').prop('checked', isChecked);
+            });
+            
+            // Update select all when individual checkboxes change
+            valuesContainer.on('change', '.value-checkbox', function() {
+                var totalCheckboxes = valuesContainer.find('.value-checkbox').length;
+                var checkedCheckboxes = valuesContainer.find('.value-checkbox:checked').length;
+                selectAllCheckbox.prop('checked', checkedCheckboxes === totalCheckboxes);
+                selectAllLabel.text('Select All (' + checkedCheckboxes + ' of ' + totalCheckboxes + ' items)');
+            });
+        });
+        
+        function updateActiveFiltersCount() {
+            if (window['updateActiveFiltersCount_' + tableId]) {
+                var activeCount = container.closest('.row').find('.btn-outline-danger').length;
+                window['updateActiveFiltersCount_' + tableId](tableId, activeCount);
+            }
+        }
+    }
+
+    // Accordion range filter
+    function createAccordionRangeFilter(column, title, container, tableId, $) {
+        var values = [];
+        column.data().each(function(d) {
+            var cellData = extractTextFromCell(d);
+            var value = parseFloat(cellData.replace(/[^0-9.-]/g, ''));
+            if (!isNaN(value)) values.push(value);
+        });
+        
+        if (values.length === 0) {
+            container.append('<p class="text-muted small">No numeric data available</p>');
+            return;
+        }
+        
+        values.sort(function(a, b) { return a - b; });
+        var min = values[0];
+        var max = values[values.length - 1];
+        var q1 = values[Math.floor(values.length * 0.25)];
+        var q3 = values[Math.floor(values.length * 0.75)];
+        
+        var filterButton = $('<button type="button" class="btn btn-outline-primary btn-sm w-100" title="Configure ' + title + ' range filter">')
+            .html('<i class="fas fa-sort-numeric-up me-1"></i>Configure Range (' + min + ' - ' + max + ')');
+        
+        container.append(filterButton);
+        
+        var selectedMin = null;
+        var selectedMax = null;
+        
+        filterButton.on('click', function(e) {
+            e.preventDefault();
+            
+            // Create filter content using unified modal system
+            var filterContent = $('<div></div>');
+            
+            // Range inputs
+            var rangeContainer = $('<div class="row g-2 mb-3"></div>');
+            
+            var minGroup = $('<div class="col-6"></div>');
+            minGroup.append('<label class="form-label small">Minimum Value</label>');
+            var minInput = $('<input type="number" class="form-control form-control-sm" placeholder="Enter min value">');
+            if (selectedMin !== null) minInput.val(selectedMin);
+            minGroup.append(minInput);
+            
+            var maxGroup = $('<div class="col-6"></div>');
+            maxGroup.append('<label class="form-label small">Maximum Value</label>');
+            var maxInput = $('<input type="number" class="form-control form-control-sm" placeholder="Enter max value">');
+            if (selectedMax !== null) maxInput.val(selectedMax);
+            maxGroup.append(maxInput);
+            
+            rangeContainer.append(minGroup, maxGroup);
+            filterContent.append(rangeContainer);
+            
+            // Quick preset buttons
+            var presetsContainer = $('<div class="mb-3"></div>');
+            presetsContainer.append('<label class="form-label small">Quick Presets</label>');
+            var presetsRow = $('<div class="d-flex flex-wrap gap-1"></div>');
+            
+            var presets = [
+                { label: 'Bottom 25%', min: min, max: q1 },
+                { label: 'Middle 50%', min: q1, max: q3 },
+                { label: 'Top 25%', min: q3, max: max },
+                { label: 'All Values', min: null, max: null }
+            ];
+            
+            presets.forEach(function(preset) {
+                var btn = $('<button type="button" class="btn btn-outline-secondary btn-sm">' + preset.label + '</button>');
+                btn.on('click', function() {
+                    minInput.val(preset.min || '');
+                    maxInput.val(preset.max || '');
+                    selectedMin = preset.min;
+                    selectedMax = preset.max;
+                });
+                presetsRow.append(btn);
+            });
+            
+            presetsContainer.append(presetsRow);
+            filterContent.append(presetsContainer);
+            
+            // Create unified modal
+            var modal = createUnifiedFilterModal(
+                'Filter ' + title + ' by Range',
+                filterContent,
+                function() { // onApply
+                    var minValue = minInput.val();
+                    var maxValue = maxInput.val();
+                    
+                    selectedMin = minValue ? parseFloat(minValue) : null;
+                    selectedMax = maxValue ? parseFloat(maxValue) : null;
+                    
+                    // Apply range filter
+                    var columnId = 'accordion_range_' + column.index() + '_' + tableId;
+                    
+                    // Remove existing search function for this column
+                    $.fn.dataTable.ext.search = $.fn.dataTable.ext.search.filter(function(fn) {
+                        return fn.columnId !== columnId;
+                    });
+                    
+                    if (selectedMin !== null || selectedMax !== null) {
+                        var searchFunction = function(settings, data, dataIndex) {
+                            if (settings.nTable !== column.table().node()) return true;
+                            
+                            var cellData = extractTextFromCell(data[column.index()]);
+                            var value = parseFloat(cellData.replace(/[^0-9.-]/g, ''));
+                            
+                            if (isNaN(value)) return false;
+                            
+                            var minVal = selectedMin !== null ? selectedMin : -Infinity;
+                            var maxVal = selectedMax !== null ? selectedMax : Infinity;
+                            
+                            return value >= minVal && value <= maxVal;
+                        };
+                        searchFunction.columnId = columnId;
+                        $.fn.dataTable.ext.search.push(searchFunction);
+                        
+                        // Update button appearance
+                        filterButton.removeClass('btn-outline-primary').addClass('btn-outline-danger');
+                        var rangeText = '';
+                        if (selectedMin !== null && selectedMax !== null) {
+                            rangeText = selectedMin + ' - ' + selectedMax;
+                        } else if (selectedMin !== null) {
+                            rangeText = '>= ' + selectedMin;
+                        } else {
+                            rangeText = '<= ' + selectedMax;
+                        }
+                        filterButton.html('<i class="fas fa-sort-numeric-up me-1"></i>Active Range (' + rangeText + ')');
+                    } else {
+                        // Remove filter
+                        filterButton.removeClass('btn-outline-danger').addClass('btn-outline-primary');
+                        filterButton.html('<i class="fas fa-sort-numeric-up me-1"></i>Configure Range (' + min + ' - ' + max + ')');
+                    }
+                    
+                    column.table().draw();
+                    updateActiveFiltersCount();
+                },
+                function() { // onClear
+                    selectedMin = null;
+                    selectedMax = null;
+                    minInput.val('');
+                    maxInput.val('');
+                }
+            );
+        });
+        
+        function updateActiveFiltersCount() {
+            if (window['updateActiveFiltersCount_' + tableId]) {
+                var activeCount = container.closest('.row').find('.btn-outline-danger').length;
+                window['updateActiveFiltersCount_' + tableId](tableId, activeCount);
+            }
+        }
+    }
+    
+    // Accordion date filter
+    function createAccordionDateFilter(column, title, container, tableId, $) {
+        var filterButton = $('<button type="button" class="btn btn-outline-primary btn-sm w-100" title="Configure ' + title + ' date filter">')
+            .html('<i class="fas fa-calendar-alt me-1"></i>Configure Date Range');
+        
+        container.append(filterButton);
+        
+        var selectedFromDate = null;
+        var selectedToDate = null;
+        
+        filterButton.on('click', function(e) {
+            e.preventDefault();
+            
+            // Create filter content using unified modal system
+            var filterContent = $('<div></div>');
+            
+            // Date range inputs
+            var dateRangeContainer = $('<div class="row g-2 mb-3"></div>');
+            
+            var fromGroup = $('<div class="col-6"></div>');
+            fromGroup.append('<label class="form-label small">From Date</label>');
+            var fromInput = $('<input type="text" class="form-control form-control-sm" id="fromDate_' + Date.now() + '" placeholder="Select start date">');
+            fromGroup.append(fromInput);
+            
+            var toGroup = $('<div class="col-6"></div>');
+            toGroup.append('<label class="form-label small">To Date</label>');
+            var toInput = $('<input type="text" class="form-control form-control-sm" id="toDate_' + Date.now() + '" placeholder="Select end date">');
+            toGroup.append(toInput);
+            
+            dateRangeContainer.append(fromGroup, toGroup);
+            filterContent.append(dateRangeContainer);
+            
+            // Quick preset buttons
+            var presetsContainer = $('<div class="mb-3"></div>');
+            presetsContainer.append('<label class="form-label small">Quick Presets</label>');
+            var presetsRow = $('<div class="d-flex flex-wrap gap-1"></div>');
+            
+            var presets = [
+                { label: 'Today', days: 0 },
+                { label: 'Last 7 days', days: 7 },
+                { label: 'Last 30 days', days: 30 },
+                { label: 'Last 90 days', days: 90 }
+            ];
+            
+            presets.forEach(function(preset) {
+                var btn = $('<button type="button" class="btn btn-outline-secondary btn-sm">' + preset.label + '</button>');
+                btn.on('click', function() {
+                    var endDate = new Date();
+                    var startDate = new Date();
+                    startDate.setDate(endDate.getDate() - preset.days);
+                    
+                    fromInput.val(startDate.toISOString().split('T')[0]);
+                    toInput.val(endDate.toISOString().split('T')[0]);
+                    
+                    selectedFromDate = startDate;
+                    selectedToDate = endDate;
+                });
+                presetsRow.append(btn);
+            });
+            
+            presetsContainer.append(presetsRow);
+            filterContent.append(presetsContainer);
+            
+            // Create unified modal
+            var modal = createUnifiedFilterModal(
+                'Filter ' + title + ' by Date Range',
+                filterContent,
+                function() { // onApply
+                    var fromValue = fromInput.val();
+                    var toValue = toInput.val();
+                    
+                    if (fromValue) selectedFromDate = new Date(fromValue);
+                    if (toValue) selectedToDate = new Date(toValue);
+                    
+                    // Apply date filter
+                    var columnId = 'accordion_date_' + column.index() + '_' + tableId;
+                    
+                    // Remove existing search function for this column
+                    $.fn.dataTable.ext.search = $.fn.dataTable.ext.search.filter(function(fn) {
+                        return fn.columnId !== columnId;
+                    });
+                    
+                    if (selectedFromDate || selectedToDate) {
+                        var searchFunction = function(settings, data, dataIndex) {
+                            if (settings.nTable !== column.table().node()) return true;
+                            
+                            var cellData = extractTextFromCell(data[column.index()]);
+                            var cellDate = parseDate(cellData);
+                            
+                            if (!cellDate) return false;
+                            
+                            if (selectedFromDate && cellDate < selectedFromDate) return false;
+                            if (selectedToDate && cellDate > selectedToDate) return false;
+                            
+                            return true;
+                        };
+                        searchFunction.columnId = columnId;
+                        $.fn.dataTable.ext.search.push(searchFunction);
+                        
+                        // Update button appearance
+                        filterButton.removeClass('btn-outline-primary').addClass('btn-outline-danger');
+                        var dateText = '';
+                        if (selectedFromDate && selectedToDate) {
+                            dateText = selectedFromDate.toISOString().split('T')[0] + ' to ' + selectedToDate.toISOString().split('T')[0];
+                        } else if (selectedFromDate) {
+                            dateText = 'from ' + selectedFromDate.toISOString().split('T')[0];
+                        } else {
+                            dateText = 'until ' + selectedToDate.toISOString().split('T')[0];
+                        }
+                        filterButton.html('<i class="fas fa-calendar-alt me-1"></i>Active Filter (' + dateText + ')');
+                    } else {
+                        // Remove filter
+                        filterButton.removeClass('btn-outline-danger').addClass('btn-outline-primary');
+                        filterButton.html('<i class="fas fa-calendar-alt me-1"></i>Configure Date Range');
+                    }
+                    
+                    column.table().draw();
+                    updateActiveFiltersCount();
+                },
+                function() { // onClear
+                    selectedFromDate = null;
+                    selectedToDate = null;
+                    fromInput.val('');
+                    toInput.val('');
+                }
+            );
+            
+            // Initialize flatpickr on the inputs after modal is shown
+            setTimeout(function() {
+                if (typeof flatpickr !== 'undefined') {
+                    flatpickr(fromInput[0], {
+                        dateFormat: 'Y-m-d',
+                        defaultDate: selectedFromDate,
+                        onChange: function(selectedDates) {
+                            if (selectedDates.length > 0) {
+                                selectedFromDate = selectedDates[0];
+                            }
+                        }
+                    });
+                    
+                    flatpickr(toInput[0], {
+                        dateFormat: 'Y-m-d',
+                        defaultDate: selectedToDate,
+                        onChange: function(selectedDates) {
+                            if (selectedDates.length > 0) {
+                                selectedToDate = selectedDates[0];
+                            }
+                        }
+                    });
+                }
+            }, 100);
+        });
+        
+        function updateActiveFiltersCount() {
+            if (window['updateActiveFiltersCount_' + tableId]) {
+                var activeCount = container.closest('.row').find('.btn-outline-danger').length;
+                window['updateActiveFiltersCount_' + tableId](tableId, activeCount);
+            }
+        }
+    }
+    
+    // Accordion text filter
+    function createAccordionTextFilter(column, title, container, tableId, $) {
+        var searchInput = $('<input type="text" class="form-control form-control-sm" placeholder="Search ' + title + '..." title="Filter ' + title + '">');
+        
+        container.append(searchInput);
+        
+        var currentFilter = '';
+        
+        searchInput.on('keyup change', function() {
+            var val = $(this).val();
+            currentFilter = val;
+            
+            if (val) {
+                // Apply search filter
+                var columnId = 'accordion_text_' + column.index() + '_' + tableId;
+                
+                // Remove existing search function for this column
+                $.fn.dataTable.ext.search = $.fn.dataTable.ext.search.filter(function(fn) {
+                    return fn.columnId !== columnId;
+                });
+                
+                var searchFunction = function(settings, data, dataIndex) {
+                    if (settings.nTable !== column.table().node()) return true;
+                    var cellData = extractTextFromCell(data[column.index()]);
+                    return cellData.toLowerCase().indexOf(val.toLowerCase()) !== -1;
+                };
+                searchFunction.columnId = columnId;
+                $.fn.dataTable.ext.search.push(searchFunction);
+                
+                // Update input appearance
+                searchInput.removeClass('form-control-sm').addClass('form-control-sm border-danger');
+            } else {
+                // Remove filter
+                var columnId = 'accordion_text_' + column.index() + '_' + tableId;
+                $.fn.dataTable.ext.search = $.fn.dataTable.ext.search.filter(function(fn) {
+                    return fn.columnId !== columnId;
+                });
+                
+                // Reset input appearance
+                searchInput.removeClass('border-danger');
+            }
+            
+            column.table().draw();
+            updateActiveFiltersCount();
+        });
+        
+        searchInput.on('click', function(e) {
+            e.stopPropagation();
+        });
+        
+        function updateActiveFiltersCount() {
+            if (window['updateActiveFiltersCount_' + tableId]) {
+                var activeCount = container.closest('.row').find('.border-danger, .btn-outline-danger').length;
+                window['updateActiveFiltersCount_' + tableId](tableId, activeCount);
+            }
+        }
+    }
+
+    // Helper function to parse dates from various formats
+    function parseDate(dateString) {
+        if (!dateString) return null;
+        
+        // Try different date formats
+        var date = new Date(dateString);
+        if (!isNaN(date.getTime())) {
+            return date;
+        }
+        
+        // Try common date formats
+        var formats = [
+            /(\d{4})-(\d{2})-(\d{2})/, // YYYY-MM-DD
+            /(\d{2})\/(\d{2})\/(\d{4})/, // MM/DD/YYYY
+            /(\d{2})-(\d{2})-(\d{4})/, // MM-DD-YYYY
+        ];
+        
+        for (var i = 0; i < formats.length; i++) {
+            var match = dateString.match(formats[i]);
+            if (match) {
+                if (i === 0) { // YYYY-MM-DD
+                    date = new Date(match[1], match[2] - 1, match[3]);
+                } else { // MM/DD/YYYY or MM-DD-YYYY
+                    date = new Date(match[3], match[1] - 1, match[2]);
+                }
+                if (!isNaN(date.getTime())) {
+                    return date;
+                }
+            }
+        }
+        
+        return null;
+    }
+
+    // Global Filters Integration
+    // Listen for global filter changes from KPI cards and apply them to this smart table
+    document.addEventListener('globalFiltersChanged', function(event) {
+        console.log('Smart Table ' + TABLE_ID + ': Received global filter change event', event.detail);
+        
+        // Only proceed if the table is initialized
+        if (!$.fn.DataTable.isDataTable('#' + TABLE_ID)) {
+            console.log('Smart Table ' + TABLE_ID + ': DataTable not yet initialized, skipping global filter application');
+            return;
+        }
+        
+        var table = $('#' + TABLE_ID).DataTable();
+        var filters = event.detail;
+        
+        // Show loading indicator
+        showGlobalFilterLoadingIndicator();
+        
+        // Apply global filters to the DataTable
+        applyGlobalFiltersToTable(table, filters);
+        
+        // Update loading indicator to show applied filters
+        updateGlobalFilterIndicator(filters);
+    });
+
+    // Function to show loading indicator for global filters
+    function showGlobalFilterLoadingIndicator() {
+        var tableContainer = $('#' + TABLE_ID).closest('.smart-table-container');
+        var existingIndicator = tableContainer.find('.global-filter-indicator');
+        
+        if (existingIndicator.length) {
+            existingIndicator.remove();
+        }
+        
+        var loadingIndicator = $('<div class="global-filter-indicator alert alert-info py-2 mb-3">' +
+                                '<i class="fas fa-spinner fa-spin me-2"></i>Applying global filters to table data...' +
+                                '</div>');
+        
+        tableContainer.prepend(loadingIndicator);
+    }
+
+    // Function to update the global filter indicator with applied filters
+    function updateGlobalFilterIndicator(filters) {
+        var tableContainer = $('#' + TABLE_ID).closest('.smart-table-container');
+        var indicator = tableContainer.find('.global-filter-indicator');
+        
+        if (!indicator.length) return;
+        
+        var appliedFilters = [];
+        
+        if (filters.division && filters.division !== '') {
+            appliedFilters.push('Division: ' + filters.division);
+        }
+        if (filters.provider && filters.provider !== '') {
+            appliedFilters.push('Provider: ' + filters.provider);
+        }
+        if (filters.operatorType && filters.operatorType !== 'all') {
+            appliedFilters.push('Type: ' + filters.operatorType);
+        }
+        if (filters.statuses && filters.statuses.length > 0) {
+            appliedFilters.push('Statuses: ' + filters.statuses.length + ' selected');
+        }
+        if (filters.dateFrom && filters.dateFrom !== '') {
+            appliedFilters.push('From: ' + filters.dateFrom);
+        }
+        if (filters.dateTo && filters.dateTo !== '') {
+            appliedFilters.push('To: ' + filters.dateTo);
+        }
+        
+        if (appliedFilters.length > 0) {
+            indicator.removeClass('alert-info').addClass('alert-success');
+            indicator.html('<i class="fas fa-filter me-2"></i>Global filters applied: ' + 
+                          appliedFilters.join(', ') + 
+                          '. <button type="button" class="btn btn-sm btn-outline-secondary ms-2" onclick="clearGlobalFilters(\'' + TABLE_ID + '\')">Clear Global Filters</button>');
+        } else {
+            indicator.removeClass('alert-info alert-success').addClass('alert-secondary');
+            indicator.html('<i class="fas fa-info-circle me-2"></i>No global filters applied - showing all data.');
+        }
+        
+        // Auto-hide after 5 seconds if no filters are applied
+        if (appliedFilters.length === 0) {
+            setTimeout(function() {
+                indicator.fadeOut();
+            }, 5000);
+        }
+    }
+
+    // Function to apply global filters to DataTable
+    function applyGlobalFiltersToTable(table, filters) {
+        console.log('Smart Table ' + TABLE_ID + ': Applying global filters', filters);
+        
+        // Remove existing global filter search functions for this table
+        var tableNode = table.table().node();
+        $.fn.dataTable.ext.search = $.fn.dataTable.ext.search.filter(function(fn) {
+            return !(fn.isGlobalFilter && fn.tableId === TABLE_ID);
+        });
+        
+        // Create global filter function
+        var globalFilterFunction = function(settings, data, dataIndex, rowData, counter) {
+            // Only apply to this specific table
+            if (settings.nTable !== tableNode) return true;
+            
+            var row = rowData || data;
+            
+            // Division filter
+            if (filters.division && filters.division !== '') {
+                var divisionValue = findColumnValue(row, ['Division', 'division', 'div', 'Div', 'DIVISION']);
+                if (divisionValue !== filters.division) {
+                    return false;
+                }
+            }
+            
+            // Provider filter  
+            if (filters.provider && filters.provider !== '') {
+                var providerValue = findColumnValue(row, ['Provider', 'provider', 'company', 'Company', 'PROVIDER']);
+                if (providerValue !== filters.provider) {
+                    return false;
+                }
+            }
+            
+            // Status filter
+            if (filters.statuses && filters.statuses.length > 0) {
+                var statusValue = findColumnValue(row, ['Current Status', 'Status', 'status', 'STATUS', 'state', 'State']);
+                // Extract text from HTML if needed
+                statusValue = extractTextFromCell(statusValue);
+                if (!filters.statuses.includes(statusValue)) {
+                    return false;
+                }
+            }
+            
+            // Operator type filter (current vs all)
+            if (filters.operatorType && filters.operatorType === 'current') {
+                var removedValue = findColumnValue(row, ['Removed', 'removed', 'REMOVED', 'terminated', 'Terminated']);
+                if (removedValue === true || removedValue === 'true' || removedValue === 'True' || removedValue === 'TRUE') {
+                    return false;
+                }
+            }
+            
+            // Date range filters
+            if (filters.dateFrom || filters.dateTo) {
+                var dateValue = findColumnValue(row, ['Snapshot Date', 'snapshot_date', 'Date', 'date', 'Latest Date', 'latest_date', 'First Appeared', 'first_appeared']);
+                if (dateValue) {
+                    var cellDate = parseDate(extractTextFromCell(dateValue));
+                    if (cellDate) {
+                        if (filters.dateFrom) {
+                            var fromDate = new Date(filters.dateFrom);
+                            if (cellDate < fromDate) return false;
+                        }
+                        if (filters.dateTo) {
+                            var toDate = new Date(filters.dateTo);
+                            if (cellDate > toDate) return false;
+                        }
+                    }
+                }
+            }
+            
+            return true;
+        };
+        
+        // Mark this as a global filter function for this table
+        globalFilterFunction.isGlobalFilter = true;
+        globalFilterFunction.tableId = TABLE_ID;
+        
+        // Add the global filter function
+        $.fn.dataTable.ext.search.push(globalFilterFunction);
+        
+        // Redraw the table to apply filters
+        table.draw();
+        
+        console.log('Smart Table ' + TABLE_ID + ': Global filters applied successfully');
+    }
+
+    // Helper function to find column value by multiple possible column names
+    function findColumnValue(row, possibleNames) {
+        for (var i = 0; i < possibleNames.length; i++) {
+            var name = possibleNames[i];
+            if (row.hasOwnProperty(name) && row[name] !== undefined && row[name] !== null) {
+                return row[name];
+            }
+        }
+        
+        // If not found in object properties, try to find by column index
+        // This is a fallback for when we have array data instead of object data
+        if (Array.isArray(row)) {
+            var table = $('#' + TABLE_ID).DataTable();
+            if (table) {
+                var columns = table.settings()[0].aoColumns;
+                for (var j = 0; j < columns.length && j < row.length; j++) {
+                    var columnTitle = $(columns[j].nTh).text().trim();
+                    if (possibleNames.includes(columnTitle)) {
+                        return row[j];
+                    }
+                }
+            }
+        }
+        
+        return null;
+    }
+
+    // Store table reference globally for external access
+    window['smartTable_' + TABLE_ID] = {
+        tableId: TABLE_ID,
+        clearGlobalFilters: function() {
+            clearGlobalFilters(TABLE_ID);
+        }
+    };
+
+})();
+
+// Global function to clear global filters for a specific table
+function clearGlobalFilters(tableId) {
+    console.log('Clearing global filters for table:', tableId);
+    
+    if (!$.fn.DataTable.isDataTable('#' + tableId)) {
+        console.log('Table not initialized:', tableId);
+        return;
+    }
+    
+    var table = $('#' + tableId).DataTable();
+    var tableNode = table.table().node();
+    
+    // Remove global filter search functions for this table
+    $.fn.dataTable.ext.search = $.fn.dataTable.ext.search.filter(function(fn) {
+        return !(fn.isGlobalFilter && fn.tableId === tableId);
+    });
+    
+    // Redraw table to show all data
+    table.draw();
+    
+    // Remove filter indicator
+    var tableContainer = $('#' + tableId).closest('.smart-table-container');
+    var indicator = tableContainer.find('.global-filter-indicator');
+    if (indicator.length) {
+        indicator.fadeOut(function() {
+            $(this).remove();
+        });
+    }
+    
+    console.log('Global filters cleared for table:', tableId);
+}
+</script>
+
+<style>
+/* Unified Smart Table CSS - Perfect alignment solution with natural header scrolling */
+.smart-table-container {
+    position: relative;
+    width: 100%;
+    overflow-x: auto !important;  /* Enable horizontal scrolling */
+    overflow-y: visible !important;  /* Allow filters to be visible */
+}
+
+.smart-table-container .table-responsive {
+    overflow-x: auto !important;  /* Enable horizontal scrolling */
+    overflow-y: visible !important;  /* Allow filters to be visible */
+    width: 100% !important;
+    min-width: 100% !important;
+}
+
+.smart-table-container table {
+    width: 100% !important;
+    margin: 0 !important;
+    table-layout: auto;  /* Let columns size naturally */
+    min-width: 100% !important;  /* Force full width always */
+    max-width: 100% !important;  /* Prevent expansion beyond container */
+}
+
+.smart-table-container table th,
+.smart-table-container table td {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-align: center;
+    vertical-align: middle;
+    padding: 8px 12px;  /* Increased padding for better readability */
+    border: 1px solid #dee2e6;
+    min-width: 100px;  /* Minimum column width */
+}
+
+.smart-table-container table th:first-child,
+.smart-table-container table td:first-child {
+    text-align: left;
+    min-width: 150px;  /* Wider first column for names/identifiers */
+}
+
+/* PREVENT LAYOUT SHIFTS: Pre-allocate space for filters and histograms */
+.smart-table-container table th {
+    position: relative !important;  /* Prevent fixed positioning */
+    z-index: 10;
+    overflow: visible;
+    /* Reserve space for filters to prevent header height changes */
+    min-height: 60px;
+    vertical-align: top;
+}
+
+/* Histogram containers - prevent layout shifts */
+.histogram-container {
+    position: relative;
+    width: 100%;
+    height: 48px; /* Fixed height to prevent shifts */
+    min-height: 48px;
+    overflow: visible;
+}
+
+.histogram-chart {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+/* DataTables wrapper styling - Force natural scrolling without fixed headers */
+.dataTables_wrapper {
+    width: 100% !important;
+    overflow: visible !important;
+    min-width: 100% !important;
+}
+
+/* Remove DataTables scroll containers to allow natural header scrolling */
+.dataTables_wrapper .dataTables_scroll {
+    width: 100% !important;
+    overflow-x: auto !important;
+    overflow-y: visible !important;
+}
+
+.dataTables_wrapper .dataTables_scrollHead {
+    overflow: visible !important;
+    position: relative !important;  /* Ensure header is not fixed */
+}
+
+.dataTables_wrapper .dataTables_scrollHeadInner {
+    box-sizing: content-box !important;
+    width: auto !important;
+    overflow: visible !important;
+}
+
+.dataTables_wrapper .dataTables_scrollHeadInner table {
+    width: auto !important;
+    margin: 0 !important;
+}
+
+.dataTables_wrapper .dataTables_scrollBody {
+    width: 100% !important;
+    overflow: visible !important;
+    position: relative !important;
+}
+
+.dataTables_wrapper .dataTables_scrollBody table {
+    width: 100% !important;
+    margin: 0 !important;
+    min-width: 100% !important;
+}
+
+/* Force wrapper to use simple overflow instead of DataTables scroll structure */
+.dataTables_wrapper .dataTables_scroll {
+    overflow-x: auto !important;
+    overflow-y: visible !important;
+}
+
+/* Ensure the entire table structure scrolls together */
+.dataTables_wrapper .dataTables_scrollHead,
+.dataTables_wrapper .dataTables_scrollBody {
+    overflow-x: visible !important;
+    overflow-y: visible !important;
+}
+
+/* Filter styling - prevent layout shifts */
+.excel-filter-container,
+.date-filter-container,
+.boolean-filter-container {
+    position: relative;
+    z-index: 1000;
+    margin-top: 4px;
+    /* Pre-allocate minimum height to prevent shifts */
+    min-height: 32px;
+}
+
+.excel-filter-container .btn,
+.date-filter-container .btn {
+    font-size: 0.75rem;
+    padding: 0.25rem 0.5rem;
+}
+
+/* Filter inputs */
+.form-control-sm {
+    font-size: 0.75rem;
+    padding: 0.25rem 0.5rem;
+}
+
+/* Prevent filter interactions from triggering sort */
+.excel-filter-container,
+.excel-filter-container *,
+.date-filter-container,
+.date-filter-container *,
+.boolean-filter-container,
+.boolean-filter-container *,
+.form-control {
+    cursor: default;
+}
+
+/* Dropdown positioning */
+.filter-dropdown-panel {
+    z-index: 999999 !important;
+}
+
+/* Date filter modal styling */
+.date-filter-modal {
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    background: rgba(0, 0, 0, 0.85) !important;
+}
+
+.flatpickr-calendar {
+    z-index: 9999999 !important;
+}
+
+/* Allow card body to contain scrolling content */
+.card-body {
+    overflow: visible;
+    padding: 1.25rem;
+}
+
+/* Ensure DataTables controls don't interfere with scrolling */
+.dataTables_length,
+.dataTables_filter,
+.dataTables_info,
+.dataTables_paginate {
+    margin: 0.5rem 0;
+}
+
+/* Better button group alignment */
+.dt-buttons {
+    margin-bottom: 0.5rem;
+}
+
+.dt-buttons .btn {
+    margin-right: 0.25rem;
+}
+
+/* SMOOTH RENDERING: Hide table until fully initialized to prevent flashing */
+.smart-table-container table:not(.dataTable) {
+    opacity: 0.3;
+    transition: opacity 0.2s ease-in-out;
+}
+
+.smart-table-container table.dataTable {
+    opacity: 1;
+}
+
+/* DARK MODE: Subtle color scheme with reduced contrast */
+[data-bs-theme="dark"] .smart-table-container table {
+    background-color: #2d3748;
+    color: #e2e8f0;
+    border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+[data-bs-theme="dark"] .smart-table-container table th,
+[data-bs-theme="dark"] .smart-table-container table td {
+    border-color: rgba(255, 255, 255, 0.08) !important;
+    background-color: transparent;
+}
+
+[data-bs-theme="dark"] .smart-table-container table thead th {
+    background-color: #374151;
+    color: #f9fafb;
+    border-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+/* Dark mode alternating rows - very subtle contrast */
+[data-bs-theme="dark"] .table-striped > tbody > tr:nth-of-type(odd) > * {
+    background-color: rgba(255, 255, 255, 0.02) !important;
+}
+
+[data-bs-theme="dark"] .table-striped > tbody > tr:nth-of-type(even) > * {
+    background-color: rgba(255, 255, 255, 0.01) !important;
+}
+
+/* Dark mode hover effect - subtle */
+[data-bs-theme="dark"] .smart-table-container table tbody tr:hover {
+    background-color: rgba(255, 255, 255, 0.05) !important;
+}
+
+[data-bs-theme="dark"] .smart-table-container table tbody tr:hover td {
+    background-color: rgba(255, 255, 255, 0.05) !important;
+}
+
+/* Dark mode controls header */
+[data-bs-theme="dark"] .datatable-controls-header {
+    background: linear-gradient(135deg, #374151, #4b5563);
+    border-color: rgba(255, 255, 255, 0.1);
+    color: #e2e8f0;
+}
+
+[data-bs-theme="dark"] .datatable-controls-header .text-muted {
+    color: #9ca3af !important;
+}
+
+[data-bs-theme="dark"] .datatable-controls-header .form-select,
+[data-bs-theme="dark"] .datatable-controls-header .form-control {
+    background-color: #4b5563;
+    border-color: rgba(255, 255, 255, 0.15);
+    color: #e2e8f0;
+}
+
+/* Dark mode footer */
+[data-bs-theme="dark"] .datatable-footer {
+    background: #374151;
+    border-color: rgba(255, 255, 255, 0.1);
+    color: #e2e8f0;
+}
+
+[data-bs-theme="dark"] .datatable-footer .text-muted {
+    color: #9ca3af !important;
+}
+
+/* Custom DataTable Controls Styling */
+.datatable-controls-header {
+    background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    position: relative;
+    z-index: 1050; /* High z-index to appear above other elements */
+}
+
+.datatable-controls-header .form-select,
+.datatable-controls-header .form-control {
+    border: 1px solid #ced4da;
+    border-radius: 4px;
+    font-size: 0.875rem;
+}
+
+.datatable-controls-header .btn-group .btn {
+    font-size: 0.75rem;
+    padding: 0.375rem 0.5rem;
+    border-radius: 4px;
+}
+
+.datatable-controls-header .text-muted {
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+/* Ensure all dropdowns in the header appear above everything */
+.datatable-controls-header .dropdown-menu,
+.datatable-controls-header .form-select,
+.datatable-controls-header .btn-group {
+    z-index: 1060 !important;
+}
+
+/* Specific styling for export dropdown if it becomes a dropdown */
+.datatable-controls-header .dropdown {
+    position: relative;
+    z-index: 1060;
+}
+
+.datatable-controls-header .dropdown-menu {
+    z-index: 1070 !important;
+    position: absolute !important;
+}
+
+.datatable-footer {
+    background: #f8f9fa;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    margin-top: 1rem;
+}
+
+.datatable-footer .pagination {
+    margin: 0;
+}
+
+.datatable-footer .text-muted {
+    font-size: 0.875rem;
+}
+
+/* Ensure controls are properly aligned */
+.datatable-controls-header .d-flex {
+    align-items: center;
+}
+
+.datatable-controls-header .gap-3 > * {
+    margin-right: 1rem;
+}
+
+.datatable-controls-header .gap-3 > *:last-child {
+    margin-right: 0;
+}
+
+.datatable-controls-header .gap-2 > * {
+    margin-right: 0.5rem;
+}
+
+.datatable-controls-header .gap-2 > *:last-child {
+    margin-right: 0;
+}
+</style>
+
+/* Added transparent background for histogram charts */
+<style>
+    .histogram-chart {
+        background: #ffffff00 !important;
+    }
+
+    /* Global Filter Indicator Styles */
+    .global-filter-indicator {
+        border-left: 4px solid #007bff;
+        background: linear-gradient(135deg, rgba(13, 110, 253, 0.1), rgba(13, 110, 253, 0.05));
+        border-radius: 6px;
+        font-size: 0.9rem;
+        position: relative;
+        z-index: 10;
+    }
+
+    .global-filter-indicator.alert-success {
+        border-left-color: #28a745;
+        background: linear-gradient(135deg, rgba(40, 167, 69, 0.1), rgba(40, 167, 69, 0.05));
+    }
+
+    .global-filter-indicator.alert-secondary {
+        border-left-color: #6c757d;
+        background: linear-gradient(135deg, rgba(108, 117, 125, 0.1), rgba(108, 117, 125, 0.05));
+    }
+
+    .global-filter-indicator .btn {
+        font-size: 0.75rem;
+        padding: 0.25rem 0.5rem;
+    }
+
+    /* Dark mode adjustments for global filter indicators */
+    [data-bs-theme="dark"] .global-filter-indicator {
+        background: linear-gradient(135deg, rgba(13, 110, 253, 0.15), rgba(13, 110, 253, 0.08));
+        border-color: rgba(13, 110, 253, 0.4);
+    }
+
+    [data-bs-theme="dark"] .global-filter-indicator.alert-success {
+        background: linear-gradient(135deg, rgba(40, 167, 69, 0.15), rgba(40, 167, 69, 0.08));
+        border-color: rgba(40, 167, 69, 0.4);
+    }
+
+    [data-bs-theme="dark"] .global-filter-indicator.alert-secondary {
+        background: linear-gradient(135deg, rgba(108, 117, 125, 0.15), rgba(108, 117, 125, 0.08));
+        border-color: rgba(108, 117, 125, 0.4);
+    }
+</style> 

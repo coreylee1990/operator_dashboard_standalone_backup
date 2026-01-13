@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Processing - Orion Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body { background: #f8f9fa; }
+        .action-card {
+            border-radius: 1rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+            transition: box-shadow 0.2s;
+        }
+        .action-card:hover {
+            box-shadow: 0 4px 16px rgba(112,48,160,0.13);
+        }
+        .btn-primary {
+            background-color: #7030A0;
+            border-color: #7030A0;
+        }
+        .btn-primary:hover {
+            background-color: #5d2580;
+            border-color: #5d2580;
+        }
+        .upload-zone {
+            border: 2px dashed #dee2e6;
+            border-radius: 0.5rem;
+            padding: 2rem;
+            text-align: center;
+            transition: border-color 0.2s;
+        }
+        .upload-zone:hover {
+            border-color: #7030A0;
+        }
+        .upload-zone.dragover {
+            border-color: #7030A0;
+            background-color: #f8f9fa;
+        }
+        .file-preview {
+            background: #f8f9fa;
+            border-radius: 0.5rem;
+            padding: 0.5rem;
+            margin-top: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+<div class="container py-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1>Data Processing</h1>
+        <a href="/home" class="btn btn-outline-secondary">
+            <i class="fa-solid fa-home"></i> Back to Home
+        </a>
+    </div>
+    
+    <div class="row g-4">
+        <div class="col-md-8">
+            <div class="action-card p-4">
+                <h4 class="mb-3">Batch Data Upload & Processing</h4>
+                <p class="text-muted mb-4">
+                    Upload and process operator and vehicle audit files. The system will automatically process the files and update all dashboards.
+                </p>
+                
+                <form id="upload-form" method="post" action="/process_data" enctype="multipart/form-data">
+                    <div class="mb-4">
+                        <label for="vehicle-files" class="form-label">
+                            <i class="fa-solid fa-car me-2"></i><strong>Vehicle Files</strong>
+                        </label>
+                        <div class="upload-zone" id="vehicle-zone">
+                            <input class="form-control" type="file" id="vehicle-files" name="vehicle_files" multiple required accept=".xlsx,.xls,.csv">
+                            <div class="mt-2">
+                                <i class="fa-solid fa-cloud-upload-alt fa-2x text-muted mb-2"></i>
+                                <p class="text-muted mb-0">Click to select vehicle files or drag and drop here</p>
+                                <small class="text-muted">Supported formats: Excel (.xlsx, .xls), CSV (.csv)</small>
+                            </div>
+                        </div>
+                        <div id="vehicle-preview" class="file-preview d-none">
+                            <strong>Selected Vehicle Files:</strong>
+                            <ul id="vehicle-list" class="list-unstyled mt-2"></ul>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label for="operator-files" class="form-label">
+                            <i class="fa-solid fa-user me-2"></i><strong>Operator Files</strong>
+                        </label>
+                        <div class="upload-zone" id="operator-zone">
+                            <input class="form-control" type="file" id="operator-files" name="operator_files" multiple required accept=".xlsx,.xls,.csv">
+                            <div class="mt-2">
+                                <i class="fa-solid fa-cloud-upload-alt fa-2x text-muted mb-2"></i>
+                                <p class="text-muted mb-0">Click to select operator files or drag and drop here</p>
+                                <small class="text-muted">Supported formats: Excel (.xlsx, .xls), CSV (.csv)</small>
+                            </div>
+                        </div>
+                        <div id="operator-preview" class="file-preview d-none">
+                            <strong>Selected Operator Files:</strong>
+                            <ul id="operator-list" class="list-unstyled mt-2"></ul>
+                        </div>
+                    </div>
+                    
+                    <div class="d-flex gap-3">
+                        <button type="submit" class="btn btn-primary" id="process-btn">
+                            <i class="fa-solid fa-play"></i> Start Processing
+                        </button>
+                        <button type="button" class="btn btn-outline-secondary" onclick="clearFiles()">
+                            <i class="fa-solid fa-trash"></i> Clear All Files
+                        </button>
+                    </div>
+                </form>
+                
+                <div id="processing-status" class="d-none mt-4">
+                    <div class="alert alert-info">
+                        <strong>Processing Files...</strong>
+                        <div class="progress mt-2">
+                            <div class="progress-bar progress-bar-striped progress-bar-animated" style="width: 100%"></div>
+                        </div>
+                        <small class="text-muted">This may take several minutes depending on file size.</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="action-card p-4 mb-4">
+                <h5 class="mb-3">Processing Features</h5>
+                <ul class="list-unstyled">
+                    <li class="mb-2"><i class="fa-solid fa-check text-success me-2"></i> Automatic data validation</li>
+                    <li class="mb-2"><i class="fa-solid fa-check text-success me-2"></i> Duplicate detection</li>
+                    <li class="mb-2"><i class="fa-solid fa-check text-success me-2"></i> Data standardization</li>
+                    <li class="mb-2"><i class="fa-solid fa-check text-success me-2"></i> Error reporting</li>
+                    <li class="mb-2"><i class="fa-solid fa-check text-success me-2"></i> Automatic backup</li>
+                    <li class="mb-2"><i class="fa-solid fa-check text-success me-2"></i> Dashboard updates</li>
+                </ul>
+            </div>
+            
+            <div class="action-card p-4">
+                <h5 class="mb-3">File Requirements</h5>
+                <div class="mb-3">
+                    <h6 class="mb-2">Supported Formats:</h6>
+                    <div class="d-flex gap-2 mb-3">
+                        <span class="badge bg-success">Excel (.xlsx)</span>
+                        <span class="badge bg-success">Excel (.xls)</span>
+                        <span class="badge bg-info">CSV (.csv)</span>
+                    </div>
+                </div>
+                
+                <div class="mb-3">
+                    <h6 class="mb-2">File Size Limits:</h6>
+                    <ul class="list-unstyled small">
+                        <li>• Maximum: 50MB per file</li>
+                        <li>• Recommended: Under 10MB</li>
+                        <li>• Multiple files supported</li>
+                    </ul>
+                </div>
+                
+                <div class="alert alert-warning small">
+                    <i class="fa-solid fa-exclamation-triangle me-2"></i>
+                    <strong>Note:</strong> Processing will overwrite existing data. Make sure to backup important data before proceeding.
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// File preview functionality
+function setupFilePreview(inputId, previewId, listId) {
+    document.getElementById(inputId).addEventListener('change', function(e) {
+        const files = e.target.files;
+        const preview = document.getElementById(previewId);
+        const list = document.getElementById(listId);
+        
+        if (files.length > 0) {
+            list.innerHTML = '';
+            for (let file of files) {
+                const li = document.createElement('li');
+                li.innerHTML = `<i class="fa-solid fa-file me-2"></i>${file.name} <small class="text-muted">(${(file.size/1024/1024).toFixed(2)} MB)</small>`;
+                list.appendChild(li);
+            }
+            preview.classList.remove('d-none');
+        } else {
+            preview.classList.add('d-none');
+        }
+    });
+}
+
+setupFilePreview('vehicle-files', 'vehicle-preview', 'vehicle-list');
+setupFilePreview('operator-files', 'operator-preview', 'operator-list');
+
+// Drag and drop functionality
+function setupDragDrop(zoneId, inputId) {
+    const zone = document.getElementById(zoneId);
+    const input = document.getElementById(inputId);
+    
+    zone.addEventListener('dragover', function(e) {
+        e.preventDefault();
+        zone.classList.add('dragover');
+    });
+    
+    zone.addEventListener('dragleave', function(e) {
+        e.preventDefault();
+        zone.classList.remove('dragover');
+    });
+    
+    zone.addEventListener('drop', function(e) {
+        e.preventDefault();
+        zone.classList.remove('dragover');
+        input.files = e.dataTransfer.files;
+        input.dispatchEvent(new Event('change'));
+    });
+}
+
+setupDragDrop('vehicle-zone', 'vehicle-files');
+setupDragDrop('operator-zone', 'operator-files');
+
+// Form submission
+document.getElementById('upload-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const vehicleFiles = document.getElementById('vehicle-files').files;
+    const operatorFiles = document.getElementById('operator-files').files;
+    
+    if (vehicleFiles.length === 0 || operatorFiles.length === 0) {
+        alert('Please select both vehicle and operator files before processing.');
+        return;
+    }
+    
+    const btn = document.getElementById('process-btn');
+    const status = document.getElementById('processing-status');
+    
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Processing...';
+    status.classList.remove('d-none');
+    
+    // Submit the form
+    this.submit();
+});
+
+function clearFiles() {
+    document.getElementById('vehicle-files').value = '';
+    document.getElementById('operator-files').value = '';
+    document.getElementById('vehicle-preview').classList.add('d-none');
+    document.getElementById('operator-preview').classList.add('d-none');
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+PS C:\Users\PC\Desktop\Projects\backups\backup-distribution\OrionTechAudits\src> python generate_operator_report.py
+
+
+PS C:\Users\PC\Desktop\Projects\backups\backup-distribution\OrionTechAudits\src> python run_excel_generator.py
+
+
